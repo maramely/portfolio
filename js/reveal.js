@@ -34,8 +34,8 @@
     home: [
       '.about__intro', '.about__photo', '.about__body',
       '.experience > .label', '.experience > .section-title', '.timeline > li',
-      '.tools > .section-title', '.tools__chips',
-      '.work__head', '.work .projects-grid > li',
+      '.tools > .label', '.tools > .section-title', '.tools__chips',
+      '.work > .label', '.work__head', '.work .projects-grid > li',
       '.contact__title', '.contact__links > li'
     ],
     projects: ['.projects-grid > li'],

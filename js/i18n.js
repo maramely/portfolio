@@ -243,7 +243,75 @@ function applyLanguage(lang, { push = false } = {}) {
 
   // static text that doesn't go through data-i18n, and joins across inline tags
   if (document.body) typographTree(document.body, lang);
+  // and one look for every separator dot inside a line of text, now and
+  // in whatever is drawn later
+  if (document.body) {
+    dotsTree(document.body);
+    if (dotsWatch && !dotsWatch.on) {
+      dotsWatch.on = true;
+      dotsWatch.observe(document.body, { childList: true, subtree: true });
+    }
+  }
 }
+
+/* ============================================
+   SEPARATOR DOTS — "Senior Product Designer · Fintech", "2025 • Perlem",
+   "01 · Problem & context", "Team · 8 people": a " · " or " • " between
+   two parts of a line, wherever it comes from (the markup, content.js, a
+   page script), becomes the same small drawn dot (css/style.css,
+   .text-dot): 3px, in the colour of its line, 6px aside. Screen readers
+   still read the "·". The line may break after the dot, never before it.
+   Not in SVG (the "SCROLL DOWN •" ring), code or form fields.
+   ============================================ */
+const DOT_SKIP = 'script, style, svg, code, pre, textarea, [data-no-dots], .text-dot';
+const DOT_RE = /[ \t\u00a0]+[·•][ \t\u00a0]+/g;
+const HAS_DOT = /[ \t\u00a0]+[·•][ \t\u00a0]+/;
+
+function dotsTree(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (node) => (
+      !node.parentElement?.closest(DOT_SKIP) && HAS_DOT.test(node.data)
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    )
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    const parts = node.data.split(DOT_RE);
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part, i) => {
+      if (i) {
+        const dot = document.createElement('span');
+        dot.className = 'text-dot';
+        dot.textContent = '\u00a0·\u00a0'; // no-break spaces: not collapsed, so it reads "a · b"
+        fragment.append(dot, document.createElement('wbr'));
+      }
+      if (part) fragment.append(part);
+    });
+    node.replaceWith(fragment);
+  });
+}
+
+// text a page script draws later (case sections, cards) gets its dots too:
+// whatever is added to the page is looked through once, after the frame
+// it came in (its own dots are skipped, so this never loops)
+let dotsQueue = [];
+const dotsWatch = typeof MutationObserver === 'function' && new MutationObserver((records) => {
+  records.forEach((r) => r.addedNodes.forEach((n) => { if (n.nodeType === 1 || n.nodeType === 3) dotsQueue.push(n); }));
+  if (dotsQueue.length !== 0 && !dotsWatch.pending) {
+    dotsWatch.pending = true;
+    requestAnimationFrame(() => {
+      dotsWatch.pending = false;
+      const batch = dotsQueue;
+      dotsQueue = [];
+      batch.forEach((n) => {
+        if (!n.isConnected) return;
+        dotsTree(n.nodeType === 1 ? n : n.parentElement);
+      });
+    });
+  }
+});
 
 function initLanguage() {
   // handlers first: the switch keeps working even if something below fails

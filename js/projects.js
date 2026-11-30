@@ -94,7 +94,8 @@
     const body = el('div', 'project-card__body');
     const head = el('div', 'project-card__head');
     const titles = el('div');
-    // "2025 • Perlem": the year, then the company (the title then needs no prefix)
+    // "2025 • Perlem": the year, then the company (the title then needs no
+    // prefix); js/i18n.js draws the bullet as the site's separator dot
     const meta = [project.year, pick(project.company, lang)].filter(Boolean).join(' • ');
     if (meta) titles.append(el('p', 'project-card__year', meta));
     titles.append(el(headingTag, 'project-card__title', pick(project.cardTitle || project.title, lang)));

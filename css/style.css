@@ -1492,6 +1492,10 @@ html.menu-open { overflow: hidden; }
 
 .work__head .section-title { margin-top: 0; }
 
+/* Portfolio: its eyebrow (PORTFOLIO) above the heading row, at the step the
+   eyebrow and heading of Experience have; AI-Powered Projects has none */
+.work > .label + .work__head { margin-top: var(--space-6); }
+
 /* ============================================
    TOOLKIT
    ============================================ */
@@ -1501,7 +1505,8 @@ html.menu-open { overflow: hidden; }
   padding: var(--space-section) var(--content-pad) 0;
 }
 
-.tools > .section-title { margin-top: 0; }
+/* under its eyebrow (STACK), at the step of the other section headings */
+.tools > .section-title:first-child { margin-top: 0; }
 
 /* Rows are spaced by the chips' own margins, so the zero-height line breaks
    js/main.js puts in add nothing. Until then the right edge is kept free for
@@ -1873,16 +1878,19 @@ html.menu-open { overflow: hidden; }
 
 .project-card__tags .tag { padding: 6px var(--space-4); }
 
-/* the wide card: picture on the left, text on the right */
+/* the wide card: picture on the left, text on the right (a card left alone
+   in its row, and every card of the AI projects carousel) */
 @media (min-width: 900px) {
-  .project-item:last-child:nth-child(odd) .project-card {
+  .project-item:last-child:nth-child(odd) .project-card,
+  .carousel .project-card {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-12);
     align-items: center;
   }
 
-  .project-item:last-child:nth-child(odd) .project-card__body {
+  .project-item:last-child:nth-child(odd) .project-card__body,
+  .carousel .project-card__body {
     padding-top: 0;
     padding-left: var(--space-12);
     border-top: 0;
@@ -1905,13 +1913,211 @@ html.menu-open { overflow: hidden; }
   color: var(--color-text-muted);
 }
 
-.work__lead + .projects-grid { margin-top: var(--space-12); }
+.work__lead + .projects-grid,
+.work__lead + .carousel { margin-top: var(--space-12); }
 
 .project-card--static:hover .project-card__media { transform: none; }
 
-/* the Magic Board cover is shown whole, in its own proportions (16:9):
-   its logo and characters reach the edges */
-.work--ai .project-card__media { aspect-ratio: 1672 / 941; }
+/* the AI projects' covers are shown whole, in their own proportions
+   (16:9, the size set on each <img>): logos and characters reach the edges */
+.work--ai .project-card__media { aspect-ratio: auto; }
+.work--ai .project-card__media img { display: block; height: auto; }
+
+/* ============================================
+   CAROUSEL — AI-Powered Projects (js/ai-carousel.js)
+   One card at a time; the whole card (cover and words) slides sideways.
+   The arrows stand in columns of their own on both sides of the moving
+   frame (they steer the whole gallery and never cover a picture); the
+   indicator is centred 32px under it. Arrows and indicator stay put while
+   the cards move. On a phone the arrows join the indicator's row
+   ( ‹  • ━  › ) and a swipe works too.
+   The track is as tall as its tallest card, so switching never changes
+   the section's height. It loops (a copy of the last card before the
+   first, of the first after the last) and moves on by itself every 10s,
+   paused while hovered, focused, swiped or off the screen, stopped for
+   good by any manual move, never with "reduce motion".
+   Without JS (no .is-ready) the cards just stack.
+   ============================================ */
+.carousel__track {
+  display: grid;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.carousel__arrow,
+.carousel__dots { display: none; }
+
+.carousel.is-ready {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "prev view next"
+    ".    dots .";
+  align-items: center;
+  column-gap: var(--space-6);
+  row-gap: var(--space-8);
+}
+
+.carousel.is-ready .carousel__viewport {
+  grid-area: view;
+  overflow: hidden;
+  /* room for a focus ring inside without clipping it */
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+  touch-action: pan-y;
+}
+
+.carousel.is-ready .carousel__track {
+  display: flex;
+  gap: var(--space-8);
+  transform: translate3d(calc(var(--carousel-index, 0) * (-100% - var(--space-8)) + var(--carousel-drag, 0px)), 0, 0);
+  /* the speed is set per move (js/ai-carousel.js): a manual one 0.6 s with
+     a long soft stop, the autoplay 1.2 s with a soft start and stop
+     (ease-in-out) */
+  transition: transform var(--carousel-duration, 1.2s) var(--carousel-ease, cubic-bezier(0.65, 0, 0.35, 1));
+  /* always its own layer: the cards stop on fractions of a pixel, and a
+     layer dropped at the end of a move would be redrawn on whole pixels,
+     a small visible jolt and a change of sharpness */
+  will-change: transform;
+}
+
+/* following a finger, or the silent step from a copy at either end of the
+   loop back to the real card: no transition */
+.carousel.is-dragging .carousel__track,
+.carousel.is-jumping .carousel__track { transition: none; }
+
+.carousel.is-ready .carousel__slide { flex: 0 0 100%; min-width: 0; }
+
+/* the cards' text blocks are as tall as the tallest one (js/ai-carousel.js):
+   the spare room goes under the description, so on every slide the year
+   and the title start, and the button sits, at the same place */
+.carousel.is-ready .project-card__summary { flex-grow: 1; }
+
+/* the gallery's controls, outside the moving frame: a chevron in the
+   site's accent (brick in the light theme, gold in the dark), 24px in a
+   44×44 target, no ring */
+.carousel__arrow {
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.carousel.is-ready .carousel__arrow { display: inline-flex; }
+.carousel__arrow--prev { grid-area: prev; }
+.carousel__arrow--next { grid-area: next; }
+
+/* the long thin arrow of the curtain's "View all", with a shorter tail:
+   30px, the same 1.25px line and head; it leans the way it points */
+.carousel__line-arrow {
+  display: block;
+  width: 30px;
+  height: 14px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease);
+}
+
+.carousel__arrow--prev:hover .carousel__line-arrow,
+.carousel__arrow--prev:focus-visible .carousel__line-arrow { transform: translateX(-4px); }
+.carousel__arrow--next:hover .carousel__line-arrow,
+.carousel__arrow--next:focus-visible .carousel__line-arrow { transform: translateX(4px); }
+
+/* a focus ring for the keyboard only: after a click or a tap (data-input,
+   js/ai-carousel.js) the arrows and dots keep none */
+.carousel[data-input="pointer"] :is(.carousel__arrow, .carousel__dot):focus-visible { outline: none; }
+
+
+/* the indicator: a dot per project, the current one a short line */
+.carousel.is-ready .carousel__dots {
+  grid-area: dots;
+  display: flex;
+  justify-content: center;
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  min-width: var(--space-8);
+  height: var(--control-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+  transition: width 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.carousel__dot:hover::before { background: var(--color-text-muted); }
+
+/* the current project: a short line in the accent (like "AI" in the
+   section's title: brick in the light theme, gold in the dark) */
+.carousel__dot[aria-current="true"]::before {
+  width: var(--space-6);
+  background: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .carousel.is-ready {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "view view view"
+      "prev dots next";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel.is-ready .carousel__track,
+  .carousel__line-arrow,
+  .carousel__dot::before { transition: none; }
+}
+
+/* The separator dot inside a line of text, the same everywhere: "Senior
+   Product Designer · Fintech", "2025 • Perlem", "01 · Problem & context"
+   (js/i18n.js, dotsTree). 3px, in the colour of its line, 6px aside, on
+   the middle of the digits and capitals; its "·" is kept for screen
+   readers and copying, only not painted. */
+.text-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 6px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  transform: translateY(-0.08em);
+  /* its "·" stays in the text (screen readers, copying), unpainted */
+  -webkit-text-fill-color: transparent;
+  text-indent: 3px;
+}
+
+/* read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* its way in: the live demo, in a new tab */
 .project-card__demo {
