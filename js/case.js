@@ -555,8 +555,8 @@
         const item = el('li', 'case-slide');
         const card = el('div', 'case-shot');
 
-        // authored text above the card (videos have none)
-        const section = type === 'video' ? null : sectionBlock(number, text);
+        // authored text above the card (videos have none, unless withText: true)
+        const section = type === 'video' && !file.withText ? null : sectionBlock(number, text);
 
         // a text block without a picture
         if (type === 'text') {
