@@ -34,3 +34,13 @@ images/cases/multibank-1/
 images/cases/perlem-student-statuses/**/*.png
 images/cases/perlem-student-statuses/**/.DS_Store
 .claude/
+
+# Local Perlem layout experiments
+/cases/_prototype-perlem-editorial-v[2-6].html
+/css/prototype-editorial-grid.css
+/css/prototype-editorial-grid-v[2-5].css
+/css/prototype-overview-cards-v6.css
+
+# Local raster alternatives to the AI Management Platform HTML diagrams
+/images/cases/ai-management-platform/*/03.webp
+/images/cases/ai-management-platform/*/10.webp

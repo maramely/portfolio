@@ -26,7 +26,7 @@
      orderInYear — порядок проектов с одинаковыми годами
                 (меньше — выше); без поля проект идёт после них
      tags     — теги карточки: одинаковые в RU и EN, без перевода
-                (индустрия, затем B2B, затем платформа: FinTech, EdTech, Travel, B2B, Mobile, Web)
+                (отрасль → бизнес-модель B2B/B2C → тип интерфейса, если нужен → платформа; см. CLAUDE.md)
      featured — показывать на главной (не больше 4)
      ready    — страница кейса готова. Проекты с
                 ready: false на сайте не показываются.
@@ -47,7 +47,7 @@ const PROJECTS = [
     company: { en: 'The Netherlands Education Group', ru: 'The Netherlands Education Group' },
     startYear: 2020,
     endYear: 2021,
-    tags: ['EdTech', 'Mobile'],
+    tags: ['EdTech', 'B2C', 'Mobile'],
     featured: true,
     ready: true
   },
@@ -127,8 +127,8 @@ const PROJECTS = [
     company: { en: 'Perlem', ru: 'Perlem' },
     startYear: 2025,
     endYear: 2025,
-    tags: ['EdTech', 'Web'],
-    featured: true,
+    tags: ['EdTech', 'B2B', 'Web'],
+    featured: false,
     ready: true
   },
   {
@@ -151,7 +151,7 @@ const PROJECTS = [
     startYear: 2026,
     endYear: 2026,
     orderInYear: 1,
-    tags: ['EdTech', 'Web'],
+    tags: ['EdTech', 'B2B', 'Web'],
     featured: true,
     ready: true
   },
@@ -176,7 +176,7 @@ const PROJECTS = [
     endYear: 2026,
     orderInYear: 2,
     tags: ['EdTech', 'B2B', 'Admin', 'Web'],
-    featured: false,
+    featured: true,
     ready: true
   }
 ];

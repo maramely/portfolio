@@ -10,46 +10,28 @@
    make sure their own display value doesn't bring them back */
 .case [hidden] { display: none !important; }
 
-/* every block shares the content column */
+/* The hero shares the catalogue container and its horizontal gutters. */
 .case-intro,
-.case-story,
 .case-gallery,
-.case-results,
 .case-next {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-section) var(--content-pad) 0;
 }
 
-/* One centred column for the case (--case-col, 880): the header, the overview,
-   every section and every picture start on its left edge, the one axis of the
-   page. Running text keeps its reading measure inside it (--case-measure, 772).
-   Where the content column is narrower, the column is the content column. */
+.case-intro { padding-top: var(--space-16); }
 
-/* cover: the one block wider than the column (--case-hero, 1160), centred;
-   a picture with its own edges, so it gets margins instead of padding */
 .case-cover {
-  max-width: var(--case-hero);
-  margin: var(--space-content) max(var(--content-pad), calc((100% - var(--case-hero)) / 2)) 0;
+  width: calc(min(100%, var(--content-width)) - 2 * var(--content-pad));
+  margin: var(--space-content) auto 0;
 }
 
-/* ---------- Intro ---------- */
-/* the first screen: the back link, the eyebrow, the title and the lead start
-   on the cover's left edge — the same box as the cover (--case-hero, 1160),
-   so the header and the picture under it read as one block. Everything after
-   the cover keeps the column's axis (--case-col, 880). */
-.case-intro {
-  max-width: var(--case-hero);
-  margin-inline: max(var(--content-pad), calc((100% - var(--case-hero)) / 2));
-  padding-top: var(--space-16);
-  padding-inline: 0;
-}
-
-/* a case without a cover (NEG App, Guide You): no picture to line up with,
-   so the header starts on the column's axis, like everything under it */
-.case:has(> .case-cover[hidden]) > .case-intro {
-  max-width: var(--case-col);
-  margin-inline: max(var(--content-pad), calc((100% - var(--case-col)) / 2));
+/* Case content keeps a separate, narrower column. */
+.case-story,
+.case-results {
+  width: min(var(--case-col), calc(100% - 2 * var(--content-pad)));
+  margin: 0 auto;
+  padding-top: var(--space-section);
 }
 
 /* under the breadcrumbs (css/style.css .crumbs, their own bar on the
@@ -78,7 +60,8 @@
 
 /* key facts: role, timeline, scope, platform */
 .case-meta {
-  margin-top: var(--space-content);
+  max-width: var(--case-col);
+  margin: var(--space-content) auto 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
@@ -175,9 +158,6 @@
    One long picture: slides of one width, edge to edge, no gaps, no frames;
    only the outer corners are rounded (the frame clips them). */
 .case-gallery__list.case-canvas {
-  /* the canvas is the whole story in pictures, their text set in them: it
-     takes the cover's width (1160), not the column's, so that text stays readable */
-  max-width: var(--case-hero);
   gap: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1420,7 +1400,7 @@ html.is-scroll-locked {
 .case-dg {
   container-type: inline-size;
   --dot: 0.75rem;        /* a stop on the path */
-  --node: 1.75rem;       /* a step number */
+  --node: 1.375rem;      /* a step number, 22px */
 }
 .case-dg__title {
   margin-bottom: var(--space-7);
@@ -1431,16 +1411,17 @@ html.is-scroll-locked {
   letter-spacing: var(--ls-display);
   text-wrap: balance;
 }
-/* a step number: a filled accent circle */
+/* a step number: a small neutral circle (the panel colour), text-coloured
+   figure; it marks the order, the title stays the main thing */
 .case-dg__num {
   width: var(--node); height: var(--node);
   display: inline-grid; place-items: center;
   border-radius: 50%;
-  background: var(--color-accent-fill);
-  color: var(--color-on-accent);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   line-height: 1;
 }
 .case-dg__foot {
@@ -1470,10 +1451,16 @@ html.is-scroll-locked {
   column-gap: var(--space-12);
 }
 .case-path__step {
-  display: grid; gap: var(--space-2);
-  align-content: start; justify-items: start;
+  /* the number left of the title, on its first line; the text under the title */
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  row-gap: var(--space-2);
+  align-content: start; align-items: start;
   padding-bottom: var(--space-6);
 }
+.case-path__step .case-dg__num { margin-top: calc((1.25rem * var(--lh-snug) - var(--node)) / 2); }
+.case-path__step .case-path__p { grid-column: 2; }
 .case-path__h {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -1547,7 +1534,9 @@ html.is-scroll-locked {
   .case-path__step:first-child::before { top: calc(var(--node) / 2); }
   .case-path__stop::before { left: calc(var(--node) / 2 - 1px); }
   .case-path__stop--start::before { top: 0; }
-  .case-path__step .case-dg__num { position: absolute; left: 0; top: -0.125rem; z-index: 1; }
+  .case-path__step { grid-template-columns: minmax(0, 1fr); }
+  .case-path__step .case-path__h, .case-path__step .case-path__p { grid-column: 1; }
+  .case-path__step .case-dg__num { position: absolute; left: 0; top: 0; z-index: 1; }
   .case-path__stop::after { display: none; }
   .case-path__stop--end::after { display: block; left: calc(var(--node) / 2 - var(--dot) / 2); }
 }

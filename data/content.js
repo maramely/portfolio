@@ -42,11 +42,11 @@ const CONTENT = {
     "skills.6": "Кросс-функциональная работа",
 
     "stats.1": "Лет создаю цифровые продукты",
-    "stats.2": "Компании, в которых работала",
+    "stats.2": "Компании, с которыми я работала",
     "stats.3.one": "Кейс в портфолио",
     "stats.3.few": "Кейса в портфолио",
     "stats.3.many": "Кейсов в портфолио",
-    "stats.4": "Индустрии: FinTech, EdTech и разработка ПО",
+    "stats.4": "Отрасли, включая FinTech и EdTech",
 
     "exp.label": "Опыт",
     "exp.title.1": "Превращаю сложное в понятное",
@@ -539,10 +539,10 @@ const CONTENT = {
     "skills.6": "Cross-functional collaboration",
 
     "stats.1": "Years building digital products",
-    "stats.2": "Companies I’ve worked at",
+    "stats.2": "Companies I’ve worked for",
     "stats.3.one": "Case study",
     "stats.3.other": "Case studies in portfolio",
-    "stats.4": "Industries: FinTech, EdTech and Software Development",
+    "stats.4": "Industries, including FinTech and EdTech",
 
     "exp.label": "Experience",
     "exp.title.1": "Making complex things clear",

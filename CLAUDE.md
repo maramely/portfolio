@@ -61,13 +61,17 @@ Agreed order of the product case catalogue (projects.html), RU and EN:
 1. Student Assignment Statuses / Редизайн статусов заданий (`perlem-student-statuses`).
 2. AI Management Platform / Система управления ИИ (`ai-management-platform`).
 3. All other cases in their existing relative order.
-Set through `orderInYear` in data/projects.js (1 and 2 for these two 2026 projects); "Next project" follows the same order in a loop. This doesn't change the home page: it shows featured projects only, and AI Management Platform stays `featured: false` until Marina says otherwise.
+Set through `orderInYear` in data/projects.js (1 and 2 for these two 2026 projects); "Next project" follows the same order in a loop. The home page shows featured projects only (max 4, same order): Student Assignment Statuses, AI Management Platform, Multibank: main screen redesign, Multibank: MVP. AI-assisted assignment review is `featured: false` (home only); it stays in the catalogue and "View all" in its place.
 
 ## Project cards
 
 **Text**
 - The short description of every project card (product cases: `summary` in data/projects.js; AI-Powered Projects: `ai.*.summary` in data/content.js) has no final full stop, RU and EN, however many sentences it has; punctuation inside it stays. js/projects.js drops a trailing stop when it draws the card, because the same `summary` is the case page's meta and og description, which keep theirs.
 - Line breaks: no hanging short words; tie word pairs that must not split with a no-break space in the data (e.g. "configuring limits", «школьного ИИ‑ассистента»). No global `text-wrap: balance` on summaries.
+
+**Tags** (`tags` in data/projects.js, the same in RU and EN, not translated)
+- Order: industry (FinTech, EdTech, Travel) → business model (B2B, B2C) → interface type when it matters (Admin) → platform (Web, Mobile).
+- B2B / B2C describe the product's business model, not how Marina worked with the client. If the business model isn't confirmed, leave the tag out.
 
 **Layout** (css/style.css, `.projects-grid` / `.project-card`; applies to every new project)
 - Two columns above 720px, one column up to 720px. Covers share one ratio (507:381) and height in a row.
@@ -106,7 +110,7 @@ Reference: the two HTML diagrams of AI Management Platform, «Как запро�
 - Line icons in the site's style (24 grid, stroke 1.75, `currentColor`), 20px, from `ICONS` in js/case.js; one per group at most, only where it helps tell groups apart. No icons in every row, no decorative arrows.
 
 **Sequences, priorities, explanations**
-- Numbers only for real sequences: a filled accent circle (`.case-dg__num`).
+- Numbers only for real sequences, compact: a 22px circle (20–24px) on the neutral panel colour `--color-bg`, figure in `--color-text`, no accent (`.case-dg__num`); it sits left of the step title on its first line with an 8px gap, and the step text aligns with the title, not with the number. In a one-column path on phones the number sits on the line.
 - A process: steps on the left, what happens on the right, one accent line with dots that ends on the outcome; things off the path stay off the line (dashed, muted).
 - A priority: a short ladder from neutral to filled (`.case-ladder`) with a one-line rule under it.
 - Keep every business rule and condition; move secondary explanations into small muted notes rather than cutting them.
@@ -117,8 +121,8 @@ Reference: the two HTML diagrams of AI Management Platform, «Как запро�
 - Line breaks: no hanging prepositions, conjunctions, particles or English articles at line ends (no-break spaces in the data where the site typograph doesn't add them), non-breaking hyphens in compounds like «ИИ‑модели», no one-word last lines in short blocks.
 
 **Case hero (first screen)** — one pattern for every case, shared styles in css/case.css, no per-case exceptions
-- One left edge for the company eyebrow, title, lead and cover: the cover's box `--case-hero` (1160px) when the case has a cover, the column `--case-col` (880px) without one. Below those widths everything sits on `--content-pad`.
-- Breadcrumbs are global navigation, not part of the hero: they stay in the site container (`.crumbs`, css/style.css), with the same horizontal and vertical position in the catalogue and in every case at the same screen width, so they don't jump between pages.
+- Breadcrumbs, company eyebrow, title, lead and cover share the catalogue’s 1400px container (`--content-width`) and gutters (`--content-pad`). Their left edge stays the same on cases with and without a cover.
+- Metadata, metrics and case content sit in the centred 880px column (`--case-col`). Keep the cover’s natural aspect ratio and existing corner radius.
 - Global navigation (header, breadcrumbs, language and theme switches, footer) keeps a stable position across pages whatever the width of the page's content container; align content to it, never the other way round.
 - Title `--fs-h1`, display bold, `max-width: min(22ch, --case-col)`; lead `--fs-body-lg`, muted, `max-width: 64ch` (about 70–80 characters a line). No `text-wrap: balance` on the lead; fix a bad break with a no-break space in the text instead.
 - Vertical rhythm: breadcrumbs → eyebrow 40px (`--space-10`), eyebrow → title 12px, title → lead 24px, lead → cover `--space-content` (40–56px).

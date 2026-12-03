@@ -239,7 +239,7 @@
     });
     document.querySelectorAll('[data-company-count]').forEach((value) => {
       const companies = new Set([...document.querySelectorAll('.timeline__company')].map((name) => name.textContent.trim()));
-      if (companies.size) value.textContent = companies.size;
+      if (companies.size) value.textContent = `${companies.size}+`; // "4+": the list isn't every company
     });
     // cards keep a running number (01, 02, …) and the grid knows how many are shown
     document.querySelectorAll('[data-stats]').forEach((grid) => {
