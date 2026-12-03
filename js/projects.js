@@ -77,18 +77,35 @@
 
   const ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
+  const pendingCovers = new WeakMap();
+  const coverObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      const load = pendingCovers.get(target);
+      pendingCovers.delete(target);
+      load?.();
+    });
+  }) : null;
+
   function card(project, lang, headingTag) {
     const item = el('li', 'project-item');
     const link = el('a', 'project-card');
     link.href = caseHref(project);
 
     const media = el('div', 'project-card__media');
-    const img = new Image(pick(project.coverWidth, lang), pick(project.coverHeight, lang));
-    img.src = coverUrl(project, lang);
-    img.alt = pick(project.coverAlt, lang); // none: the title right below names the project
-    if (project.coverPosition) img.style.objectPosition = project.coverPosition;
-    img.loading = 'lazy';
-    img.decoding = 'async';
+    function coverImage(language, loading) {
+      const image = new Image(pick(project.coverWidth, language), pick(project.coverHeight, language));
+      image.alt = pick(project.coverAlt, language);
+      if (project.coverPosition) image.style.objectPosition = project.coverPosition;
+      image.loading = loading;
+      image.decoding = 'async';
+      if (loading === 'eager') image.fetchPriority = 'high';
+      image.src = coverUrl(project, language);
+      return image;
+    }
+    let img = coverImage(lang, 'lazy');
+    let coverVersion = 0;
     media.append(img);
 
     const body = el('div', 'project-card__body');
@@ -96,32 +113,86 @@
     const titles = el('div');
     // "2025 • Perlem": the year, then the company (the title then needs no
     // prefix); js/i18n.js draws the bullet as the site's separator dot
-    const meta = [project.year, pick(project.company, lang)].filter(Boolean).join(' • ');
-    if (meta) titles.append(el('p', 'project-card__year', meta));
-    titles.append(el(headingTag, 'project-card__title', pick(project.cardTitle || project.title, lang)));
+    const year = el('p', 'project-card__year');
+    const title = el(headingTag, 'project-card__title');
+    titles.append(year, title);
     head.append(titles);
     head.insertAdjacentHTML('beforeend', ARROW);
     body.append(head);
 
     // a card's short description has no final full stop (CLAUDE.md); the same text
     // keeps its stop in the page's meta description, so it is dropped only here
-    const summary = pick(project.summary, lang).replace(/(?<!\.)\.$/, '');
-    if (summary) body.append(el('p', 'project-card__summary', summary));
+    const summary = el('p', 'project-card__summary');
+    body.append(summary);
 
+    let tags;
     if (project.tags?.length) {
-      const tags = el('ul', 'project-card__tags');
-      tags.setAttribute('aria-label', text(lang, 'projects.tags') || 'Tags');
+      tags = el('ul', 'project-card__tags');
       project.tags.forEach((tag) => tags.append(el('li', 'tag', pick(tag, lang))));
       body.append(tags);
     }
 
     link.append(media, body);
     item.append(link);
-    return item;
+    function updateText(language) {
+      const meta = [project.year, pick(project.company, language)].filter(Boolean).join(' • ');
+      year.textContent = typo(meta);
+      year.hidden = !meta;
+      title.textContent = typo(pick(project.cardTitle || project.title, language));
+      const description = pick(project.summary, language).replace(/(?<!\.)\.$/, '');
+      summary.textContent = typo(description);
+      summary.hidden = !description;
+      if (tags) {
+        tags.setAttribute('aria-label', text(language, 'projects.tags') || 'Tags');
+        project.tags.forEach((tag, i) => { tags.children[i].textContent = typo(pick(tag, language)); });
+      }
+    }
+
+    updateText(lang);
+    return {
+      item,
+      update(language) {
+        updateText(language);
+        const version = ++coverVersion;
+        coverObserver?.unobserve(media);
+        pendingCovers.delete(media);
+        const url = new URL(coverUrl(project, language), document.baseURI).href;
+        if (img.src === url) {
+          img.alt = pick(project.coverAlt, language);
+          return;
+        }
+
+        // Decode visible covers first. Offscreen covers can wait until they
+        // enter the viewport without showing an empty slot.
+        const load = () => {
+          const next = coverImage(language, 'eager');
+          next.decode().then(() => {
+            if (version !== coverVersion) return;
+            img.replaceWith(next);
+            img = next;
+          }).catch(() => { /* Keep the current cover if the replacement fails. */ });
+        };
+        const bounds = media.getBoundingClientRect();
+        if (coverObserver && (bounds.top >= innerHeight || bounds.bottom <= 0)) {
+          pendingCovers.set(media, load);
+          coverObserver.observe(media);
+        } else {
+          load();
+        }
+      }
+    };
   }
 
+  const cardsByList = new WeakMap();
   function fillList(list, projects, lang, headingTag) {
-    list.replaceChildren(...projects.map((p) => card(p, lang, headingTag)));
+    const current = cardsByList.get(list);
+    if (current) {
+      current.forEach((entry) => entry.update(lang));
+      return;
+    }
+    const cards = projects.map((project) => card(project, lang, headingTag));
+    cardsByList.set(list, cards);
+    list.replaceChildren(...cards.map((entry) => entry.item));
     list.dataset.count = String(projects.length);
   }
 

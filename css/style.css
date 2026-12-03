@@ -282,9 +282,14 @@ html:not([data-theme="dark"]) ::selection {
 ::view-transition-new(site-header) { animation: none; }
 ::view-transition-old(site-header) { display: none; }
 
-/* Loading: the page is hidden until the scripts have finished it (inline
-   script in <head>, js/main.js); the header takes its state without animating */
-html.is-booting body { visibility: hidden; }
+/* Let the styled shell paint while the translated labels are prepared. */
+html.is-localizing [data-i18n] { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.is-booting .hero-glass { visibility: hidden; }
+}
+
+/* The header takes its initial position without a transition. */
 html.is-booting .nav,
 html.is-booting .nav::before { transition: none; }
 /* opened at an anchor: placed there at once, no smooth scroll on the way */
@@ -2217,6 +2222,8 @@ html.menu-open { overflow: hidden; }
   margin: 0 auto;
   padding: var(--space-16) var(--content-pad) var(--space-section);
 }
+
+.projects-page > .section-title { max-width: none; }
 
 @media (max-width: 720px) {
   .projects-page { padding-top: var(--space-10); }

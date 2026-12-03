@@ -252,6 +252,7 @@ function applyLanguage(lang, { push = false } = {}) {
       dotsWatch.observe(document.body, { childList: true, subtree: true });
     }
   }
+  document.documentElement.classList.remove('is-localizing');
 }
 
 /* ============================================

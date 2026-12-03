@@ -892,13 +892,14 @@
     });
   }
 
-  // the picture of the other language replaces the old one once it is decoded
+  // Only the latest language may replace the cover, and only after decode.
+  let coverVersion = 0;
   function renderCover(cover, lang) {
+    const version = ++coverVersion;
     const pick = (value) => (value && typeof value === 'object' ? value[lang] ?? value.en : value);
     const img = new Image();
     img.width = pick(CASE.cover.width);
     img.height = pick(CASE.cover.height);
-    img.src = asset(pick(CASE.cover.src));
     img.alt = (typeof CONTENT !== 'undefined' && CONTENT[lang]?.[`${CASE.textKey}.alt01`]) || '';
     img.fetchPriority = 'high';
     if (CASE.cover.ratio) {
@@ -907,8 +908,13 @@
       img.style.objectPosition = CASE.cover.position || 'center';
     }
     const old = cover.querySelector('img');
+    const src = new URL(asset(pick(CASE.cover.src)), document.baseURI).href;
+    if (old?.src === src) { old.alt = img.alt; return; }
+    img.src = src;
     if (!old) { cover.append(img); return; }
-    img.decode().catch(() => {}).then(() => { if (old.isConnected) old.replaceWith(img); });
+    img.decode().then(() => {
+      if (version === coverVersion) old.replaceWith(img);
+    }).catch(() => { /* Keep the current cover if the replacement fails. */ });
   }
 
   /* Decorative video at the end of the case (e.g. an animated logo with a

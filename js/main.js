@@ -294,14 +294,9 @@ function placeAtAnchor() {
   });
 }
 
-/* Show the page (html.is-booting, set in <head>) once it is finished: in the
-   frame after all DOMContentLoaded handlers (language, cards, slides), before
-   it is painted. Put it at an anchor first, give the header the state for
-   that position while its transitions are still off, then show and tell
-   js/reveal.js ('pageready'). Back / forward: the browser puts the scroll
-   back by itself, a little after the page has loaded; stay hidden until it
-   has (the position this page had when it was left, saved on pagehide), and
-   put it there ourselves if the browser hasn't within 0.8 s. */
+/* Set the anchor and header state before enabling scroll reveal. The styled
+   shell can already be visible. On back / forward, let the browser restore
+   the saved position first and fall back to restoring it after 0.8 s. */
 const SCROLL_KEY = `scroll:${location.pathname}${location.search}`;
 window.addEventListener('pagehide', () => {
   try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch (e) {}
@@ -353,7 +348,7 @@ document.addEventListener('DOMContentLoaded', finishBoot);
 
 function assembleHeroGlass() {
   const scene = document.querySelector('.hero-glass');
-  if (!scene || getComputedStyle(scene).display === 'none') return;
+  if (!scene || !document.documentElement.classList.contains('is-booting') || getComputedStyle(scene).display === 'none') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const pieces = [...scene.querySelectorAll('.hg__p')];

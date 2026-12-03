@@ -123,15 +123,19 @@
     return card ? -shift / card : pos;
   }
 
-  // a new move while one is still on: the track is held exactly where it is
-  // (no jump to the end of the unfinished move) and, if that move was
-  // heading for a copy at either end, the hold is put one loop over, on the
-  // same picture, so the next move has a card to go to
+  // Rebase at a loop end only when the rendered position is in the
+  // duplicated interval. Rapid presses can reach a loop end as a destination
+  // while the track is still elsewhere on screen.
   function hold() {
     clearTimeout(settleTimer);
     let p = now();
-    if (pos === count + 1) { p -= count; pos = 1; }
-    else if (pos === 0) { p += count; pos = count; }
+    if (pos === count + 1) {
+      if (p >= count) p -= count;
+      pos = 1;
+    } else if (pos === 0) {
+      if (p <= 1) p += count;
+      pos = count;
+    }
     moving = false;
     const dest = pos;
     place(p, false);

@@ -12,10 +12,8 @@
      glass bar off from the page behind it.
    - Back / forward: no transition, the scroll
      restore in js/main.js stays as it is.
-   - The new page's first frame waits until it is
-     parsed (<link rel="expect"> in <head>); in that
-     frame js/main.js takes html.is-booting off, so
-     the page never fades in from an empty background.
+   - The shell can paint during parsing. A cross-fade is used only
+     when the incoming page is ready to act as a transition snapshot.
    Browsers without View Transitions: nothing here
    runs, links work as before.
    ============================================ */
@@ -58,9 +56,12 @@
     var nav = header();
     if (nav) nav.style.viewTransitionName = '';
     if (!e.viewTransition) return;
-    // still parsing (the expect link timed out): js/main.js hasn't shown
-    // the page yet, so it would fade in from nothing — load it the usual way
-    if (isTraverse(window.navigation && navigation.activation) || document.readyState === 'loading') {
+    // A slow navigation should paint normally until its content is ready.
+    var root = document.documentElement;
+    if (isTraverse(window.navigation && navigation.activation) ||
+        document.readyState === 'loading' ||
+        root.classList.contains('is-localizing') || root.classList.contains('is-anchoring') ||
+        document.querySelector('[data-case="title"]:empty, [data-projects]:empty')) {
       return skip(e.viewTransition);
     }
     name(nav, e.viewTransition);

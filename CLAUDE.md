@@ -124,10 +124,19 @@ Reference: the two HTML diagrams of AI Management Platform, «Как запро�
 - Breadcrumbs, company eyebrow, title, lead and cover share the catalogue’s 1400px container (`--content-width`) and gutters (`--content-pad`). Their left edge stays the same on cases with and without a cover.
 - Metadata, metrics and case content sit in the centred 880px column (`--case-col`). Keep the cover’s natural aspect ratio and existing corner radius.
 - Global navigation (header, breadcrumbs, language and theme switches, footer) keeps a stable position across pages whatever the width of the page's content container; align content to it, never the other way round.
-- Title `--fs-h1`, display bold, `max-width: min(22ch, --case-col)`; lead `--fs-body-lg`, muted, `max-width: 64ch` (about 70–80 characters a line). No `text-wrap: balance` on the lead; fix a bad break with a no-break space in the text instead.
+- The catalogue and Case Hero titles use the full inner width of the global container. Keep their existing type tokens, line height, accents and spacing. Let RU and EN wrap naturally when a single line does not fit. Keep meaningful word pairs together with the site typograph and use no forced line breaks or per-case limits.
+- Case lead `--fs-body-lg`, muted, `max-width: 64ch`. Use a no-break space for a bad break in the text and keep natural wrapping.
 - Vertical rhythm: breadcrumbs → eyebrow 40px (`--space-10`), eyebrow → title 12px, title → lead 24px, lead → cover `--space-content` (40–56px).
 - Check every case at 1440, 1024, 834 and 390, RU/EN, light/dark.
 
 **Implementation**
 - Explanatory diagrams in HTML/CSS (slide `type: 'diagram'`, js/case.js `diagrams`, css/case.css "DIAGRAMS"); raster images only for product screens and visuals that only work as a picture. HTML diagrams never open in the lightbox.
 - Reuse the shared types and classes first (`path`, `groups`, `.case-state`, `.case-ladder`, block types of js/case.js); add a new shared type when another case can use it, not per-case CSS.
+
+
+## Motion & Visual Stability Guidelines
+
+- Interrupt a carousel transition at its rendered position. Rebase by one cycle only when that position is in the duplicated interval. Keep the loop, normal timing and swipe behavior. Check bursts in both directions and reversals at the seam.
+- Update project card text in place on language changes. Keep the current cover until its replacement has decoded. A failed or outdated request leaves the current image visible. Keep native lazy loading on initial render and prioritize visible covers on a language switch. Check cold-cache, warm-cache, rapid switching and image errors.
+- Resolve theme and locale before first paint. Keep stylesheets render-blocking and let the styled shell paint while data loads. Hide only untranslated labels and individual animation elements that need an initial state. Skip a navigation cross-fade if the incoming snapshot is unready. Avoid document-wide visibility and parser-end rendering gates.
+- Respect `prefers-reduced-motion` for reveals, carousel transitions and autoplay, and navigation transitions. Verify changes in RU/EN, both themes, desktop and mobile, with warm and cold caches and a throttled connection. Record Safari and Chromium coverage separately.

@@ -42,7 +42,6 @@
 /* the eyebrow belongs to the title, like a section number to its heading (12) */
 .case-title {
   margin-top: var(--space-3);
-  max-width: min(22ch, var(--case-col));
   font-family: var(--font-display);
   font-size: var(--fs-h1);
   font-weight: var(--fw-bold);
