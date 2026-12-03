@@ -26,7 +26,7 @@
      orderInYear — порядок проектов с одинаковыми годами
                 (меньше — выше); без поля проект идёт после них
      tags     — теги карточки: одинаковые в RU и EN, без перевода
-                (индустрия, затем B2B, затем платформа: Fintech, Edtech, Travel, B2B, Mobile, Web)
+                (индустрия, затем B2B, затем платформа: FinTech, EdTech, Travel, B2B, Mobile, Web)
      featured — показывать на главной (не больше 4)
      ready    — страница кейса готова. Проекты с
                 ready: false на сайте не показываются.
@@ -47,7 +47,7 @@ const PROJECTS = [
     company: { en: 'The Netherlands Education Group', ru: 'The Netherlands Education Group' },
     startYear: 2020,
     endYear: 2021,
-    tags: ['Edtech', 'Mobile'],
+    tags: ['EdTech', 'Mobile'],
     featured: true,
     ready: true
   },
@@ -76,8 +76,8 @@ const PROJECTS = [
     // short title for cards and links; the case page has the full one
     title: { en: 'Multibank: MVP', ru: 'Мультибанк: MVP' },
     summary: {
-      en: 'A native in-app service in VTB Business that brings all external bank accounts into one mobile interface',
-      ru: 'Сервис внутри приложения ВТБ Бизнес, который собирает счета в других банках в одном мобильном интерфейсе'
+      en: 'A service within VTB Business, VTB’s banking app for SMEs, that brings accounts from other banks into one mobile interface',
+      ru: 'Сервис в ВТБ Бизнес, банковском приложении ВТБ для малого и среднего бизнеса, который собирает счета из других банков в одном мобильном интерфейсе'
     },
     // temporary: the hero picture of the case
     cover: 'images/cases/multibank/01.webp',
@@ -88,7 +88,7 @@ const PROJECTS = [
     startYear: 2022,
     endYear: 2022,
     orderInYear: 1,
-    tags: ['Fintech', 'B2B', 'Mobile'],
+    tags: ['FinTech', 'B2B', 'Mobile'],
     featured: true,
     ready: true
   },
@@ -96,7 +96,7 @@ const PROJECTS = [
     slug: 'multibank-main-screen',
     title: { en: 'Multibank: main screen redesign', ru: 'Мультибанк: редизайн главного экрана' },
     summary: {
-      en: 'A redesign of the Multibank main screen after the MVP: each bank got its own color, and users find the right account 31.8% faster',
+      en: 'A redesign of the Multibank main screen after the MVP: each bank got its own color, and users find the right account 31.8% faster',
       ru: 'Редизайн главного экрана Мультибанка после MVP: у каждого банка свой цвет, и нужный счёт находят на 31,8% быстрее'
     },
     // temporary: the hero picture of the case
@@ -107,7 +107,7 @@ const PROJECTS = [
     company: { en: 'VTB', ru: 'ВТБ' },
     startYear: 2023,
     endYear: 2023,
-    tags: ['Fintech', 'B2B', 'Mobile'],
+    tags: ['FinTech', 'B2B', 'Mobile'],
     featured: true,
     ready: true
   },
@@ -116,7 +116,7 @@ const PROJECTS = [
     title: { en: 'Perlem: AI-assisted assignment review', ru: 'Perlem: ИИ-ассистент для проверки заданий' },
     cardTitle: { en: 'AI-assisted assignment review', ru: 'ИИ-ассистент для проверки заданий' },
     summary: {
-      en: 'A teacher-controlled AI pre-check for assignment review: by the time a teacher opens a submission, the verdict is already there',
+      en: 'A teacher-controlled AI pre-check for assignment review: by the time a teacher opens a submission, the verdict is already there',
       ru: 'ИИ-проверка заданий под контролем учителя: к моменту, когда он открывает работу, вердикт уже готов'
     },
     cover: { en: 'images/cases/perlem-ai-review/en/01.webp', ru: 'images/cases/perlem-ai-review/ru/01.webp' },
@@ -127,7 +127,7 @@ const PROJECTS = [
     company: { en: 'Perlem', ru: 'Perlem' },
     startYear: 2025,
     endYear: 2025,
-    tags: ['Edtech', 'Web'],
+    tags: ['EdTech', 'Web'],
     featured: true,
     ready: true
   },
@@ -150,8 +150,33 @@ const PROJECTS = [
     company: { en: 'Perlem', ru: 'Perlem' },
     startYear: 2026,
     endYear: 2026,
-    tags: ['Edtech', 'Web'],
+    orderInYear: 1,
+    tags: ['EdTech', 'Web'],
     featured: true,
+    ready: true
+  },
+  {
+    slug: 'ai-management-platform',
+    title: { en: 'AI Management Platform', ru: 'Система управления ИИ' },
+    summary: {
+      en: 'An admin panel for managing the school’s AI assistant models, configuring limits, and monitoring resource usage.',
+      ru: 'Админ-панель для управления моделями школьного ИИ‑ассистента, настройки лимитов и мониторинга расхода ресурсов.'
+    },
+    cover: { en: 'images/cases/ai-management-platform/en/cover-small.webp', ru: 'images/cases/ai-management-platform/ru/cover-small.webp' },
+    coverAlt: {
+      en: 'Perlem admin screens with statistics and limits, next to an illustration of a school staff member at a laptop and the line “AI configuration and monitoring tool for school staff”',
+      ru: 'Экраны админки Perlem со статистикой и лимитами, рядом иллюстрация сотрудницы школы за ноутбуком и подпись «Панель настройки и контроля работы ИИ для сотрудников школы»'
+    },
+    coverWidth: 1274,
+    coverHeight: 952,
+    coverPosition: 'center',
+    year: '2026',
+    company: { en: 'Perlem', ru: 'Perlem' },
+    startYear: 2026,
+    endYear: 2026,
+    orderInYear: 2,
+    tags: ['EdTech', 'B2B', 'Admin', 'Web'],
+    featured: false,
     ready: true
   }
 ];

@@ -103,7 +103,9 @@
     head.insertAdjacentHTML('beforeend', ARROW);
     body.append(head);
 
-    const summary = pick(project.summary, lang);
+    // a card's short description has no final full stop (CLAUDE.md); the same text
+    // keeps its stop in the page's meta description, so it is dropped only here
+    const summary = pick(project.summary, lang).replace(/(?<!\.)\.$/, '');
     if (summary) body.append(el('p', 'project-card__summary', summary));
 
     if (project.tags?.length) {

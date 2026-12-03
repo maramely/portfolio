@@ -63,7 +63,19 @@
       + '<path d="M14.6 5.3A8.5 8.5 0 1 0 18.7 9.4"/><circle cx="11" cy="13" r="4.5"/>'
       + '<path d="M11 13 20 4"/><path d="M19 5V2M19 5h3M17 7V4M17 7h3"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
-      + '<path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+      + '<path d="M4 12h16M14 6l6 6-6 6"/></svg>',
+    // people: who something is for
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    // rings: what something applies to
+    aim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+      + '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    // dial: how much
+    gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
+    // pie: how something is shared
+    pie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>'
   };
 
   // decorative: the text next to it says the same
@@ -490,6 +502,88 @@
   // playOnce videos that have already started; slides are rebuilt on a language switch
   const playedOnce = new Set();
 
+  /* ---------- Diagrams: explanatory schemes in HTML (not pictures) ----------
+     A slide { id, type: 'diagram', diagram: 'path' | 'groups' } takes its text
+     from <textKey>.dgNN in data/content.js, so it follows the language and the
+     theme, reflows on phones and never opens in the lightbox.
+     path   — steps on the left, what happens on the right, joined by one line:
+              { title, steps: [{ title, text }], stops: [[ stop… ]], note }
+              a stop is { note, sub } (plain text), { hint } (small muted line)
+              or { prio, name, state, label }: state 'warn' | 'ok' | 'idle';
+              the first and the last stops end the line
+     groups — a 2×2 grid of panels (4 columns on very wide, 1 on phones) and a rule:
+              { title, groups: [{ icon, term, title, items: [[name, sub?]], note }],
+                rule: { title, text, ladder: [low … high], ladderNote, after } } */
+  const diagrams = {
+    path(data) {
+      const fig = el('figure', 'case-dg case-path');
+      if (data.title) fig.append(el('figcaption', 'case-dg__title', data.title));
+      const grid = el('div', 'case-path__grid');
+      const last = (data.steps || []).length - 1;
+      (data.steps || []).forEach((step, i) => {
+        const s = el('div', 'case-path__step');
+        s.append(el('span', 'case-dg__num', String(i + 1)), el('p', 'case-path__h', step.title), el('p', 'case-path__p', step.text));
+        const stop = el('div', `case-path__stop${i === 0 ? ' case-path__stop--start' : ''}${i === last ? ' case-path__stop--end' : ''}`);
+        ((data.stops || [])[i] || []).forEach((part) => {
+          if (part.hint) { stop.append(el('p', 'case-path__hint', part.hint)); return; }
+          if (part.note) {
+            const n = el('p', 'case-path__note');
+            n.append(el('b', null, part.note));
+            if (part.sub) n.append(el('span', null, part.sub));
+            stop.append(n);
+            return;
+          }
+          const item = el('div', `case-path__item case-path__item--${part.state || 'idle'}`);
+          if (part.prio) item.append(el('span', 'case-path__prio', part.prio));
+          item.append(el('span', 'case-path__name', part.name));
+          if (part.label) item.append(el('span', `case-state case-state--${part.state || 'idle'}`, part.label));
+          stop.append(item);
+        });
+        if (stop.querySelector('.case-path__item')) stop.classList.add('case-path__stop--item');
+        grid.append(s, stop);
+      });
+      fig.append(grid);
+      if (data.note) fig.append(el('p', 'case-dg__foot', data.note));
+      return fig;
+    },
+    groups(data) {
+      const fig = el('figure', 'case-dg case-groups');
+      if (data.title) fig.append(el('figcaption', 'case-dg__title', data.title));
+      const grid = el('div', 'case-groups__grid');
+      (data.groups || []).forEach((g, i) => {
+        const box = el('section', 'case-groups__box');
+        const head = el('p', 'case-groups__head');
+        head.append(el('span', 'case-groups__num', String(i + 1)), el('span', null, g.term));
+        if (g.icon) head.append(icon(g.icon));
+        const list = el('ul', 'case-groups__list');
+        (g.items || []).forEach(([name, sub]) => {
+          const li = el('li');
+          li.append(el('b', null, name));
+          if (sub) li.append(el('span', null, sub));
+          list.append(li);
+        });
+        box.append(head, el('p', 'case-groups__title', g.title), list);
+        if (g.note) box.append(el('p', 'case-groups__note', g.note));
+        grid.append(box);
+      });
+      fig.append(grid);
+      const rule = data.rule;
+      if (rule) {
+        const r = el('div', 'case-groups__rule');
+        r.append(el('p', 'case-groups__rule-title', rule.title), el('p', 'case-groups__rule-text', rule.text));
+        if (rule.ladder?.length) {
+          const ladder = el('ol', 'case-ladder');
+          rule.ladder.forEach((step) => ladder.append(el('li', 'case-ladder__step', step)));
+          r.append(ladder);
+          if (rule.ladderNote) r.append(el('p', 'case-ladder__note', rule.ladderNote));
+        }
+        if (rule.after) r.append(el('p', 'case-groups__rule-after', rule.after));
+        fig.append(r);
+      }
+      return fig;
+    }
+  };
+
   const renderers = {
     meta(list, items) {
       items.forEach(({ label, value }) => {
@@ -632,6 +726,20 @@
           return;
         }
 
+        // an HTML diagram on the same card as a picture; no lightbox, no zoom
+        if (type === 'diagram') {
+          const data = text(`${CASE.textKey}.dg${number}`);
+          const build = diagrams[file.diagram];
+          if (!data || !build) return;
+          card.classList.add('case-shot--diagram');
+          card.append(build(data));
+          const caption = text(`${CASE.textKey}.cap${number}`);
+          [].concat(caption || []).forEach((line) => card.append(el('p', 'case-shot__caption', line)));
+          item.append(card);
+          list.append(item);
+          return;
+        }
+
         // an image card: the picture is a button that opens the lightbox
         const imageCard = (shot, imgSrc, imgWidth, imgHeight, imgNumber, fallbackSrc, labelKey = 'case.zoom') => {
           const img = new Image();
@@ -688,7 +796,31 @@
           return;
         }
 
+        // narrow: '70%' — a tall picture takes only this share of the column on desktop
+        if (file.narrow) {
+          card.classList.add('case-shot--narrow');
+          card.style.setProperty('--shot-max', file.narrow);
+        }
         item.append(imageCard(card, src, width, height, number, fallback(file.src)));
+
+        // mobile: [{ id, src, width, height }] — on phones these pictures, one under
+        // another, replace the wide one (e.g. a row of forms becomes a column);
+        // each opens in the lightbox on its own, alt keys use each id
+        if (Array.isArray(file.mobile) && file.mobile.length) {
+          card.classList.add('case-shot--wide-only');
+          const stackCard = el('div', 'case-shot case-shot--stack');
+          const stack = el('div', 'case-stack');
+          file.mobile.forEach((image) => {
+            const part = imageCard(el('div'), pick(image.src) || '', pick(image.width), pick(image.height),
+              image.id, fallback(image.src));
+            part.querySelector('.case-shot__caption')?.remove();
+            stack.append(...part.childNodes);
+          });
+          stackCard.append(stack);
+          const caption = text(`${CASE.textKey}.cap${number}`);
+          [].concat(caption || []).forEach((line) => stackCard.append(el('p', 'case-shot__caption', line)));
+          item.append(stackCard);
+        }
         list.append(item);
       });
     }

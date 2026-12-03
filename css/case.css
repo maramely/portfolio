@@ -70,7 +70,7 @@
 
 .case-lead {
   margin-top: var(--space-6);
-  max-width: 56ch;
+  max-width: 64ch; /* about 70–80 characters a line, a little over half the cover */
   font-size: var(--fs-body-lg);
   line-height: var(--lh-body);
   color: var(--color-text-muted);
@@ -1090,6 +1090,31 @@
 
 .case-shot__caption + .case-shot__caption { padding-top: 0; }
 
+/* slide option narrow: '70%' — a tall picture takes only part of the column on desktop */
+@media (min-width: 1024px) {
+  .case-shot--narrow {
+    max-width: var(--shot-max, 70%);
+    margin-inline: auto;
+  }
+}
+
+/* slide option mobile: on phones the pictures go one under another instead of
+   the wide one; they share the light ground of the wide picture */
+.case-shot--stack { display: none; }
+
+@media (max-width: 720px) {
+  .case-shot--wide-only { display: none; }
+  .case-shot--stack { display: block; }
+}
+
+.case-stack {
+  background: #f7f6f9;
+  border-radius: calc(var(--radius-md) - var(--shot-inset));
+  overflow: hidden;
+}
+
+.case-stack img { border-radius: 0; }
+
 /* tiles (pair option tile: '4 / 3'): every tile of a pair has the same size whatever
    the picture; the picture is pressed to the top and fades out at the bottom through
    a mask, so it works on any background. Caption under the tile, side by side from 721px */
@@ -1379,4 +1404,235 @@ html.is-scroll-locked {
 
 @media (max-width: 360px) {
   .case-meta { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   DIAGRAMS — explanatory schemes in HTML (js/case.js, diagrams)
+   The reference for custom blocks (CLAUDE.md, Case Study Visual Guidelines):
+   site fonts and tokens only, neutral panels, one accent path,
+   semantic colours with a word next to them, a few line icons.
+   ============================================ */
+
+/* the same tile as a picture, with room for text inside */
+.case-shot--diagram { padding: clamp(var(--space-5), 4.5vw, var(--space-12)); }
+.case-shot--diagram .case-shot__caption { padding: var(--space-5) 0 0; }
+
+.case-dg {
+  container-type: inline-size;
+  --dot: 0.75rem;        /* a stop on the path */
+  --node: 1.75rem;       /* a step number */
+}
+.case-dg__title {
+  margin-bottom: var(--space-7);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+/* a step number: a filled accent circle */
+.case-dg__num {
+  width: var(--node); height: var(--node);
+  display: inline-grid; place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+.case-dg__foot {
+  margin-top: var(--space-6);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* a state: a dot and a word, never colour alone */
+.case-state {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+.case-state::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.case-state--warn { color: var(--color-partial-text); }
+.case-state--ok { color: var(--color-positive-text); }
+.case-state--idle { color: var(--color-text-muted); }
+.case-state--idle::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ---------- path: steps on the left, what happens on the right ---------- */
+.case-path__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-12);
+}
+.case-path__step {
+  display: grid; gap: var(--space-2);
+  align-content: start; justify-items: start;
+  padding-bottom: var(--space-6);
+}
+.case-path__h {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.case-path__p { font-size: 0.9375rem; line-height: var(--lh-body); color: var(--color-text-muted); text-wrap: pretty; }
+
+.case-path__stop {
+  --dot-top: 0.375rem;
+  position: relative;
+  padding: 0 0 var(--space-6) calc(var(--dot) + var(--space-5));
+  display: grid; gap: var(--space-3); align-content: start;
+}
+.case-path__stop--item { --dot-top: 1.25rem; }
+/* one accent line across the rows, from the first dot to the last one */
+.case-path__stop::before {
+  content: ''; position: absolute;
+  left: calc(var(--dot) / 2 - 1px); top: 0; bottom: 0;
+  width: 2px; background: var(--color-accent);
+}
+.case-path__stop--start::before { top: var(--dot-top); }
+.case-path__stop--end::before { bottom: auto; height: var(--dot-top); }
+.case-path__stop::after {
+  content: ''; position: absolute; left: 0; top: var(--dot-top);
+  width: var(--dot); height: var(--dot); border-radius: 50%;
+  background: var(--color-surface); box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.case-path__stop--end::after { background: var(--color-positive-text); box-shadow: none; }
+
+.case-path__note { display: grid; gap: 2px; }
+.case-path__note b { font-weight: var(--fw-semibold); }
+.case-path__note span, .case-path__hint { font-size: var(--fs-small); line-height: var(--lh-ui); color: var(--color-text-muted); }
+
+.case-path__item {
+  display: grid; gap: 2px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.case-path__prio { font-size: var(--fs-caption); color: var(--color-text-muted); }
+.case-path__name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+  white-space: nowrap;
+}
+.case-path__item .case-state { margin-top: var(--space-1); }
+.case-path__item--warn .case-path__name,
+.case-path__item--idle .case-path__name { color: var(--color-text-muted); }
+/* the outcome: semantic green */
+.case-path__item--ok { background: var(--color-positive-tint); box-shadow: inset 0 0 0 1.5px var(--color-positive-text); }
+.case-path__item--ok .case-path__prio { color: var(--color-text); }
+/* out of the path: dashed, no fill */
+.case-path__item--idle { margin-top: var(--space-2); background: none; outline: 1.5px dashed var(--color-border-strong); outline-offset: -1.5px; }
+
+/* narrow: one column; the step numbers sit on the line */
+@container (max-width: 560px) {
+  .case-path__grid { grid-template-columns: minmax(0, 1fr); }
+  .case-path__step, .case-path__stop { position: relative; padding-left: calc(var(--node) + var(--space-4)); }
+  .case-path__step { padding-bottom: var(--space-3); }
+  .case-path__stop { padding-bottom: var(--space-6); }
+  .case-path__step::before {
+    content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: 0; bottom: 0;
+    width: 2px; background: var(--color-accent);
+  }
+  .case-path__step:first-child::before { top: calc(var(--node) / 2); }
+  .case-path__stop::before { left: calc(var(--node) / 2 - 1px); }
+  .case-path__stop--start::before { top: 0; }
+  .case-path__step .case-dg__num { position: absolute; left: 0; top: -0.125rem; z-index: 1; }
+  .case-path__stop::after { display: none; }
+  .case-path__stop--end::after { display: block; left: calc(var(--node) / 2 - var(--dot) / 2); }
+}
+
+/* ---------- groups: neutral panels in a 2×2 grid, and a rule under them ---------- */
+.case-groups__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@container (min-width: 60rem) { .case-groups__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 480px) { .case-groups__grid { grid-template-columns: minmax(0, 1fr); } }
+.case-groups__box {
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.case-groups__head {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-small); line-height: var(--lh-ui);
+  color: var(--color-text-muted);
+}
+/* small text stays in the text colour (the accent is for large text and fills) */
+.case-groups__num { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--color-text); }
+.case-groups__head .case-icon { margin-left: auto; color: var(--color-accent); }
+.case-groups__title {
+  margin: var(--space-1) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+}
+.case-groups__list { list-style: none; display: grid; gap: 0.625rem; }
+.case-groups__list b { display: block; font-weight: var(--fw-medium); line-height: 1.35; }
+.case-groups__list span { display: block; font-size: var(--fs-small); line-height: 1.4; color: var(--color-text-muted); }
+.case-groups__note { margin-top: var(--space-3); max-width: 40ch; font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); text-wrap: pretty; }
+
+.case-groups__rule {
+  position: relative;
+  margin-top: var(--space-8); padding-top: var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+/* the site's block rule: a hairline with an accent start (as .case-columns) */
+.case-groups__rule::before {
+  content: ''; position: absolute; left: 0; top: -1px;
+  width: var(--case-accent-stroke); height: var(--case-accent-stroke-weight); background: var(--color-accent);
+}
+.case-groups__rule-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+}
+.case-groups__rule-text { margin-top: var(--space-2); max-width: 52ch; text-wrap: pretty; }
+.case-groups__rule-after { margin-top: var(--space-4); max-width: 52ch; font-size: 0.9375rem; color: var(--color-text-muted); text-wrap: pretty; }
+
+/* a priority that grows: neutral → tinted → filled, left to right */
+.case-ladder {
+  list-style: none;
+  margin-top: var(--space-4);
+  display: flex; align-items: center; gap: var(--space-6);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+}
+.case-ladder__step {
+  position: relative;
+  padding: 0.625rem var(--space-4);
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+.case-ladder__step:nth-child(2) { background: var(--color-accent-tint); color: var(--color-text); }
+.case-ladder__step:last-child { background: var(--color-accent-fill); color: var(--color-on-accent); font-weight: var(--fw-bold); }
+.case-ladder__step + .case-ladder__step::before {
+  content: ''; position: absolute; left: calc(-1 * var(--space-6) / 2 - 0.45rem); top: calc(50% - 0.25rem);
+  width: 0.5rem; height: 0.5rem;
+  border-top: 1.5px solid var(--color-text-muted); border-right: 1.5px solid var(--color-text-muted);
+  transform: rotate(45deg);
+}
+.case-ladder__note { margin-top: var(--space-2); font-size: var(--fs-small); color: var(--color-text-muted); }
+@container (max-width: 480px) {
+  .case-ladder { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .case-ladder__step:nth-child(2) { margin-left: var(--space-5); }
+  .case-ladder__step:nth-child(3) { margin-left: var(--space-10); }
+  .case-ladder__step + .case-ladder__step::before { left: 0.4rem; top: calc(-1 * var(--space-5) / 2 - 0.35rem); transform: rotate(135deg); }
 }
