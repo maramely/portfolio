@@ -25,7 +25,11 @@
       document.querySelector('meta[name="theme-color"]').content = '#F8F3F5';
     })();
   </script>
-  <script>location.replace('/?lang=en' + location.hash);</script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    params.set('lang', 'en');
+    location.replace('/?' + params + location.hash);
+  </script>
   <meta http-equiv="refresh" content="0; url=/?lang=en" />
 </head>
 <body>

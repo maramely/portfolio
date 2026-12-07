@@ -80,7 +80,7 @@ Home page, Featured Projects (max 4):
 3. Student Assignment Statuses (`perlem-student-statuses`).
 4. Multibank: MVP (`multibank`).
 
-Catalogue, All Projects (projects.html):
+Catalogue, All Projects (`/projects`):
 1. AI Management Platform.
 2. Design System Contribution.
 3. Student Assignment Statuses.
@@ -90,6 +90,13 @@ Catalogue, All Projects (projects.html):
 7. All other projects from newest to oldest.
 
 Keep the existing “View all projects” link after the four featured cards. "Next project" follows the catalogue order in a loop. Design System Contribution stays `noindex` during local review.
+
+### Public URLs
+
+- Use `/` for the canonical home, `/projects` for the catalogue and `/cases/<slug>` for every case. Link to catalogue and case routes without `.html` or a trailing slash.
+- Keep the source files at `index.html`, `projects.html` and `cases/<slug>.html`. GitHub Pages serves clean routes from these files. Keep the old catalogue and case URLs working as aliases with the same HTML.
+- Use the clean absolute URL in `canonical`, `og:url` and `sitemap.xml`. Link to clean routes from navigation, breadcrumbs, cards, Next Project and case content.
+- The home language addresses are `/en` and `/ru`. On the catalogue and case pages, use `?lang=en` or `?lang=ru` when specifying a language. Preserve other query parameters, fragments and navigation history on language switches.
 
 ## Project cards
 

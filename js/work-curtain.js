@@ -82,7 +82,7 @@
 
     cta = document.createElement('a');
     cta.className = 'curtain__cta';
-    cta.href = `${ROOT}projects.html`;
+    cta.href = `${ROOT}projects`;
     cta.setAttribute('aria-label', count ? `${text('projects.title')} (${count})` : text('projects.title'));
     cta.innerHTML = '<span class="curtain__inner">'
       + (count ? '<span class="curtain__count"></span>' : '')

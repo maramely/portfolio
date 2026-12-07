@@ -47,7 +47,7 @@
     || (a.orderInYear ?? Infinity) - (b.orderInYear ?? Infinity)
     || (b.startYear ?? 0) - (a.startYear ?? 0);
   const ready = PROJECTS.filter((p) => p.ready).sort(byDate);
-  const caseHref = (p) => `${ROOT}cases/${p.slug}.html`;
+  const caseHref = (p) => `${ROOT}cases/${p.slug}`;
   const text = (lang, key) => (typeof CONTENT !== 'undefined' && CONTENT[lang]?.[key]) || '';
   const pick = (value, lang) => (value && typeof value === 'object' ? value[lang] ?? value.en : value) || '';
   // covers carry the same ?v= as the scripts and styles (see js/case.js)
@@ -271,8 +271,8 @@
   // Breadcrumbs: one list for every page of the portfolio; the levels
   // above the current page are links, the current page is plain text
   function renderCrumbs(lang) {
-    const levels = [{ crumb: 'home', href: `${ROOT}index.html#projects`, label: text(lang, 'crumbs.home') }];
-    const cases = { crumb: 'projects', href: `${ROOT}projects.html`, label: text(lang, 'crumbs.cases') };
+    const levels = [{ crumb: 'home', href: `${ROOT || './'}#projects`, label: text(lang, 'crumbs.home') }];
+    const cases = { crumb: 'projects', href: `${ROOT}projects`, label: text(lang, 'crumbs.cases') };
     if (PAGE === 'projects') levels.push({ label: cases.label });
     else if (PAGE === 'case') {
       const project = currentProject();

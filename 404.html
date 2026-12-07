@@ -10,9 +10,9 @@
   <link rel="manifest" href="/site.webmanifest" />
   <title>Marina Tkachenko — Senior Product Designer</title>
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://marinatkachenko.com/404.html" />
+  <link rel="canonical" href="https://marinatkachenko.com/404" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://marinatkachenko.com/404.html" />
+  <meta property="og:url" content="https://marinatkachenko.com/404" />
   <meta property="og:title" content="Marina Tkachenko — Senior Product Designer" />
   <meta property="og:description" content="Senior Product Designer · FinTech, EdTech, Software Development." />
   <meta property="og:image" content="https://marinatkachenko.com/images/og/cover-home.jpg" />
@@ -27,7 +27,10 @@
        pretty …/en or …/ru address. */
     (function () {
       var m = location.pathname.match(/^(.*\/)(en|ru)\/?$/);
-      if (m) location.replace(m[1] + '?lang=' + m[2] + location.hash);
+      if (!m) return;
+      var params = new URLSearchParams(location.search);
+      params.set('lang', m[2]);
+      location.replace(m[1] + '?' + params + location.hash);
     })();
   </script>
   <link rel="stylesheet" href="/css/tokens.css" />

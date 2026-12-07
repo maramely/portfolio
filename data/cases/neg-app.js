@@ -6,7 +6,8 @@
    Как сделать новый кейс:
    1. Скопировать этот файл → data/cases/<slug>.js
    2. Скопировать cases/neg-app.html → cases/<slug>.html
-      и поменять в нём одну строку: путь к data-файлу
+      и обновить путь к data-файлу. Публичный адрес
+      /cases/<slug> использовать в canonical, og:url и sitemap.xml.
    3. Положить картинки в images/cases/<slug>/
       и перечислить их в slides (в нужном порядке)
    4. Добавить проект в data/projects.js (ready: true) —

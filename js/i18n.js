@@ -6,7 +6,8 @@
       (для alt картинок — data-i18n-alt, для aria-label — data-i18n-aria, для href — data-i18n-href)
    2. При переключении языка мы проходим по всем
       таким элементам и берём перевод из CONTENT
-   3. Язык живёт в адресе: …/en или …/ru
+   3. Язык живёт в адресе: …/en или …/ru на главной,
+      ?lang=en или ?lang=ru после переключения на других страницах
       (если страница открыта файлом — адрес не
       меняется, язык всё равно переключается).
       Переключатель меняет адрес без перезагрузки
@@ -28,15 +29,27 @@ function siteBase() {
   return path;
 }
 
-// the home page lives at the site root, …/index.html or …/en|/ru
-function isHomePage() {
-  return /\/(index\.html|en\/?|ru\/?)?$/.test(location.pathname);
-}
-
 function langFromUrl() {
   const fromPath = location.pathname.match(LANG_IN_PATH)?.[1];
   const fromQuery = new URLSearchParams(location.search).get('lang');
   return [fromPath, fromQuery].find((l) => LANGS.includes(l)) || null;
+}
+
+function languageUrl(lang) {
+  const url = new URL(location.href);
+  if (location.protocol.startsWith('http') && document.documentElement.dataset.page === 'home') {
+    url.pathname = siteBase() + lang;
+    url.searchParams.delete('lang');
+  } else {
+    url.searchParams.set('lang', lang);
+  }
+  return url;
+}
+
+function updateLanguageLinks() {
+  document.querySelectorAll('.lang-switch__opt').forEach((option) => {
+    option.href = languageUrl(option.dataset.lang).href;
+  });
 }
 
 /* Job duration under role/dates: data-start="2025-03" data-end="2025-10|present".
@@ -224,17 +237,18 @@ function applyLanguage(lang, { push = false } = {}) {
     else opt.removeAttribute('aria-current');
   });
 
-  // keep the address in sync: …/en or …/ru (hash is preserved).
-  // Only over http(s) — a page opened as a file may not change its path —
-  // and only on the home page: other pages (cases/*.html) keep their address.
-  if (location.protocol.startsWith('http') && isHomePage()) {
-    const url = siteBase() + lang + location.hash;
-    if (url !== location.pathname + location.search + location.hash) {
+  if (location.protocol.startsWith('http')) {
+    const home = document.documentElement.dataset.page === 'home';
+    // Non-home pages keep the entry URL on load, including old .html aliases.
+    const url = push || home ? languageUrl(lang).href : location.href;
+    const addressChanged = url !== location.href;
+    if (addressChanged || history.state?.lang !== lang) {
       try {
-        history[push ? 'pushState' : 'replaceState']({ lang }, '', url);
+        history[push && addressChanged ? 'pushState' : 'replaceState']({ ...history.state, lang }, '', url);
       } catch (e) { /* keep the current address */ }
     }
   }
+  updateLanguageLinks();
 
   try { localStorage.setItem('site-lang', lang); } catch (e) {}
 
@@ -318,6 +332,7 @@ function initLanguage() {
   // handlers first: the switch keeps working even if something below fails
   document.querySelectorAll('.lang-switch__opt').forEach((opt) => {
     opt.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (opt.dataset.lang !== document.documentElement.lang) {
         applyLanguage(opt.dataset.lang, { push: true });
@@ -325,15 +340,17 @@ function initLanguage() {
     });
   });
 
-  // back / forward between /en and /ru
-  window.addEventListener('popstate', () => {
-    const lang = langFromUrl();
-    if (lang) applyLanguage(lang);
+  // Entries without an explicit language keep the language they first opened in.
+  window.addEventListener('popstate', (event) => {
+    const lang = langFromUrl() || event.state?.lang;
+    if (LANGS.includes(lang) && lang !== document.documentElement.lang) applyLanguage(lang);
+    else updateLanguageLinks();
   });
+  window.addEventListener('hashchange', updateLanguageLinks);
 
   let saved = null;
   try { saved = localStorage.getItem('site-lang'); } catch (e) {}
-  applyLanguage(langFromUrl() || (LANGS.includes(saved) ? saved : 'en'));
+  applyLanguage(langFromUrl() || [history.state?.lang, saved, 'en'].find((lang) => LANGS.includes(lang)));
 }
 
 document.addEventListener('DOMContentLoaded', initLanguage);
