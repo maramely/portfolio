@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../" data-page="case">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="../icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <title>Design System Contribution — Marina Tkachenko</title>
+  <meta name="description" content="Designing and refining components for Perlem’s web and mobile design libraries, and building an AI-assisted workflow in Figma." />
+  <link rel="canonical" href="https://marinatkachenko.com/cases/design-system-contribution.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://marinatkachenko.com/cases/design-system-contribution.html" />
+  <meta property="og:title" content="Design System Contribution — Marina Tkachenko" />
+  <meta property="og:description" content="Designing and refining components for Perlem’s web and mobile design libraries, and building an AI-assisted workflow in Figma." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:image" content="https://marinatkachenko.com/images/cases/design-system-contribution/en/cover.webp" />
+  <meta property="og:image:width" content="2600" />
+  <meta property="og:image:height" content="1464" />
+  <meta property="og:image:alt" content="Perlem design system cover with examples of Progress Bar, Pagination and Tag" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://marinatkachenko.com/images/cases/design-system-contribution/en/cover.webp" />
+
+  <!-- Language and theme before first paint: the address, then the saved choice, then English and dark (same order as js/i18n.js) -->
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#150E14" />
+  <script>
+    (function () {
+      var root = document.documentElement, lang = null, theme = null;
+      var query = new URLSearchParams(location.search).get('lang');
+      var path = (location.pathname.match(/\/(en|ru)\/?$/) || [])[1];
+      try { lang = localStorage.getItem('site-lang'); theme = localStorage.getItem('site-theme'); } catch (e) {}
+      if (query === 'en' || query === 'ru') lang = query;
+      if (path) lang = path;
+      root.lang = lang === 'ru' ? 'ru' : 'en';
+      const english = {
+        title: document.title,
+        description: document.querySelector('meta[name="description"]').content,
+        imageAlt: document.querySelector('meta[property="og:image:alt"]').content
+      };
+      const russian = {
+        title: 'Развитие дизайн-системы — Марина Ткаченко',
+        description: 'Проектирование и доработка компонентов Perlem для веба и мобильного приложения. Работа с дизайн-системой в Figma с помощью ИИ‑агента.',
+        imageAlt: 'Обложка кейса о дизайн-системе Perlem с примерами Progress Bar, Pagination и Tag'
+      };
+      const updateMetadata = (language) => {
+        const ru = language === 'ru';
+        const { title, description, imageAlt } = ru ? russian : english;
+        document.title = title;
+        document.querySelector('meta[name="description"]').content = description;
+        document.querySelector('meta[property="og:title"]').content = title;
+        document.querySelector('meta[property="og:description"]').content = description;
+        document.querySelector('meta[property="og:image:alt"]').content = imageAlt;
+        document.querySelector('meta[property="og:locale"]').content = ru ? 'ru_RU' : 'en_US';
+        document.querySelector('meta[property="og:locale:alternate"]').content = ru ? 'en_US' : 'ru_RU';
+      };
+      updateMetadata(root.lang);
+      document.addEventListener('langchange', ({ detail }) => updateMetadata(detail.lang));
+      if (theme !== 'light') return;
+      root.dataset.theme = 'light';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#F8F3F5';
+    })();
+  </script>
+
+  <!-- Keep untranslated labels and the initial motion state out of the first frame. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('is-booting');
+      if (root.lang === 'ru') root.classList.add('is-localizing');
+      setTimeout(function () { root.classList.remove('is-booting'); }, 1500);
+    })();
+  </script>
+
+  <!-- page transitions: in place before the first frame (js/page-transition.js) -->
+  <script src="../js/page-transition.js?v=20261203u"></script>
+
+  <link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Russian pages also need the Cyrillic body font -->
+  <script>
+    (function () {
+      if (document.documentElement.lang !== 'ru') return;
+      var font = document.createElement('link');
+      font.rel = 'preload'; font.as = 'font'; font.type = 'font/woff2'; font.crossOrigin = '';
+      font.href = '../fonts/inter-cyrillic-wght-normal.woff2';
+      document.head.append(font);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../css/tokens.css?v=20261203s" />
+  <link rel="stylesheet" href="../css/style.css?v=20261203u" />
+  <link rel="stylesheet" href="../css/case.css?v=20261207e" />
+  <style>
+    #results .case-stats__card {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    #results .case-stats__value {
+      padding-inline-end: var(--space-8);
+    }
+
+    #results {
+      --illustration-opacity: 0.6;
+    }
+
+    [data-theme="dark"] #results {
+      --illustration-opacity: 0.3;
+    }
+
+    .case-stats__illustration {
+      position: absolute;
+      z-index: -1;
+      inset-block-start: var(--space-7);
+      inset-inline-end: var(--space-7);
+      width: calc(var(--illustration-size) * 1px);
+      height: calc(var(--illustration-size) * 1px);
+      object-fit: contain;
+      object-position: top right;
+      opacity: var(--illustration-opacity);
+      transform-origin: top right;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .case-stats__illustration {
+        transition: transform 1000ms ease-in-out;
+      }
+
+      #results.is-awaiting-illustrations .case-stats__illustration {
+        transform: translate(50px, -72px) scale(calc(156 / var(--illustration-size)));
+      }
+    }
+
+    .case-intro > .case-lead {
+      max-width: 75%;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 1024px) {
+      .case-intro > .case-lead { max-width: none; }
+    }
+
+    .case-contents {
+      width: min(var(--case-col), calc(100% - 2 * var(--content-pad)));
+      margin: var(--case-cards-gap) auto 0;
+      padding: var(--space-6) calc(var(--space-7) + 1px);
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+    }
+
+    .case-contents__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      list-style: none;
+    }
+
+    .case-contents__links > li { min-width: 0; }
+
+    .case-contents__links .pill {
+      padding: var(--space-2) var(--space-3);
+    }
+
+    .case-contents__arrow {
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+    }
+
+    .case-contents__links .pill:is(:hover, :focus-visible) {
+      background: var(--color-surface-soft);
+    }
+
+    /* Other Components uses the shared pair renderer and lightbox. */
+    .case-slide:has(> .case-pair img[src*="/oc-"]) {
+      --component-inset: var(--space-4);
+      --component-heading-gap: var(--space-2);
+      --component-media-gap: var(--space-4);
+      --component-caption-size: var(--fs-small);
+      /* Match the baked-in UI-kit surfaces so the media reads as one plane. */
+      --component-demo-surface: #f6f6f9;
+    }
+
+    .case-gallery__list:not(.case-canvas) > .case-slide:has(> .case-pair :is(.case-shot, .case-tag-column) .case-shot__zoom img[src*="/oc-"]) {
+      margin-top: calc(var(--case-media-gap) - var(--case-section-gap));
+    }
+
+    .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) {
+      padding: var(--component-inset);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) > .case-sec {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: var(--component-heading-gap);
+      margin-bottom: var(--component-media-gap);
+    }
+
+    .case-slide:has(> .case-pair img[src*="/oc-"]) > .case-sec > .case-sec__title,
+    .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) .case-shot__caption:first-of-type {
+      font: var(--fw-medium) var(--fs-body) / var(--lh-body) var(--font-body);
+      letter-spacing: normal;
+      color: var(--color-text);
+    }
+
+    .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) .case-sec__body {
+      display: contents;
+    }
+
+    .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) .case-sec__body > p:not(.case-sec__note) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      font-size: var(--component-caption-size);
+      line-height: var(--lh-body);
+      color: var(--color-text-muted);
+    }
+
+    .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) .case-sec__note {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      text-align: end;
+    }
+
+    .case-pair:has(img[src*="/oc-"]) {
+      align-items: stretch;
+      gap: var(--component-media-gap);
+    }
+
+    .case-pair:has(img[src*="/oc-"]) > .case-shot {
+      display: grid;
+      align-content: start;
+      min-width: 0;
+      padding: var(--component-inset);
+    }
+
+    .case-pair:has(img[src*="/oc-"]) .case-shot__caption {
+      padding: 0;
+      font-size: var(--component-caption-size);
+      line-height: var(--lh-body);
+    }
+
+    .case-pair:has(img[src*="/oc-"]) .case-shot__zoom {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      border-radius: var(--space-3);
+    }
+
+    .case-pair:has(img[src*="/oc-"]) .case-shot__zoom img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--space-2);
+    }
+
+    /* A title, description and media share three tracks across each row. */
+    .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) > .case-shot {
+      grid-template-rows: auto auto 1fr;
+      row-gap: var(--component-heading-gap);
+    }
+
+    .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) .case-shot__caption:first-of-type { grid-row: 1; }
+    .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) .case-shot__caption + .case-shot__caption { grid-row: 2; }
+
+    .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) .case-shot__zoom {
+      grid-row: 3;
+      margin-top: var(--component-heading-gap);
+      padding: var(--space-3);
+      background: var(--component-demo-surface);
+    }
+
+    .case-shot__zoom:has(img[src*="/oc-05-"]) { --component-demo-surface: #fafafa; }
+
+    /* Comparison labels and preview areas align inside equally sized panels. */
+    .case-sec + .case-pair:has(img[src*="/oc-"]) > :is(.case-shot, .case-tag-column) {
+      grid-template-rows: auto 1fr;
+      gap: var(--component-heading-gap);
+      background: var(--color-surface-soft);
+      border: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .case-sec + .case-pair:has(img[src*="/oc-"]) .case-shot__caption { grid-row: 1; }
+    .case-sec + .case-pair:has(img[src*="/oc-"]) .case-shot__zoom { grid-row: 2; }
+
+    .case-sec + .case-pair:has(img[src*="/oc-"]) > .case-tag-column {
+      display: grid;
+      align-content: start;
+      grid-template-rows: repeat(3, auto);
+      gap: 0;
+      min-width: 0;
+      padding: var(--component-inset);
+    }
+
+    .case-tag-column > .case-shot__caption { margin-bottom: var(--component-heading-gap); }
+    .case-tag-column > .case-shot { padding: 0; border: 0; background: transparent; overflow: visible; }
+
+    /* Keep the 16 px gap proportional to the 560 px export width. */
+    .case-tag-column > .case-shot + .case-shot { margin-top: calc(100% * 16 / 560); }
+    .case-pair:has(> .case-tag-column) .case-tag-column .case-shot__zoom img { width: 100%; }
+
+    .case-sec + .case-pair:has(img[src*="/oc-07-"]) .case-shot__zoom {
+      padding: var(--space-2);
+      background: var(--component-demo-surface);
+    }
+
+    @media (min-width: 769px) {
+      .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) {
+        grid-template-rows: auto auto 1fr;
+        row-gap: var(--component-heading-gap);
+      }
+
+      .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) > .case-shot {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+
+      .case-pair:has(img:is([src*="/oc-03-"], [src*="/oc-05-"])) .case-shot__zoom {
+        align-self: stretch;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .case-slide:has(> .case-sec + .case-pair img[src*="/oc-"]) {
+        border-radius: var(--radius-sm);
+      }
+
+      .case-gallery .case-pair:has(img[src*="/oc-"]) .case-shot__zoom img { border-radius: var(--space-2); }
+    }
+
+    .case-gallery__list > .case-slide[id] {
+      scroll-margin-top: calc(72px + var(--space-6));
+    }
+
+    .case-gallery__list > .case-slide:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: var(--space-1);
+    }
+
+    .case-gallery__list > .case-slide.is-pointer-anchor-focus:focus { outline: none; }
+
+    #ai-assisted-design-system-workflow .case-path__grid { align-items: start; }
+
+    #ai-assisted-design-system-workflow .case-path__explanations {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    #ai-assisted-design-system-workflow .case-path__explanations > .case-path__step { padding-bottom: 0; }
+
+    #ai-assisted-design-system-workflow .case-path__details {
+      margin-top: var(--space-2);
+      font-size: var(--fs-small);
+      line-height: var(--lh-ui);
+    }
+
+    #ai-assisted-design-system-workflow .case-path__details dt { font-weight: var(--fw-semibold); }
+
+    #ai-assisted-design-system-workflow .case-path__details > div + div {
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    #ai-assisted-design-system-workflow .case-path__tags {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-self: start;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+      list-style: none;
+    }
+
+    #ai-assisted-design-system-workflow .case-path__tags li {
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-pill);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: var(--fs-small);
+      line-height: var(--lh-ui);
+      text-align: center;
+    }
+
+    @container (max-width: 560px) {
+      #ai-assisted-design-system-workflow .case-path__grid { row-gap: var(--space-6); }
+
+      #ai-assisted-design-system-workflow .case-path__step {
+        grid-template-columns: var(--node) minmax(0, 1fr);
+        padding-left: 0;
+      }
+
+      #ai-assisted-design-system-workflow .case-path__step::before { content: none; }
+      #ai-assisted-design-system-workflow .case-path__step .case-dg__num { position: static; }
+      #ai-assisted-design-system-workflow .case-path__step :is(.case-path__h, .case-path__p) { grid-column: 2; }
+      #ai-assisted-design-system-workflow .case-path__stop--start::before { top: var(--dot-top); }
+
+      #ai-assisted-design-system-workflow .case-path__stop::after {
+        display: block;
+        left: calc(var(--node) / 2 - var(--dot) / 2);
+      }
+    }
+
+    .case-reading-return {
+      --reading-return-inset: var(--space-6);
+      position: fixed;
+      right: calc(var(--reading-return-inset) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--reading-return-inset) + env(safe-area-inset-bottom, 0px));
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+    }
+
+    .case-reading-return.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    .case-reading-return .icon-btn {
+      width: var(--space-12);
+      height: var(--space-12);
+      background: var(--color-surface);
+      border-color: var(--color-border-subtle);
+    }
+
+    .case-reading-return .icon-btn:hover { border-color: var(--color-border-strong); }
+    .case-reading-return .icon-btn:active { background: var(--color-surface-soft); }
+
+    .case-reading-return__tooltip {
+      position: absolute;
+      right: calc(100% + var(--space-3));
+      top: 50%;
+      translate: 0 -50%;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-soft);
+      color: var(--color-text);
+      font-size: var(--fs-small);
+      font-weight: var(--fw-regular);
+      line-height: var(--lh-ui);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+    }
+
+    .case-reading-return.is-visible:not(.is-tooltip-dismissed) .icon-btn:focus-visible + .case-reading-return__tooltip {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    @media (hover: hover) {
+      .case-reading-return.is-visible:not(.is-tooltip-dismissed):hover .case-reading-return__tooltip {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+      }
+
+      .case-reading-return__tooltip::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 100%;
+        width: var(--space-3);
+      }
+    }
+
+    html:has(dialog[open]) .case-reading-return {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: none;
+    }
+
+    @media (max-width: 720px) {
+      .case-reading-return { --reading-return-inset: var(--space-4); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case-reading-return,
+      .case-reading-return__tooltip { transition: none; }
+    }
+
+    @media (max-width: 1100px) {
+      .case-gallery__list > .case-slide[id] {
+        scroll-margin-top: calc(60px + var(--space-4));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .case-contents {
+        padding: var(--space-4) calc(var(--space-5) + 1px);
+        border-radius: var(--radius-sm);
+      }
+    }
+
+    /* Anatomy has a transparent canvas with dark callouts. The full
+       documentation exports already contain their original surfaces. */
+    .case-shot__zoom img[src*="pb-01-anatomy.webp"],
+    .lightbox__img[src*="pb-01-anatomy.webp"] { background: #e8e8f0; }
+
+    .case-shot--with-details {
+      align-items: center;
+    }
+
+    .case-shot--with-details.case-pair .case-shot__media {
+      width: 100%;
+      max-width: var(--shot-media-max, calc((var(--case-col) - var(--space-8)) / 2 - 2 * var(--space-3) - 2px));
+      justify-self: center;
+    }
+
+    .case-shot--with-details > :is(.case-sec__list, .case-shot__details) {
+      margin: 0;
+      padding: var(--shot-inset);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+    }
+
+    .case-shot__details > * + p { margin-top: var(--space-2); }
+    .case-shot--with-details:not(.case-pair) > .case-shot__details { margin-bottom: var(--shot-inset); }
+
+    @media (min-width: 901px) {
+      .case-shot--roomy {
+        padding: var(--space-8);
+        gap: var(--space-8);
+      }
+
+      .case-shot--roomy > .case-shot__details:not(.case-shot__spec) { padding: 0; }
+    }
+
+    .case-shot__spec-group + .case-shot__spec-group {
+      border-top: 1px solid var(--color-border-subtle);
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+    }
+
+    .case-shot__spec-group h4 { font-weight: var(--fw-medium); }
+
+    .case-shot__spec-values {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-1) var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .case-shot__spec-values dt { color: var(--color-text-muted); }
+
+    @media (max-width: 900px) {
+      .case-shot--with-details {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+        padding: var(--space-4);
+      }
+
+      .case-gallery .case-shot--with-details > :is(.case-sec__list, .case-shot__details) {
+        order: -1;
+        margin-block-end: 0;
+        padding: 0;
+      }
+
+      .case-shot__details > .case-sec__sub {
+        letter-spacing: normal;
+        text-transform: none;
+      }
+    }
+
+    .case-gallery .case-shot--with-details > .case-shot__spec {
+      background: #f7f7f7;
+      padding: var(--space-4);
+      border-radius: var(--space-3);
+      font-size: var(--fs-small);
+    }
+
+    [data-theme="dark"] .case-gallery .case-shot--with-details > .case-shot__spec {
+      background: #252525;
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      .case-shot--roomy:has(> .case-shot__spec) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+        gap: var(--space-6);
+      }
+
+      .case-shot--roomy:has(> .case-shot__spec) > .case-shot__media {
+        max-width: clamp(144px, 20.5vw, var(--shot-media-max));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .case-shot--roomy:has(> .case-shot__spec) > .case-shot__media {
+        max-width: 152px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .case-gallery :is(.case-shot, .case-pair--tiles .case-shot__zoom) {
+        border-radius: var(--radius-sm);
+      }
+
+      #ai-assisted-design-system-workflow > .case-shot--diagram { border-radius: var(--radius-md); }
+
+      .case-gallery .case-shot :is(img, video) {
+        border-radius: calc(var(--radius-sm) - var(--shot-inset));
+      }
+    }
+
+    /* The 480 × 840 FAB preview has a 24 px radius in the source video. */
+    .case-gallery .case-shot__media :is(video[poster*="fab-motion-mob-poster.webp"], img[src*="fab-motion-mob-poster.webp"]),
+    .lightbox__img[src*="fab-motion-mob-poster.webp"] {
+      border-radius: 5% / 2.857142857%;
+    }
+
+    .lightbox--interactive .lightbox__scroll { overflow: auto; }
+
+    .lightbox--interactive .lightbox__img {
+      width: min(100%, var(--lightbox-image-width, 100%));
+    }
+
+    .lightbox--actual-size .lightbox__img {
+      width: var(--lightbox-image-width);
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .lightbox__size {
+      position: absolute;
+      inset-block-start: var(--space-4);
+      inset-inline-start: var(--space-4);
+      min-height: 44px;
+      padding-inline: var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-pill);
+      color: var(--color-text);
+      font-size: var(--fs-small);
+    }
+
+    .lightbox__size[aria-pressed="true"] { background: var(--color-bg); }
+
+    .case-video-toggle {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      margin-block-start: var(--space-2);
+      margin-inline-start: auto;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!--
+    CASE PAGE TEMPLATE
+    The layout is the same for every case. All texts and the list of images
+    come from data/cases/<slug>.js (see the <script> at the bottom) — to make
+    a new case, copy this file and change only that one path.
+  -->
+
+  <!-- ============ NAV (same as the home page, links lead back to it) ============ -->
+  <header class="nav">
+    <a href="../index.html" class="nav__name"><svg class="nav__mark" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M257.304 10.1915C286.831 8.97307 315.187 13.3717 340.819 29.1034C362.001 42.1004 380.033 64.0647 386.084 88.6191C378.685 88.724 371.36 87.4991 363.799 87.6498C321.224 88.5007 281.397 103.267 259.425 142.651C254.765 151.007 251.762 158.628 247.705 167.15C239.773 183.812 231.827 197.342 218.742 210.534C198.245 231.199 168.315 238.995 140.32 241.71C134.675 242.257 126.518 241.805 120.603 241.834C137.478 251.984 150.284 256.57 168.344 263.577C204.808 277.725 237.194 308.13 241.391 349.287C242.178 357.005 241.925 364.802 241.929 372.6C255.633 344.597 267.995 313.66 291.28 292.082C312.119 272.777 339.035 264.661 366.793 265.362C371.84 265.491 376.73 266.078 381.807 266.416C350.628 246.698 320.092 242.556 293.558 215.022C275.928 196.73 263.443 168.166 263.228 142.642C271.411 138.688 279.946 135.533 288.722 133.222C337.521 120.563 389.269 128.035 432.654 154.003C465.258 173.569 488.9 205.437 498.421 242.645C505.795 272.598 501.841 302.699 485.936 329.151C472.956 350.734 451.607 370.402 426.994 376.589L425.632 376.877L424.887 376.325C424.603 373.078 425.416 369.318 425.637 365.926C428.077 328.569 417.072 292.679 385.81 269.534C385.55 282.782 386.236 297.01 385.55 310.139C383.63 346.989 378.019 384.172 361.193 417.183C342.127 455.098 308.812 483.613 268.779 496.299C239.7 505.499 202.267 503.903 175.488 489.029C151.81 475.88 139.029 457.122 131.321 431.72C151.652 432.575 179.363 427.229 197.541 417.845C213.697 409.505 233.798 390.886 240.976 373.734C226.933 380.632 211.966 385.401 196.556 387.877C149.301 395.272 104.751 386.545 64.4387 358.129C7.77163 318.19 -7.35406 237.488 31.8897 179.556C41.0081 166.095 61.6903 149.751 78.2703 147.397C77.4559 178.617 92.635 222.324 119.185 240.114C117.4 228.996 115.286 218.661 114.941 207.203C114.647 197.436 115.299 186.877 114.348 177.182C114.181 175.473 113.851 175.529 113.946 173.411C114.637 174.611 114.57 174.72 114.991 176.085C115.212 173.645 115.377 171.198 115.588 168.766C118.945 130.918 133.186 94.5216 157.096 65.1558C183.395 32.858 216.522 15.0824 257.304 10.1915Z"/></svg><span data-i18n="nav.name">Marina Tkachenko</span></a>
+
+    <div class="nav__controls">
+      <button class="theme-toggle icon-btn" type="button" aria-label="Switch theme">
+        <svg class="sun-and-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <mask class="moon" id="theme-moon-bar"><rect x="0" y="0" width="100%" height="100%" fill="white"/><circle cx="24" cy="10" r="6" fill="black"/></mask>
+          <circle class="sun" cx="12" cy="12" r="6" mask="url(#theme-moon-bar)" fill="currentColor"/>
+          <g class="sun-beams" stroke="currentColor">
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </g>
+        </svg>
+      </button>
+      <button class="nav__burger icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-i18n-aria="nav.menuOpen">
+        <svg class="nav__burger-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="nav__burger-line nav__burger-line--outer" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="nav__burger-line" d="M7 16 27 16"/></svg>
+      </button>
+    </div>
+
+    <!-- On screens up to 1100px this is the panel opened by the burger; wider, it adds no box of its own -->
+    <div class="nav__panel" id="site-menu">
+      <nav class="nav__menu" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="../index.html#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+          <li><a href="../index.html#experience" data-i18n="nav.experience">Experience</a></li>
+          <li class="nav__group">
+            <a href="../index.html#projects" aria-current="page" data-i18n="nav.portfolio">Portfolio</a>
+            <button class="nav__expand" type="button" aria-expanded="false" aria-controls="nav-projects" aria-label="Show projects menu" data-i18n-aria="nav.projectsMenu">
+              <svg class="nav__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <!-- compact header: the whole row opens the two items; wider, the link and the chevron above -->
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-projects"><span data-i18n="nav.portfolio">Portfolio</span><svg class="nav__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav__sub" id="nav-projects">
+              <li><a href="../projects.html" data-i18n="nav.cases">Product case studies</a></li>
+              <li><a href="../index.html#ai-projects" data-i18n="nav.ai">AI-Powered Projects</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__right">
+        <a href="../files/MarinaTkachenkoCV_eng.pdf" target="_blank" rel="noopener" class="text-link" data-i18n="nav.resume" data-i18n-href="nav.resumeHref" data-i18n-aria="nav.resumeAria" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-switch__opt" href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a>
+          <span class="lang-switch__sep" aria-hidden="true"></span>
+          <a class="lang-switch__opt" href="?lang=ru" data-lang="ru" hreflang="ru" lang="ru">RU</a>
+        </div>
+        <button class="theme-toggle icon-btn" type="button" aria-label="Switch theme">
+          <svg class="sun-and-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <mask class="moon" id="theme-moon-menu"><rect x="0" y="0" width="100%" height="100%" fill="white"/><circle cx="24" cy="10" r="6" fill="black"/></mask>
+            <circle class="sun" cx="12" cy="12" r="6" mask="url(#theme-moon-menu)" fill="currentColor"/>
+            <g class="sun-beams" stroke="currentColor">
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="crumbs" aria-label="Breadcrumb" data-i18n-aria="crumbs.label" data-crumbs>
+    <ol class="crumbs__list">
+      <li class="crumbs__item"><a class="crumbs__link" href="../index.html#projects" data-i18n="crumbs.home">Home</a></li>
+      <li class="crumbs__item"><a class="crumbs__link" href="../projects.html" data-i18n="crumbs.cases">Product case studies</a></li>
+      <li class="crumbs__item"><span class="crumbs__current" aria-current="page" data-i18n="case.designSystem.title">Design System Contribution</span></li>
+    </ol>
+  </nav>
+
+  <main class="case">
+    <header class="case-intro">
+      <p class="label" data-case="eyebrow"></p>
+      <h1 class="case-title" data-case="title"></h1>
+      <p class="case-lead" data-case="lead"></p>
+      <dl class="case-meta" data-case-list="meta" data-case-section="meta"></dl>
+    </header>
+
+    <div class="case-cover" data-case-cover></div>
+
+    <div class="case-facts-host" data-case-facts></div>
+
+    <nav class="case-contents" aria-labelledby="case-contents-label">
+      <p class="case-overview__label" id="case-contents-label" data-i18n="case.designSystem.contents">In this case study</p>
+      <ul class="case-contents__links">
+        <li><a class="pill" href="#progress-bar" data-section="02"><span data-i18n="case.designSystem.sec02.title">Progress Bar</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#pagination" data-section="03"><span data-i18n="case.designSystem.sec03.title">Pagination</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#floating-action-button" data-section="04"><span data-i18n="case.designSystem.sec04.title">Floating Action Button</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#bottom-sheet" data-section="05"><span data-i18n="case.designSystem.sec05.title">Bottom Sheet</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#other-components" data-section="06"><span data-i18n="case.designSystem.sec06.title">Other Components</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#ai-assisted-design-system-workflow" data-section="07"><span data-i18n="case.designSystem.sec07.title">AI-assisted Design System Workflow</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+        <li><a class="pill" href="#results" data-section="results"><span data-i18n="case.designSystem.secresults.title">Results</span><span class="case-contents__arrow" aria-hidden="true">↘</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="case-gallery" data-case-section="slides">
+      <ol class="case-gallery__list" data-case-list="slides"></ol>
+    </section>
+
+    <section class="case-next" data-project-next-section>
+      <a class="case-next__link" href="perlem-student-statuses.html" data-project-next>
+        <span class="case-next__text">
+          <span class="case-next__label" data-i18n="case.next">Next project</span>
+          <span class="case-next__title" data-project-next-title>Student Assignment Statuses</span>
+        </span>
+        <svg class="case-next__arrow" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <div class="case-reading-return" inert>
+    <button class="icon-btn" type="button" aria-label="Back to section" data-i18n-aria="case.designSystem.returnToReading">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14m-5-5 5 5 5-5"/></svg>
+    </button>
+    <span class="case-reading-return__tooltip" aria-hidden="true" data-i18n="case.designSystem.returnToReading">Back to section</span>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="footer.copy">© 2026 Marina Tkachenko</p>
+      <p class="site-footer__built"><span data-i18n="footer.built">Designed &amp; built with</span> <svg class="icon icon--heart" viewBox="0 0 24 24" aria-label="love" data-i18n-aria="footer.love" role="img"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></p>
+    </div>
+  </footer>
+
+  <script src="../data/content.js?v=20261203n" defer></script>
+  <script src="../data/projects.js?v=20261207b" defer></script>
+  <script src="../data/cases/design-system-contribution.js?v=47" defer></script>
+  <script src="../js/case.js?v=20261207-ds1" defer></script>
+  <script src="../js/i18n.js?v=20261203u" defer></script>
+  <script src="../js/projects.js?v=20261207b" defer></script>
+  <script src="../js/main.js?v=20261203u" defer></script>
+  <script src="../js/reveal.js?v=20261203j" defer></script>
+  <script>
+    (() => {
+      const main = document.querySelector('main');
+      const list = document.querySelector('.case-gallery__list');
+      const contents = document.querySelector('.case-contents');
+      const links = [...contents.querySelectorAll('a')];
+      const anchors = new Map(links.map((link) => [link.dataset.section, link.hash.slice(1)]));
+      const readingReturn = document.querySelector('.case-reading-return');
+      const returnButton = readingReturn.querySelector('button');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const resultIllustrations = {
+        10: { name: 'layers', size: 41 },
+        8: { name: 'plus', size: 38 },
+        2: { name: 'refresh', size: 41 },
+        7: { name: 'check', size: 41 },
+        3: { name: 'code', size: 42 }
+      };
+      const resultsAssetPath = '../images/cases/design-system-contribution/shared/';
+      let resultsRevealed = false;
+      const resultsObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries, observer) => {
+          const visible = entries.find(({ isIntersecting, target }) => isIntersecting && target.isConnected);
+          if (!visible) return;
+          resultsRevealed = true;
+          visible.target.classList.remove('is-awaiting-illustrations');
+          observer.disconnect();
+        }, { rootMargin: '-72px 0px 0px' })
+        : null;
+      let readingSpot = null;
+
+      function setUpResultIllustrations() {
+        resultsObserver?.disconnect();
+        const section = list.querySelector('#results');
+        if (!section) return;
+        const animate = resultsObserver && !resultsRevealed;
+        if (animate) section.classList.add('is-awaiting-illustrations');
+        const images = [];
+        section.querySelectorAll('.case-stats__card').forEach((card) => {
+          const configuration = resultIllustrations[card.querySelector('.case-stats__value').textContent];
+          if (!configuration) return;
+          const { name, size } = configuration;
+          const illustration = document.createElement('img');
+          illustration.className = 'case-stats__illustration';
+          illustration.alt = '';
+          illustration.style.setProperty('--illustration-size', size);
+          illustration.src = `${resultsAssetPath}results-${name}.webp`;
+          card.prepend(illustration);
+          images.push(illustration);
+        });
+        if (animate) {
+          const decoded = images.map((image) => image.decode().catch(() => image.remove()));
+          // Wait for every icon before triggering the shared transition.
+          Promise.all(decoded).then(() => {
+            if (section.isConnected) resultsObserver.observe(section);
+          });
+        }
+      }
+
+      function setReturnVisible(visible) {
+        readingReturn.inert = !visible;
+        readingReturn.classList.toggle('is-visible', visible);
+        if (!visible) readingReturn.classList.remove('is-tooltip-dismissed');
+      }
+
+      function readingLink(spot) {
+        return list.querySelector(`.case-sec__anchor[href="${spot.destination}"]`);
+      }
+
+      // Keep the return action next in the tab order when an anchor receives focus.
+      function placeReturnButton() {
+        const destination = readingSpot && document.getElementById(readingSpot.destination.slice(1));
+        if (destination) {
+          if (readingReturn.parentElement !== destination) destination.prepend(readingReturn);
+        } else if (!readingReturn.isConnected) {
+          main.after(readingReturn);
+        }
+      }
+
+      // Keep the position within the reading paragraph through reflow and language changes.
+      function readingTop(spot) {
+        const paragraph = readingLink(spot)?.closest('p');
+        const top = paragraph ? window.scrollY + paragraph.getBoundingClientRect().top - spot.offset : spot.top;
+        const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        return Math.max(0, Math.min(top, max));
+      }
+
+      function updateReadingReturn() {
+        const spot = readingSpot;
+        if (!spot) return;
+        const distance = window.scrollY - readingTop(spot);
+        if (!spot.direction) {
+          if (Math.abs(distance) <= 24) return;
+          spot.direction = Math.sign(distance);
+          setReturnVisible(true);
+          return;
+        }
+        if (distance * spot.direction > (spot.returning ? 2 : 24)) return;
+
+        readingSpot = null;
+        if (location.hash === spot.destination) {
+          history.replaceState(history.state, '', location.pathname + location.search + spot.originalHash);
+        }
+        if (spot.returning || document.activeElement === returnButton) {
+          readingLink(spot)?.focus({ preventScroll: true });
+        }
+        setReturnVisible(false);
+      }
+
+      window.addEventListener('scroll', updateReadingReturn, { passive: true });
+      window.addEventListener('resize', updateReadingReturn);
+      window.addEventListener('popstate', () => {
+        readingSpot = null;
+        setReturnVisible(false);
+      });
+
+      returnButton.addEventListener('click', () => {
+        if (!readingSpot) return;
+        readingSpot.returning = true;
+        window.scrollTo({ top: readingTop(readingSpot), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        updateReadingReturn();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && readingReturn.matches(':hover, :focus-within')) {
+          readingReturn.classList.add('is-tooltip-dismissed');
+        }
+      });
+      readingReturn.addEventListener('pointerleave', () => readingReturn.classList.remove('is-tooltip-dismissed'));
+      returnButton.addEventListener('blur', () => readingReturn.classList.remove('is-tooltip-dismissed'));
+
+      // The case renderer replaces the slides when the language changes.
+      new MutationObserver(() => {
+        // Group the shared renderer's Lightbox triggers under one label per version of Tag.
+        const tagPair = list.querySelector('.case-pair:has(> .case-shot img[src*="/oc-01-tag-before-mobile"])');
+        if (tagPair?.children.length === 4) {
+          const tagSlide = tagPair.closest('.case-slide');
+          tagSlide.id = 'tag';
+          tagSlide.tabIndex = -1;
+          const [beforeWeb, beforeMobile, afterWeb, afterMobile] = tagPair.children;
+          for (const [web, mobile] of [[beforeWeb, beforeMobile], [afterWeb, afterMobile]]) {
+            const label = web.querySelector('.case-shot__caption');
+            if (!label) continue;
+            const column = document.createElement('div');
+            column.className = 'case-tag-column';
+            web.before(column);
+            column.append(label, web, mobile);
+          }
+        }
+        for (const slide of list.children) {
+          const number = slide.querySelector(':scope > .case-sec > .case-sec__num');
+          const section = number?.textContent.trim() ?? (slide === list.lastElementChild ? 'results' : '');
+          const id = anchors.get(section);
+          if (!id) continue;
+          slide.id = id;
+          slide.tabIndex = -1;
+        }
+        setUpResultIllustrations();
+        placeReturnButton();
+        updateReadingReturn();
+      }).observe(list, { childList: true });
+
+      if (location.hash === '#tag' || links.some((link) => link.hash === location.hash)) {
+        document.documentElement.classList.add('is-anchoring');
+      }
+
+      main.addEventListener('click', (event) => {
+        const link = event.target.closest('.case-contents a, .case-sec__anchor');
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        const id = link.hash.slice(1);
+        if (!document.getElementById(id)) return;
+
+        event.preventDefault();
+        setReturnVisible(false);
+        readingSpot = link.matches('.case-sec__anchor') ? {
+          top: window.scrollY,
+          offset: link.closest('p').getBoundingClientRect().top,
+          destination: link.hash,
+          originalHash: location.hash,
+          direction: 0,
+          returning: false
+        } : null;
+        placeReturnButton();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        const pointerActivation = event.detail > 0;
+        requestAnimationFrame(() => {
+          const target = document.getElementById(id);
+          if (!target) return;
+          target.classList.toggle('is-pointer-anchor-focus', pointerActivation);
+          if (pointerActivation) {
+            target.addEventListener('blur', () => target.classList.remove('is-pointer-anchor-focus'), { once: true });
+          }
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'auto' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,5 +1,26 @@
 Commit messages: no Co-Authored-By or session-link trailers.
 
+## Critical Figma Safety Rules
+
+These rules take priority over other Figma workflow instructions in this repository. Portfolio Figma files are read-only by default. Write access is limited to the approved copies and destination described below.
+
+- The working Perlem design system and original product designs are strictly read-only. Use read tools for structure, metadata, screenshots and exports that leave the file unchanged. Do not run plugin scripts against the source files, even for inspection.
+- Keep original frames, instances, main components, component sets, variables, tokens, styles, properties, Auto Layout, structure and libraries unchanged. Do not delete, move or rename source objects, publish libraries, or fix issues in the originals. Temporary writes are also forbidden.
+- Create copies only with Marina's explicit authorization for the material in scope and only in the portfolio section she designates. A link identifies a destination and does not grant authorization. For Design System Contribution, follow the workflow below.
+- Make edits, localization, anonymization and instance detachment only on approved copies. If the originals cannot be kept intact, stop and tell Marina.
+
+### Design System Contribution asset workflow
+
+1. Review the working design system in read-only mode. Select illustrations and give Marina direct links to the exact source frames with a brief reason to copy each one.
+2. Marina copies the agreed source frames into the portfolio RU section. The agent never copies from working UI kits or product files.
+3. After Marina confirms the transferred portfolio copies, prepare only those copies. Crop, align, unify the visuals and anonymize data as needed. Create EN copies from those prepared RU portfolio frames in the portfolio ENG section and fully localize visible text.
+4. Verify RU/EN visual parity, composition and export readiness. Give Marina direct links to the prepared frames, PNG filenames, exact 2× export dimensions and destination folders.
+5. Marina exports the PNGs. Convert the supplied exports to lossless WebP and integrate them into the site.
+
+Figma file keys, node IDs, links and the purpose of the portfolio RU and ENG sections are kept in local memory outside this repository (`figma-registry.md` in Marina's local career memory). The detailed status of unpublished cases is kept in `portfolio.md` in the same place. Read them when a task needs them, and never copy file keys, node IDs, Figma links, local paths or work status into tracked files. In the portfolio Figma file, only the approved copies in those two sections may be edited; everything else stays read-only unless Marina asks otherwise.
+
+Keep unpublished cases out of the live catalogue and home page until Marina approves publication. Include a case in a local review only when Marina requests it.
+
 ## Content terminology (RU and EN)
 
 - People who build the product are developers, not engineers.
@@ -7,6 +28,7 @@ Commit messages: no Co-Authored-By or session-link trailers.
   EN: developer, frontend developer, backend developer, development team, collaboration with developers. Never "engineer(s)", "engineering team" or "engineering collaboration" for developers or work with them.
   Rephrase naturally for the sentence; no mechanical swaps. Don't split developers into frontend / backend where the team make-up isn't confirmed, and don't change official job titles.
 - Perlem's AI assistant: RU «Перлемида», EN "Perlemis" (never "Perlemida" in English content).
+- Never use «Хорошкола», Horoschool, Khoroshkola, Horo.school or the school's logo anywhere in the public portfolio (body copy, headings, metadata, alt texts, covers, screenshots or mockups), with no exceptions for older cases; use Perlem or neutral wording instead.
 - Industries: write **FinTech** and **EdTech** (not Fintech / Edtech, FINTECH, fintech) in every user-facing text, RU and EN: headings, About, Experience, tags, case facts, meta and og descriptions, alt texts. Compounds keep it: «EdTech-платформа». Technical identifiers, data keys, URLs and file names stay as they are.
 
 ## VTB and Multibank: product hierarchy
@@ -24,6 +46,7 @@ Readers: recruiters, hiring managers, design leads, heads of design, product man
 
 - Simplify the language, not the content. Keep technical and product details that show complexity, constraints, independent work, reasoning and collaboration with developers. It's a design story, not documentation, requirements or a user manual.
 - Short and medium sentences, small paragraphs, clear headings. Lists only where they help.
+- In all case studies, omit the final full stop from short image and video captions in RU and EN. Keep standard punctuation in explanatory sentences and body copy.
 - Avoid: officialese, filler, wordiness, heavy constructions, stacked introductory phrases, the same idea twice, chains of "и"/"and", overly casual wording, pathos and self-praise, AI-sounding template phrases, unsupported evaluative adjectives, needlessly fancy synonyms, too many dashes, colons and brackets, "not just X but Y" constructions.
 - The story must answer: what the product is, who it's for, what problem the team solved, my task, the constraints, how I studied the problem, which options I considered, why the final decisions were made, how I worked with developers, what was shipped. Show cause and effect, not only what was designed. Don't repeat context across sections.
 - Two reading modes: a quick scan (headings, intro, highlighted decisions, images, results tell the story) and a close read. Text explains context and reasoning; images show the result, so don't retell what an image already shows.
@@ -44,24 +67,29 @@ Reference: the agreed final text of AI Management Platform («Система у�
 - Depth through decisions, not vocabulary: show the problem, the options, the reason for the choice and the trade-off. Complexity belongs in the reasoning, never in the sentence structure.
 - Headings work on a quick scan: they say what happens or what the block is about, in a few words, without jargon or wordplay. Steps and blocks read as actions or questions («Определение лимитов», «Проверка приоритетной модели», «Автоматическое переключение»; «Для кого», «Сколько»; "When limits overlap").
 - Short texts (card summaries, infographic labels, captions, alt texts): the shortest wording that keeps the meaning; the main word first; secondary detail in a sub-line, not in the same phrase.
-- Terminology: keep the product's own names where the reader will see them on the screens (Связи / Connections, Лимиты / Limits) and the industry terms a design lead expects (prompt, token, fallback model); everything else in everyday words. One term per thing across RU, EN, text and images (glossary in ~/Documents/AI Management Platform/glossary-ru-en.md for that case).
+- Terminology: keep the product's own names where the reader will see them on the screens (Связи / Connections, Лимиты / Limits) and the industry terms a design lead expects (prompt, token, fallback model); everything else in everyday words. One term per thing across RU, EN, text and images (the glossary for that case is kept in its local materials).
 - RU and EN are written, not translated: each reads as if written in that language first; the same facts, not the same sentence structure.
 
-## Figma: read-only, always
+## Project order
 
-Every Figma file used for this portfolio (work files, the Perlem design system, any other) is strictly read-only.
-- Allowed: reading content, pages, layers, components, properties, variants and specs; screenshots and exports of existing frames that don't change the file.
-- Forbidden: any write — creating, editing, deleting, moving or duplicating objects; temporary frames, sections, pages or components; component, instance, Auto Layout, variable, style or token changes; renaming layers; export settings; comments or annotations; prototypes or animation; publishing the library. No temporary changes "to be restored later" either.
-- Don't run plugin scripts (use_figma) against these files, even read-only ones; use read tools (metadata, screenshots, design context, asset export).
-- If a result needs a change in Figma, stop and ask Marina; she prepares the material herself.
+Order approved on 2026-12-07 for local review. This replaces the order agreed on 2026-12-05. Use the same order in RU and EN with the existing localized titles. Deploy only after Marina approves publication.
 
-## Project order (catalogue)
+Home page, Featured Projects (max 4):
+1. AI Management Platform (`ai-management-platform`).
+2. Design System Contribution (`design-system-contribution`).
+3. Student Assignment Statuses (`perlem-student-statuses`).
+4. Multibank: MVP (`multibank`).
 
-Agreed order of the product case catalogue (projects.html), RU and EN:
-1. Student Assignment Statuses / Редизайн статусов заданий (`perlem-student-statuses`).
-2. AI Management Platform / Система управления ИИ (`ai-management-platform`).
-3. All other cases in their existing relative order.
-Set through `orderInYear` in data/projects.js (1 and 2 for these two 2026 projects); "Next project" follows the same order in a loop. The home page shows featured projects only (max 4, same order): Student Assignment Statuses, AI Management Platform, Multibank: main screen redesign, Multibank: MVP. AI-assisted assignment review is `featured: false` (home only); it stays in the catalogue and "View all" in its place.
+Catalogue, All Projects (projects.html):
+1. AI Management Platform.
+2. Design System Contribution.
+3. Student Assignment Statuses.
+4. AI-assisted assignment review (`perlem-ai-review`).
+5. Multibank: main screen redesign (`multibank-main-screen`).
+6. Multibank: MVP.
+7. All other projects from newest to oldest.
+
+Keep the existing “View all projects” link after the four featured cards. "Next project" follows the catalogue order in a loop. Design System Contribution stays `noindex` during local review.
 
 ## Project cards
 
@@ -84,7 +112,7 @@ Set through `orderInYear` in data/projects.js (1 and 2 for these two 2026 projec
 
 Applies to custom blocks in cases: infographics, process and business-logic diagrams, comparisons, result and metric blocks, timelines, non-standard cards. Not to product screenshots.
 
-Reference: the two HTML diagrams of AI Management Platform, «Как запрос выбирает модель» (`diagram: 'path'`) and «Из чего состоит лимит» (`diagram: 'groups'`). Follow their tone and quality, not their layout: choose the structure from the content.
+AI Management Platform is the visual and structural reference for new product case studies. Start with the shared case shell from Header to Footer. Reuse the existing markup, classes, type, content widths and spacing for the Case Hero, overview and metadata, headings, lists, media and captions. Use two-digit labels for top-level story sections (`01`, `02`, `03`), with unnumbered subsections. End with an unnumbered Results section, then the shared Next Project link and Footer. Keep the existing Next Project dividers, arrow, hover and focus states, and spacing. Use its HTML diagrams (`path`, `groups`) as references for visual quality and choose each diagram’s structure to suit its content.
 
 **Principles**
 - Minimal editorial design: content over decoration. Every line, panel, icon and colour has to explain something; if it doesn't, remove it.
@@ -105,6 +133,7 @@ Reference: the two HTML diagrams of AI Management Platform, «Как запро�
 - A diagram sits on the same tile as a picture (`.case-shot`, `--radius-md`), padding `clamp(--space-5, 4.5vw, --space-12)`, the column width like other media.
 - Groups: neutral panels (`--color-bg` inside the white or dark tile, `--radius-sm`), gaps `--space-3`; or whitespace and a hairline with an accent start (`--case-accent-stroke`). No frames inside frames.
 - Spacing from the 4px scale (`--space-*`); compact rhythm: 24px between steps, 28px under a block title.
+- In Design System Contribution, group small component demonstrations with their explanations in a single full-column media card (`--case-col`, 880px) when a standalone illustration would disrupt the visual rhythm. Use the existing media surface, spacing and text styles. Keep media at its natural aspect ratio, stack the two parts on narrow screens, and keep the card and media radii at 16px and 8px up to 720px.
 
 **Icons**
 - Line icons in the site's style (24 grid, stroke 1.75, `currentColor`), 20px, from `ICONS` in js/case.js; one per group at most, only where it helps tell groups apart. No icons in every row, no decorative arrows.
@@ -120,12 +149,13 @@ Reference: the two HTML diagrams of AI Management Platform, «Как запро�
 - Grids collapse before text gets cramped: 4 columns only on very wide containers, 2×2 in the case column, 1 column on phones; a path becomes one column with the step numbers on the line.
 - Line breaks: no hanging prepositions, conjunctions, particles or English articles at line ends (no-break spaces in the data where the site typograph doesn't add them), non-breaking hyphens in compounds like «ИИ‑модели», no one-word last lines in short blocks.
 
-**Case hero (first screen)** — one pattern for every case, shared styles in css/case.css, no per-case exceptions
+**Case hero (first screen)** — shared base styles in css/case.css
 - Breadcrumbs, company eyebrow, title, lead and cover share the catalogue’s 1400px container (`--content-width`) and gutters (`--content-pad`). Their left edge stays the same on cases with and without a cover.
 - Metadata, metrics and case content sit in the centred 880px column (`--case-col`). Keep the cover’s natural aspect ratio and existing corner radius.
 - Global navigation (header, breadcrumbs, language and theme switches, footer) keeps a stable position across pages whatever the width of the page's content container; align content to it, never the other way round.
 - The catalogue and Case Hero titles use the full inner width of the global container. Keep their existing type tokens, line height, accents and spacing. Let RU and EN wrap naturally when a single line does not fit. Keep meaningful word pairs together with the site typograph and use no forced line breaks or per-case limits.
-- Case lead `--fs-body-lg`, muted, `max-width: 64ch`. Use a no-break space for a bad break in the text and keep natural wrapping.
+- Case lead: use `--fs-body-lg` and the muted text colour. Align left and let lines wrap naturally. Use a no-break space where needed to keep words together.
+- Design System Contribution lead: use 75% of the Hero container's inner width at viewport widths of 1025px and above, and 100% at 1024px and below, with no additional `64ch` cap. Preserve this layout when promoting the prototype to the final case. Apply the pattern to the remaining cases during the final portfolio polish.
 - Vertical rhythm: breadcrumbs → eyebrow 40px (`--space-10`), eyebrow → title 12px, title → lead 24px, lead → cover `--space-content` (40–56px).
 - Check every case at 1440, 1024, 834 and 390, RU/EN, light/dark.
 

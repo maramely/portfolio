@@ -42,9 +42,10 @@
   const RETURN_KEY = 'projects-return';   // { page, y } — set by a card click
   const RESTORE_KEY = 'projects-restore'; // { page, y } — set by a breadcrumb back to that page
 
-  // newest first: by end year, then by start year; same years — by orderInYear
-  const byDate = (a, b) => (b.endYear ?? 0) - (a.endYear ?? 0) || (b.startYear ?? 0) - (a.startYear ?? 0)
-    || (a.orderInYear ?? Infinity) - (b.orderInYear ?? Infinity);
+  // The agreed order within an end year takes precedence over the start year.
+  const byDate = (a, b) => (b.endYear ?? 0) - (a.endYear ?? 0)
+    || (a.orderInYear ?? Infinity) - (b.orderInYear ?? Infinity)
+    || (b.startYear ?? 0) - (a.startYear ?? 0);
   const ready = PROJECTS.filter((p) => p.ready).sort(byDate);
   const caseHref = (p) => `${ROOT}cases/${p.slug}.html`;
   const text = (lang, key) => (typeof CONTENT !== 'undefined' && CONTENT[lang]?.[key]) || '';

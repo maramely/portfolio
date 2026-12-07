@@ -99,12 +99,48 @@
     close.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     scroller.append(image);
     dialog.append(scroller, close);
+    const zoom = CASE.mediaControls ? el('button', 'lightbox__size', '100%') : null;
+    if (zoom) {
+      zoom.type = 'button';
+      zoom.hidden = true;
+      dialog.classList.add('lightbox--interactive');
+      dialog.prepend(zoom);
+      scroller.setAttribute('role', 'region');
+    }
     let trigger = null;
+
+    function setActualSize(active) {
+      if (!zoom) return;
+      dialog.classList.toggle('lightbox--actual-size', active);
+      zoom.setAttribute('aria-pressed', String(active));
+      scroller.tabIndex = active ? 0 : -1;
+      scroller.scrollTo(0, 0);
+    }
+
+    function updateZoomAvailability() {
+      if (!zoom || !dialog.open || !image.complete || !image.naturalWidth) return;
+      image.style.setProperty('--lightbox-image-width', `${image.naturalWidth}px`);
+      if (!dialog.classList.contains('lightbox--actual-size')) {
+        zoom.hidden = image.naturalWidth <= image.clientWidth + 1;
+      }
+    }
+
+    if (zoom) {
+      zoom.addEventListener('click', () => {
+        setActualSize(!dialog.classList.contains('lightbox--actual-size'));
+        updateZoomAvailability();
+        if (zoom.hidden) close.focus();
+      });
+      image.addEventListener('load', updateZoomAvailability);
+      window.addEventListener('resize', updateZoomAvailability);
+    }
 
     // Clean-up runs right away instead of waiting for the dialog's own
     // 'close' event (it is async and can be skipped on a fast reopen).
     function cleanup() {
       document.documentElement.classList.remove('is-scroll-locked');
+      setActualSize(false);
+      if (zoom) zoom.hidden = true;
       image.removeAttribute('src');
       const back = trigger;
       trigger = null;
@@ -119,7 +155,7 @@
     close.addEventListener('click', hide);
     // a click anywhere except on the picture (or the × button) closes it
     dialog.addEventListener('click', (e) => {
-      if (e.target !== image && !close.contains(e.target)) hide();
+      if (e.target !== image && !close.contains(e.target) && !zoom?.contains(e.target)) hide();
     });
     // Esc
     dialog.addEventListener('cancel', (e) => {
@@ -136,6 +172,14 @@
     return {
       open(img, button, lang) {
         trigger = button;
+        if (zoom) {
+          image.style.setProperty('--lightbox-image-width', `${img.naturalWidth || Number(img.getAttribute('width')) || 1}px`);
+          const label = ui(lang, `${CASE.textKey}.media.actualSize`);
+          zoom.setAttribute('aria-label', label);
+          zoom.title = label;
+          scroller.setAttribute('aria-label', ui(lang, `${CASE.textKey}.media.imageArea`));
+          setActualSize(false);
+        }
         image.src = img.currentSrc || img.src;
         image.alt = img.alt;
         dialog.setAttribute('aria-label', img.alt);
@@ -143,10 +187,13 @@
         document.documentElement.classList.add('is-scroll-locked');
         dialog.showModal();
         scroller.scrollTop = 0;
+        updateZoomAvailability();
         close.focus();
       }
     };
   })();
+
+  const pausedDemonstrations = new Set();
 
   /* Text block above a slide (from data/content.js, in the current language):
        <textKey>.secNN.label  — section label above the heading ("01 · About");
@@ -184,6 +231,20 @@
                                 order above doesn't fit: [{ p }, { callout }, { lead }, { note }, { sub }, { list }, { stats }, { quote }]
        <textKey>.secNN.note   — a short note in small type at the end
      In a list and in a column's text, **text** is bold. <textKey>.capNN — a caption under picture NN (a list: one per line). */
+  // **text** is bold in authored lists and columns.
+  function rich(node, value) {
+    value.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+      if (part) node.append(i % 2 ? el('strong', null, part) : typo(part));
+    });
+    return node;
+  }
+
+  function listBlock(items) {
+    const ul = el('ul', 'case-sec__list');
+    items.forEach((item) => ul.append(rich(el('li'), item)));
+    return ul;
+  }
+
   function sectionBlock(number, get) {
     const key = `${CASE.textKey}.sec${number}`;
     const title = get(`${key}.title`);
@@ -211,20 +272,6 @@
     if (title) sec.append(el('h3', 'case-sec__title', title));
     const text = el('div', 'case-sec__body');
     body.forEach((p) => text.append(el('p', null, p)));
-
-    // **text** is bold
-    const rich = (node, value) => {
-      value.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
-        if (part) node.append(i % 2 ? el('strong', null, part) : typo(part));
-      });
-      return node;
-    };
-
-    const listBlock = (items) => {
-      const ul = el('ul', 'case-sec__list');
-      items.forEach((item) => ul.append(rich(el('li'), item)));
-      return ul;
-    };
 
     if (list.length) text.append(listBlock(list));
 
@@ -388,7 +435,19 @@
     [].concat(quote || []).forEach((item) => text.append(quoteBlock(item)));
 
     flow.forEach((block) => {
-      if (block.p) text.append(el('p', null, block.p));
+      if (Array.isArray(block.p)) {
+        const paragraph = el('p');
+        block.p.forEach((part) => {
+          if (typeof part === 'string') {
+            paragraph.append(typo(part));
+          } else {
+            const link = el('a', 'case-sec__anchor', part.label);
+            link.setAttribute('href', part.href);
+            paragraph.append(link);
+          }
+        });
+        text.append(paragraph);
+      } else if (block.p) text.append(el('p', null, block.p));
       if (block.callout) text.append(el('p', 'case-callout', block.callout));
       if (block.lead) text.append(el('p', 'case-sec__lead', block.lead));
       if (block.note) text.append(el('p', 'case-sec__note case-sec__note--body', block.note));
@@ -507,8 +566,8 @@
      from <textKey>.dgNN in data/content.js, so it follows the language and the
      theme, reflows on phones and never opens in the lightbox.
      path   — steps on the left, what happens on the right, joined by one line:
-              { title, steps: [{ title, text }], stops: [[ stop… ]], note }
-              a stop is { note, sub } (plain text), { hint } (small muted line)
+              { title, steps: [{ title, text }], stops: [[ stop… ]], note, independentColumns? }
+              a stop is { note, sub, panel?, details?, tags? }, { hint } (small muted line)
               or { prio, name, state, label }: state 'warn' | 'ok' | 'idle';
               the first and the last stops end the line
      groups — a 2×2 grid of panels (4 columns on very wide, 1 on phones) and a rule:
@@ -519,17 +578,43 @@
       const fig = el('figure', 'case-dg case-path');
       if (data.title) fig.append(el('figcaption', 'case-dg__title', data.title));
       const grid = el('div', 'case-path__grid');
-      const last = (data.steps || []).length - 1;
-      (data.steps || []).forEach((step, i) => {
-        const s = el('div', 'case-path__step');
-        s.append(el('span', 'case-dg__num', String(i + 1)), el('p', 'case-path__h', step.title), el('p', 'case-path__p', step.text));
-        const stop = el('div', `case-path__stop${i === 0 ? ' case-path__stop--start' : ''}${i === last ? ' case-path__stop--end' : ''}`);
-        ((data.stops || [])[i] || []).forEach((part) => {
+      const explanations = data.independentColumns ? el('div', 'case-path__explanations') : grid;
+      const route = data.independentColumns ? el('div', 'case-path__route') : grid;
+      if (data.independentColumns) grid.append(explanations, route);
+      const steps = data.steps || [];
+      const stops = data.stops || [];
+      const count = Math.max(steps.length, stops.length);
+      for (let i = 0; i < count; i++) {
+        const step = steps[i];
+        if (step) {
+          const s = el('div', 'case-path__step');
+          s.append(el('span', 'case-dg__num', String(i + 1)), el('p', 'case-path__h', step.title), el('p', 'case-path__p', step.text));
+          explanations.append(s);
+        }
+        const stop = el('div', 'case-path__stop');
+        if (i === 0) stop.classList.add('case-path__stop--start');
+        if (i === count - 1) stop.classList.add('case-path__stop--end');
+        if (!step && !data.independentColumns) stop.classList.add('case-path__stop--unpaired');
+        (stops[i] || []).forEach((part) => {
           if (part.hint) { stop.append(el('p', 'case-path__hint', part.hint)); return; }
           if (part.note) {
-            const n = el('p', 'case-path__note');
-            n.append(el('b', null, part.note));
-            if (part.sub) n.append(el('span', null, part.sub));
+            const n = part.panel ? el('div', 'case-path__item') : el('p', 'case-path__note');
+            n.append(part.panel ? el('span', 'case-path__name', part.note) : el('b', null, part.note));
+            [].concat(part.sub || []).forEach((line) => n.append(el('span', part.panel ? 'case-path__hint' : null, line)));
+            if (part.details?.length) {
+              const details = el('dl', 'case-path__details');
+              part.details.forEach(([label, description]) => {
+                const entry = el('div');
+                entry.append(el('dt', null, label), el('dd', 'case-path__hint', description));
+                details.append(entry);
+              });
+              n.append(details);
+            }
+            if (part.tags?.length) {
+              const tags = el('ul', 'case-path__tags');
+              part.tags.forEach((tag) => tags.append(el('li', null, tag)));
+              n.append(tags);
+            }
             stop.append(n);
             return;
           }
@@ -540,8 +625,8 @@
           stop.append(item);
         });
         if (stop.querySelector('.case-path__item')) stop.classList.add('case-path__stop--item');
-        grid.append(s, stop);
-      });
+        route.append(stop);
+      }
       fig.append(grid);
       if (data.note) fig.append(el('p', 'case-dg__foot', data.note));
       return fig;
@@ -688,6 +773,7 @@
           // finished, or already run before a language switch → stays as it is
           let startedHere = false;
           const play = () => {
+            if (pausedDemonstrations.has(videoSrc)) return;
             if (playOnce) {
               if (video.ended || (playedOnce.has(videoSrc) && !startedHere)) return;
               playedOnce.add(videoSrc);
@@ -717,14 +803,33 @@
           if (aria) video.setAttribute('aria-label', aria);
           shot.classList.add('case-shot--video');
           shot.append(video);
+          if (CASE.mediaControls && !reduceMotion) {
+            const control = el('button', 'case-video-toggle icon-btn');
+            control.type = 'button';
+            const updateControl = () => {
+              const label = ui(lang, `${CASE.textKey}.media.${video.paused ? 'play' : 'pause'}`);
+              control.setAttribute('aria-label', label);
+              control.title = label;
+              control.innerHTML = video.paused
+                ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6z"/></svg>'
+                : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+            };
+            video.addEventListener('play', updateControl);
+            video.addEventListener('pause', updateControl);
+            control.addEventListener('click', () => {
+              if (video.paused) {
+                pausedDemonstrations.delete(videoSrc);
+                play();
+              } else {
+                pausedDemonstrations.add(videoSrc);
+                video.pause();
+              }
+            });
+            updateControl();
+            shot.append(control);
+          }
           return shot;
         };
-
-        if (type === 'video') {
-          item.append(videoCard(card, src, width, height, pick(file.poster), label, file.playOnce));
-          list.append(item);
-          return;
-        }
 
         // an HTML diagram on the same card as a picture; no lightbox, no zoom
         if (type === 'diagram') {
@@ -772,6 +877,45 @@
           [].concat(caption || []).forEach((line) => shot.append(el('p', 'case-shot__caption', line)));
           return shot;
         };
+
+        // Media and its `.details` (a list or paragraphs) share one card.
+        const details = file.details && text(`${CASE.textKey}.sec${number}.details`);
+        if (details) {
+          const media = el('div', 'case-shot__media');
+          const isList = Array.isArray(details);
+          const notes = isList ? listBlock(details) : el('div', 'case-shot__details');
+          if (!isList) {
+            if (details.title) notes.append(el('h4', 'case-sec__sub', details.title));
+            [].concat(details.body || []).forEach((paragraph) => notes.append(el('p', null, paragraph)));
+            if (details.groups) {
+              notes.classList.add('case-shot__spec');
+              details.groups.forEach(({ title, rows }) => {
+                const group = el('div', 'case-shot__spec-group');
+                const values = el('dl', 'case-shot__spec-values');
+                rows.forEach(([name, value]) => values.append(el('dt', null, name), el('dd', null, value)));
+                group.append(el('h4', null, title), values);
+                notes.append(group);
+              });
+            }
+          }
+          card.classList.add('case-shot--with-details');
+          if (file.roomy) card.classList.add('case-shot--roomy');
+          if (file.details !== 'above') card.classList.add('case-pair');
+          if (file.mediaMaxWidth) media.style.setProperty('--shot-media-max', `${file.mediaMaxWidth}px`);
+          if (type === 'video') videoCard(media, src, width, height, pick(file.poster), label, file.playOnce);
+          else imageCard(media, src, width, height, number, fallback(file.src));
+          if (file.details === 'after') card.append(media, notes);
+          else card.append(notes, media);
+          item.append(card);
+          list.append(item);
+          return;
+        }
+
+        if (type === 'video') {
+          item.append(videoCard(card, src, width, height, pick(file.poster), label, file.playOnce));
+          list.append(item);
+          return;
+        }
 
         // two pictures side by side in the width of one (one column on phones);
         // images: [{ id, src, width, height }], alt keys use each image's id;

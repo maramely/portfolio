@@ -421,6 +421,14 @@
 
 .case-sec__body { margin-top: var(--case-heading-gap); }
 
+.case-sec__anchor {
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-muted);
+  text-underline-offset: 0.18em;
+}
+
+.case-sec__anchor:hover { text-decoration-color: currentColor; }
+
 .case-sec__body > * + * { margin-top: var(--case-group-gap); }
 
 .case-sec__body > p:not(.case-callout, .case-sec__lead, .case-sec__note) + p:not(.case-callout, .case-sec__lead, .case-sec__note),

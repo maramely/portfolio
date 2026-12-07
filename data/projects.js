@@ -108,7 +108,7 @@ const PROJECTS = [
     startYear: 2023,
     endYear: 2023,
     tags: ['FinTech', 'B2B', 'Mobile'],
-    featured: true,
+    featured: false,
     ready: true
   },
   {
@@ -140,17 +140,17 @@ const PROJECTS = [
     },
     cover: { en: 'images/cases/perlem-student-statuses/en/cover.webp', ru: 'images/cases/perlem-student-statuses/ru/cover.webp' },
     coverAlt: {
-      en: 'Perlem on a tablet and a laptop, next to an illustrated teacher and the line “Redesigning Task Statuses on the Student Platform (Web)”',
-      ru: 'Perlem на планшете и ноутбуке, рядом иллюстрация учительницы и подпись «Редизайн статусов заданий на веб-платформе ученика»'
+      en: 'Perlem on a tablet and a laptop, next to an illustrated teacher and the line “Redesigning Task Statuses on the Student Platform”',
+      ru: 'Perlem на планшете и ноутбуке, рядом иллюстрация учительницы и подпись «Редизайн статусов заданий на платформе ученика»'
     },
-    coverWidth: 2600,
-    coverHeight: 1314,
+    coverWidth: 2790,
+    coverHeight: 1410,
     coverPosition: 'left center',
     year: '2026',
     company: { en: 'Perlem', ru: 'Perlem' },
     startYear: 2026,
     endYear: 2026,
-    orderInYear: 1,
+    orderInYear: 3,
     tags: ['EdTech', 'B2B', 'Web'],
     featured: true,
     ready: true
@@ -174,8 +174,31 @@ const PROJECTS = [
     company: { en: 'Perlem', ru: 'Perlem' },
     startYear: 2026,
     endYear: 2026,
-    orderInYear: 2,
+    orderInYear: 1,
     tags: ['EdTech', 'B2B', 'Admin', 'Web'],
+    featured: true,
+    ready: true
+  },
+  {
+    slug: 'design-system-contribution',
+    title: { en: 'Design System Contribution', ru: 'Развитие дизайн-системы' },
+    summary: {
+      en: 'Designing and refining components for Perlem’s web and mobile design libraries, and building an AI-assisted workflow in Figma.',
+      ru: 'Проектирование и доработка компонентов Perlem для веба и мобильного приложения. Работа с дизайн-системой в Figma с помощью ИИ‑агента.'
+    },
+    cover: { en: 'images/cases/design-system-contribution/en/cover-small.webp', ru: 'images/cases/design-system-contribution/ru/cover-small.webp' },
+    coverAlt: {
+      en: 'Perlem design system cover with examples of Progress Bar, Pagination and Tag',
+      ru: 'Обложка кейса о дизайн-системе Perlem с примерами Progress Bar, Pagination и Tag'
+    },
+    coverWidth: 1911,
+    coverHeight: 1428,
+    year: '2025–2026',
+    company: { en: 'Perlem', ru: 'Perlem' },
+    startYear: 2025,
+    endYear: 2026,
+    orderInYear: 2,
+    tags: ['Web', 'Mobile', 'Design System'],
     featured: true,
     ready: true
   }

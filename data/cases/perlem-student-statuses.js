@@ -10,9 +10,9 @@ const CASE = {
 
   // the picture in the cover block
   cover: {
-    src: { ru: 'ru/001.webp', en: 'en/001.webp' },
-    width: 2600,
-    height: 1314
+    src: { ru: 'ru/cover.webp', en: 'en/cover.webp' },
+    width: 2790,
+    height: 1410
   },
 
   // blocks carry their own label ("01"), one per section, so no automatic numbers

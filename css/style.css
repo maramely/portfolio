@@ -43,7 +43,6 @@ p, li, dd, dt, figcaption {
 /* short labels: even lines instead of a long line and a short one */
 .skills__item,
 .stat__label,
-.education__meta,
 .case-overview__value {
   text-wrap: balance;
 }
@@ -1258,6 +1257,10 @@ html.menu-open { overflow: hidden; }
   }
 }
 
+@media (max-width: 360px) {
+  .about .skills__item { padding-inline: var(--space-2); }
+}
+
 /* ============================================
    SECTION HEADINGS (shared by Experience and later sections)
    ============================================ */
@@ -1475,24 +1478,17 @@ html.menu-open { overflow: hidden; }
   padding: var(--space-section) var(--content-pad) 0;
 }
 
-.education__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+.education .timeline__row {
+  grid-template-columns: var(--space-24) minmax(0, 1fr);
 }
 
-.education__title {
-  margin-top: var(--space-6);
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-solid);
-  letter-spacing: var(--ls-display);
+.education__school {
+  margin-top: var(--space-2);
 }
 
-.education__meta {
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
+@media (max-width: 480px) {
+  .education .timeline__row { grid-template-columns: minmax(0, 1fr); }
+  .education .timeline__index { padding-top: 0; }
 }
 
 .work__head .section-title { margin-top: 0; }
