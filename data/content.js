@@ -58,9 +58,9 @@ const CONTENT = {
     "exp.2.role": "Product Designer • октябрь 2022 — март 2025",
     "exp.2.text": "Проектировала сервисы мобильного банка одного из трёх крупнейших банков России — B2B-приложения для малого и среднего бизнеса. Вела сервис «Мультибанк» с этапа MVP, развивала дизайн-систему и дизайн-процессы в компании. Помогла вырасти клиентской базе приложения на 2,8%. Проводила онбординг для новых дизайнеров.",
     "exp.3.role": "UX/UI Designer • декабрь 2021 — сентябрь 2022",
-    "exp.3.text": "Работала над веб- и мобильным дизайном в кросс-функциональной команде пресейл-проектов. Проводила исследования — глубинные интервью и юзабилити-тесты, — делала вайрфреймы и интерактивные прототипы для питчей. Помогла выиграть контракт с клиентом: дизайн-демо Guide You на пресейле.",
+    "exp.3.text": "Antipoff IT продаёт SaaS-продукты для бизнеса. Я работала в команде над интерфейсами для веба и мобильных приложений. Проводила интервью и юзабилити-тесты, готовила интерактивные прототипы для презентаций клиентам. Мы с командой спроектировали мобильное приложение Guide You и передали макеты в разработку.",
     "exp.4.role": "Designer • июнь 2020 — декабрь 2021",
-    "exp.4.text": "Единственный дизайнер в компании: отвечала за весь цифровой опыт — UX/UI, визуальный стиль, контент, SEO и разработку сайта. По своей инициативе провела исследование и на его основе спроектировала мобильное приложение — от исследования до презентации стейкхолдерам и одобрения дальнейшей разработки. После запуска нового сайта, который я полностью сделала сама на WordPress, включая SEO, MAU вырос почти в 10 раз, а конверсия выросла с 1,3% до 4,5%; 89% опрошенных пользователей остались полностью довольны сайтом.",
+    "exp.4.text": "Я была единственным дизайнером в компании. Отвечала за интерфейсы, визуальный стиль, контент и сайт, включая SEO. По своей инициативе провела исследование и на его основе спроектировала мобильное приложение. Представила проект и получила одобрение на дальнейшую разработку. Спроектировала и собрала новый сайт на WordPress и оптимизировала его для поиска. После запуска ежемесячная аудитория выросла почти в 10 раз, а конверсия поднялась с 1,3% до 4,5%. Сайтом были полностью довольны 89% опрошенных пользователей.",
 
     "edu.label": "Образование",
     "edu.title.1": "Академический",
@@ -560,9 +560,9 @@ const CONTENT = {
     "exp.2.role": "Product Designer • Oct 2022 — Mar 2025",
     "exp.2.text": "Designed mobile banking services for one of Russia’s top 3 banks, focusing on its B2B mobile banking app for SMEs. Led the Multibank service from MVP and contributed to the design system and design processes in the company. Contributed to a 2.8% growth in the app’s overall client base. Mentored new designers through onboarding sessions.",
     "exp.3.role": "UX/UI Designer • Dec 2021 — Sep 2022",
-    "exp.3.text": "Collaborated on web & mobile design in a cross-functional team working on pre-sales projects. Conducted user research, including in-depth interviews and usability testing, and created wireframes and interactive prototypes for product pitches. Helped win a client contract through a design-led presale demo of Guide You.",
+    "exp.3.text": "I worked on web and mobile interfaces as part of a team at Antipoff IT, a B2B SaaS company. I conducted user interviews and usability tests and built interactive prototypes for client presentations. We designed the Guide You mobile app and handed off the designs to developers.",
     "exp.4.role": "Designer • Jun 2020 — Dec 2021",
-    "exp.4.text": "As the sole designer, I owned the company’s entire digital experience, from UX/UI and visual identity to content, SEO and website development. Initiated user research and designed a mobile app based on the findings, taking it from initial research to a stakeholder presentation and approval for further development. After I launched the new website, which I designed, built on WordPress and optimized for SEO myself, monthly active users grew nearly 10x and conversion rose from 1.3% to 4.5%; 89% of surveyed users were fully satisfied with it.",
+    "exp.4.text": "I was the company’s only designer. I worked on interfaces, visual identity, content, and the website, including SEO. I initiated user research, used the findings to design a mobile app, and presented it to stakeholders, who approved it for development. I designed and built the new website in WordPress and optimized it for search. After launch, monthly active users grew nearly tenfold, and conversion rose from 1.3% to 4.5%. Of the users surveyed, 89% were fully satisfied with the site.",
 
     "edu.label": "Education",
     "edu.title.1": "Academic",
