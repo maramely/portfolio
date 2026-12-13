@@ -12,6 +12,7 @@ const CASE = {
 
   // slides edge to edge in one frame (see css/case.css, .case-canvas)
   layout: 'canvas',
+  numbered: false,
 
   textKey: 'case.guideYou',
   slides: [
@@ -30,7 +31,7 @@ const CASE = {
   en: {
     eyebrow: 'Antipoff IT',
     title: 'Guide You',
-    lead: '',
+    lead: 'At Antipoff IT, I worked on the MVP for Guide You, an iOS app for tour guides and tourists in Moscow. Our team designed it for a client.',
     meta: [],
     sections: [],
     results: [],
@@ -40,7 +41,7 @@ const CASE = {
   ru: {
     eyebrow: 'Antipoff IT',
     title: 'Guide You',
-    lead: '',
+    lead: 'В команде Antipoff IT я работала над MVP Guide You. Мы проектировали приложение для гидов и туристов в Москве по заказу клиента.',
     meta: [],
     sections: [],
     results: [],
