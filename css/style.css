@@ -1322,16 +1322,23 @@ html.menu-open { overflow: hidden; }
   letter-spacing: var(--ls-display);
 }
 
-.stat__label {
-  margin-top: var(--space-3);
-  font-size: var(--fs-small);
-  line-height: var(--lh-ui);
-  color: var(--color-text-muted);
+/* a note on the number, like an exponent: "6 ⁺¹ᴬᴵ" (the AI project next
+   to the case studies); small, medium, in the accent, on the number's top
+   edge, without changing the line's height */
+.stat__extra {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--color-accent);
+  vertical-align: top;
 }
 
-/* what comes on top of the number: the AI projects next to the product cases */
-.stat__note {
-  margin-top: var(--space-1);
+.stat__label {
+  margin-top: var(--space-3);
   font-size: var(--fs-small);
   line-height: var(--lh-ui);
   color: var(--color-text-muted);
