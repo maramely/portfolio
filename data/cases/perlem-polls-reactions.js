@@ -18,9 +18,13 @@ Object.entries({
   ru: { name: 'Результат', period: 'за первую неделю', forms: { one: 'опрос', few: 'опроса', many: 'опросов', other: 'опроса' } },
   en: { name: 'Outcome', period: 'in the first week', forms: { one: 'poll', other: 'polls' } }
 }).forEach(([lang, { name, period, forms }]) => {
-  const label = `${forms[new Intl.PluralRules(lang).select(FIRST_WEEK_POLLS)]} ${period}`;
+  const word = forms[new Intl.PluralRules(lang).select(FIRST_WEEK_POLLS)];
+  const label = `${word} ${period}`;
   const value = String(FIRST_WEEK_POLLS);
   CONTENT[lang]['case.perlemPolls.facts'].push({ label: name, value: `${value} ${label}`, kind: 'outcome', metrics: [{ value, label }] });
+  // the same count in the text under "After launch"
+  const launch = 'case.perlemPolls.sec10.body';
+  CONTENT[lang][launch] = CONTENT[lang][launch].map((p) => p.replace('{polls}', `${value}\u00a0${word}`));
 });
 
 const CASE = {
@@ -74,8 +78,7 @@ const CASE = {
         { id: '07-tablet', src: { ru: 'ru/07-tablet.webp', en: 'en/07-tablet.webp' }, width: 1000, height: 799 },
         { id: '07-mobile', src: { ru: 'ru/07-mobile.webp', en: 'en/07-mobile.webp' }, width: 1000, height: 2165 }
       ] },
-    { id: '08', type: 'text' },                                   // early results
-    { id: '10', beside: 480, src: '10-feedback.webp', width: 2060, height: 440 }   // feedback from school leadership: the same anonymized screenshot in both languages
+    { id: '10', beside: 480, src: '10-feedback.webp', width: 2060, height: 440 }   // after launch: usage and feedback, with the same anonymized screenshot from school leadership in both languages
   ],
 
   // Пустая строка или пустой список — блок на странице скрыт.
