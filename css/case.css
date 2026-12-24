@@ -259,6 +259,27 @@
   color: var(--color-text);
 }
 
+/* dates instead of a year: two of them on one line, or one under the other
+   without the dot, which stays outside the box at the start of a line */
+.case-overview__item--dates { flex-grow: 1.8; }
+.case-overview__item--dates .case-overview__value {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25em;
+  overflow: hidden;
+}
+.case-overview__date { position: relative; white-space: nowrap; }
+.case-overview__date + .case-overview__date::before {
+  content: '·';
+  position: absolute;
+  left: -1.25em;
+  width: 1.25em;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .case-overview__item--dates { flex: 0 1 auto; }
+}
+
 /* team: its own row under a line, the people as chips (the tag, one step smaller) */
 .case-overview__item--team {
   flex-basis: 100%;
@@ -369,6 +390,7 @@
   .case-overview__item { padding: var(--space-5); }
 
   .case-overview__item--role,
+  .case-overview__item--dates,
   .case-overview__item--company { flex-basis: 100%; }
 
   .case-overview__item:not(.case-overview__item--team) + .case-overview__item:not(.case-overview__item--team) {
@@ -1703,6 +1725,71 @@ html.is-scroll-locked {
 .case-shot--bare.case-shot--bare { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .case-shot--bare .case-dg__title { margin-bottom: var(--space-5); }
 .case-shot--bare .case-shot__caption { padding-top: var(--space-4); }
+
+/* ---------- months: a monthly trend (its table is for screen readers only) ---------- */
+.case-months { position: relative; }
+.case-months__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-5) var(--space-10); }
+.case-months__figure { display: grid; gap: var(--space-2); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-muted); text-wrap: pretty; }
+.case-months__figure b {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-solid);
+  letter-spacing: var(--ls-display);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.case-months__figure--lead { flex: 1 1 15rem; max-width: 22rem; font-size: 1rem; color: var(--color-text); }
+.case-months__figure--lead b { font-size: var(--fs-h3); color: var(--color-accent); }
+.case-months__figure--change { align-content: end; }
+.case-months__subtitle { margin-top: var(--space-7); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-muted); text-wrap: pretty; }
+
+.case-months__chart { display: flex; margin-top: var(--space-5); }
+.case-months__item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.case-months__track {
+  order: -1;
+  height: 13rem;
+  padding-inline: 12%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+/* every column keeps the same room for its figure, so they share one scale */
+.case-months__bar {
+  flex: none;
+  width: 100%;
+  height: calc((100% - 2rem) * var(--share));
+  background: color-mix(in srgb, var(--color-text-muted) 72%, var(--color-surface));
+  border-radius: 4px 4px 0 0;
+}
+.case-months__item:last-child .case-months__bar { background: var(--color-accent-fill); }
+/* a month with incomplete data: an outline instead of a fill */
+.case-months__item--partial .case-months__bar { background: none; border: 1.5px dashed var(--color-text-muted); border-bottom: 0; }
+.case-months__value { font-size: 0.9375rem; font-weight: var(--fw-bold); line-height: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-months__month { padding-top: var(--space-2); font-size: var(--fs-small); line-height: var(--lh-ui); text-align: center; color: var(--color-text-muted); }
+/* a little wider than a month: its label is longer */
+.case-months__item--gap { flex-grow: 1.5; }
+.case-months__item--gap .case-months__month span { display: block; }
+.case-months__item--gap .case-months__track { border-bottom-style: dashed; }
+
+.case-months__note { margin-top: var(--space-6); font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); }
+.case-months__figure--extra { max-width: 34rem; margin-top: var(--space-7); }
+.case-bars__source { font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); }
+.case-months .case-bars__source { margin-top: var(--space-5); }
+
+@container (max-width: 34rem) {
+  .case-months__chart { display: grid; gap: var(--space-2); }
+  .case-months__item { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; }
+  .case-months__month { padding: 0; text-align: left; }
+  .case-months__track { order: 0; height: 1.5rem; padding: 0; flex-direction: row; border: 0; }
+  .case-months__bar { width: calc((100% - 3.25rem) * var(--share)); height: 1.25rem; border-radius: 0 4px 4px 0; }
+  .case-months__item--partial .case-months__bar { border: 1.5px dashed var(--color-text-muted); border-left: 0; }
+  .case-months__item--gap { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); }
+  .case-months__item--gap .case-months__month span { display: inline; font-size: inherit; }
+  .case-months__item--gap .case-months__track { height: 0; border-bottom: 1px dashed var(--color-border-strong); }
+}
 
 /* ---------- beside: text and a small picture side by side, no card around the picture ---------- */
 .case-slide--beside > .case-shot { max-width: var(--beside-max); }

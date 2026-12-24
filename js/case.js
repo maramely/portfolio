@@ -476,7 +476,7 @@
      Not shown: product (the title and lead say it), tags (the project card has
      them), company when the eyebrow above the title already names it.
      A missing fact simply leaves no column; no outcome — no card. */
-  const OVERVIEW_STRIP = ['company', 'role', 'platform', 'year', 'team', 'roles'];
+  const OVERVIEW_STRIP = ['company', 'role', 'platform', 'year', 'dates', 'team', 'roles'];
 
   function overview(facts, t, lang) {
     const of = (kind) => facts.filter((fact) => fact.kind === kind && fact.value);
@@ -501,6 +501,9 @@
             // in one unbreakable piece runs out of a half-width cell on a phone
             const dd = el('dd', 'case-overview__value', fact.value);
             dd.setAttribute('data-no-typograph', '');
+            // dates: "designed … · launched …", each date in one piece;
+            // the dot between them is drawn in CSS and drops when they wrap
+            if (kind === 'dates') dd.replaceChildren(...fact.value.split(' · ').flatMap((part, i) => [i ? ' ' : '', el('span', 'case-overview__date', part)]));
             item.append(el('dt', 'case-overview__label', fact.label), dd);
           }
           strip.append(item);
@@ -563,7 +566,7 @@
   const playedOnce = new Set();
 
   /* ---------- Diagrams: explanatory schemes in HTML (not pictures) ----------
-     A slide { id, type: 'diagram', diagram: 'path' | 'groups' | 'counts' } takes its text
+     A slide { id, type: 'diagram', diagram: 'path' | 'groups' | 'counts' | 'months' } takes its text
      from <textKey>.dgNN in data/content.js, so it follows the language and the
      theme, reflows on phones and never opens in the lightbox.
      path   — steps on the left, what happens on the right, joined by one line:
@@ -575,9 +578,77 @@
               { title, groups: [{ icon, term, title, items: [[name, sub?]], note }],
                 rule: { title, text, ladder: [low … high], ladderNote, after } }
      counts — a compact table of counts on one card: groups in rows, what is compared in columns:
-              { title, corner, columns: [title…], rows: [{ label, note?, values: [[count, 'of 87']…] }] } */
+              { title, corner, columns: [title…], rows: [{ label, note?, values: [[count, 'of 87']…] }] }
+     months — a monthly trend from zero, the same figures in a table for screen readers; columns on wide
+              screens, horizontal bars on phones. The last month is the accent one:
+              { lead: { value, label }, change?: { value, label }, subtitle, columns: [title…],
+                periods: [{ short, name, value (number), text, cells: [text…], partial? }
+                          | { gap: true, name, note }], note?, extra?: { value, label }, source? } */
   let countsId = 0; // unique ids: a language switch builds the new slides next to the old ones
   const diagrams = {
+    months(data) {
+      const fig = el('div', 'case-dg case-months');
+      const figure = ({ value, label }, mod) => {
+        const box = el('p', `case-months__figure case-months__figure--${mod}`);
+        box.append(el('b', null, value), ' ', el('span', null, label));
+        return box;
+      };
+      const head = el('div', 'case-months__head');
+      head.append(figure(data.lead, 'lead'));
+      if (data.change) head.append(figure(data.change, 'change'));
+      const subtitle = el('p', 'case-months__subtitle', data.subtitle);
+      subtitle.id = `months-${++countsId}`;
+
+      // the chart shows every figure; screen readers get the same figures as a table
+      const max = Math.max(...data.periods.map(({ value }) => value || 0));
+      const chart = el('div', 'case-months__chart');
+      chart.setAttribute('aria-hidden', 'true');
+      const table = el('table');
+      table.setAttribute('aria-labelledby', subtitle.id);
+      const headRow = el('tr');
+      data.columns.forEach((name) => {
+        const cell = el('th', null, name);
+        cell.scope = 'col';
+        headRow.append(cell);
+      });
+      const thead = el('thead');
+      thead.append(headRow);
+      const tbody = el('tbody');
+
+      data.periods.forEach(({ gap, short, name, note, value, text, cells, partial }) => {
+        const item = el('div', 'case-months__item');
+        const month = el('span', 'case-months__month', gap ? `${name}\u00a0·` : partial ? `${short}*` : short);
+        const track = el('span', 'case-months__track');
+        const row = el('tr');
+        if (gap) {
+          item.classList.add('case-months__item--gap');
+          month.append(' ', el('span', null, note));
+          const cell = el('td', null, `${name}\u00a0· ${note}`);
+          cell.colSpan = data.columns.length;
+          row.append(cell);
+        } else {
+          if (partial) item.classList.add('case-months__item--partial');
+          item.style.setProperty('--share', value / max);
+          track.append(el('span', 'case-months__bar'), el('b', 'case-months__value', text));
+          const th = el('th', null, partial ? `${name}*` : name);
+          th.scope = 'row';
+          row.append(th, ...[text, ...cells].map((cell) => el('td', null, cell)));
+        }
+        item.append(month, track);
+        chart.append(item);
+        tbody.append(row);
+      });
+      table.append(thead, tbody);
+      // hidden through a wrapper: a table itself ignores the 1px size
+      const spoken = el('div', 'visually-hidden');
+      spoken.append(table);
+
+      fig.append(head, subtitle, chart, spoken);
+      if (data.note) fig.append(el('p', 'case-months__note', data.note));
+      if (data.extra) fig.append(figure(data.extra, 'extra'));
+      if (data.source) fig.append(el('p', 'case-bars__source', data.source));
+      return fig;
+    },
     counts(data) {
       const fig = el('div', 'case-dg');
       const title = el('p', 'case-dg__title', data.title);

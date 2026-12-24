@@ -43,7 +43,8 @@ const CASE = {
     { id: '13', src: { ru: 'ru/11.webp', en: 'en/11.webp' }, width: { ru: 2880, en: 2600 }, height: { ru: 1620, en: 1462 } },
     { id: '14', type: 'text' },                                // teacher's reaction
     { id: '15', type: 'text' },                                // 06 results & next steps
-    { id: '16', type: 'text' }
+    { id: '16', type: 'text' },
+    { id: '17', type: 'diagram', diagram: 'months' }           // usage in 2026: monthly trend
   ],
 
   // Пустая строка или пустой список — блок на странице скрыт.
