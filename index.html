@@ -78,7 +78,7 @@
   </script>
 
   <link rel="stylesheet" href="css/tokens.css?v=20261203n" />
-  <link rel="stylesheet" href="css/style.css?v=20261207c" />
+  <link rel="stylesheet" href="css/style.css?v=20261225u" />
 </head>
 <body>
 
@@ -264,9 +264,10 @@
              hidden while there are fewer than 3 -->
         <li class="stat" data-case-count hidden>
           <span class="stat__index">03</span>
-          <!-- the number of cases (js/projects.js), and the AI project on top of them -->
-          <span class="stat__value"><span data-case-count-value></span><sup class="stat__extra">+2 AI</sup></span>
+          <!-- the number of product cases (js/projects.js); the AI projects are a line of their own -->
+          <span class="stat__value" data-case-count-value></span>
           <span class="stat__label" data-case-count-label></span>
+          <span class="stat__note" data-i18n="stats.3.ai">+ 2 AI projects</span>
         </li>
         <li class="stat">
           <span class="stat__index">04</span>
@@ -474,7 +475,7 @@
     </div>
   </footer>
 
-  <script src="data/content.js?v=20261213a" defer></script>
+  <script src="data/content.js?v=20261225u" defer></script>
   <script src="data/projects.js?v=20261225s" defer></script>
   <script src="js/projects.js?v=20261207f" defer></script>
   <script src="js/i18n.js?v=20261207f" defer></script>
