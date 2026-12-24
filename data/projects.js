@@ -67,7 +67,7 @@ const PROJECTS = [
     startYear: 2022,
     endYear: 2022,
     orderInYear: 2,
-    tags: ['Travel', 'Mobile'],
+    tags: ['Travel', 'B2C', 'Mobile'],
     featured: true,
     ready: true
   },
@@ -151,7 +151,7 @@ const PROJECTS = [
     startYear: 2026,
     endYear: 2026,
     orderInYear: 3,
-    tags: ['EdTech', 'B2B', 'Web'],
+    tags: ['EdTech', 'B2B', 'Web', 'Tablet'],
     featured: true,
     ready: true
   },
@@ -177,6 +177,29 @@ const PROJECTS = [
     orderInYear: 1,
     tags: ['EdTech', 'B2B', 'Admin', 'Web'],
     featured: true,
+    ready: true
+  },
+  {
+    slug: 'perlem-polls-reactions',
+    title: { en: 'Polls and Reactions in Chats', ru: 'Опросы и реакции в чатах' },
+    summary: {
+      en: 'Poll results shown right in the message, and quick reactions built on an existing design system component',
+      ru: 'Голосование, результаты и реакции прямо в школьных чатах.'
+    },
+    cover: 'images/cases/perlem-polls-reactions/cover-small.webp',
+    coverAlt: {
+      en: 'Perlem cover: a woman with a phone and a coffee, with chat messages and a heart reaction beside her',
+      ru: 'Обложка Perlem: женщина с телефоном и кофе, рядом сообщения чата и реакция с сердцем'
+    },
+    coverWidth: 1911,
+    coverHeight: 1428,
+    year: '2026',
+    company: { en: 'Perlem', ru: 'Perlem' },
+    startYear: 2026,
+    endYear: 2026,
+    orderInYear: 4,
+    tags: ['EdTech', 'B2B', 'Web', 'Tablet', 'Mobile'],
+    featured: false,
     ready: true
   },
   {

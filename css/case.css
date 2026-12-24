@@ -1150,6 +1150,144 @@
   mask-image: linear-gradient(to bottom, #000 0, #000 85%, transparent 100%);
 }
 
+/* a minimal phone or tablet (option device: 'phone' of a card with details, or a card of
+   type 'devices'): the file is the bare screen, the frame is its border, so a video and
+   a still are the same size */
+.case-shot__media--phone,
+.case-shot__media--tablet {
+  --device-frame: #E3E3E8;   /* light theme: pale silver, held by a gray outline */
+  --device-edge: #A9A9B2;
+  --device-bezel: 6px;
+  --device-radius: 36px;
+}
+.case-shot__media--tablet {
+  --device-bezel: 10px;
+  --device-radius: 28px;
+}
+[data-theme="dark"] :is(.case-shot__media--phone, .case-shot__media--tablet) {
+  --device-frame: #45454D;   /* graphite */
+  --device-edge: rgba(243, 236, 239, 0.24);
+}
+.case-shot :is(.case-shot__media--phone, .case-shot__media--tablet) :is(video, .case-shot__zoom img) {
+  box-sizing: border-box;
+  border: var(--device-bezel) solid var(--device-frame);
+  border-radius: var(--device-radius);
+  box-shadow: 0 0 0 1px var(--device-edge);
+  background: var(--device-frame);
+  object-fit: cover;
+}
+:is(.case-shot__media--phone, .case-shot__media--tablet) .case-shot__zoom:focus-visible { border-radius: var(--device-radius); outline-offset: 3px; }
+
+/* devices: a tablet and a phone on one card. Below 1024px one under another; from 1024px
+   side by side and equally tall, on a card wider than the column, so the text on both
+   screens is about as large as on the full-width screenshots */
+.case-shot--devices {
+  display: grid;
+  gap: var(--space-8);
+  padding: clamp(var(--space-3), 3vw, var(--space-10));
+}
+.case-shot--devices > .case-shot__media { width: 100%; min-width: 0; margin-inline: auto; }
+.case-shot--devices > .case-shot__media--phone { max-width: 300px; }
+
+@media (max-width: 720px) {
+  .case-shot--devices > .case-shot__media--tablet { --device-bezel: 5px; --device-radius: 16px; }
+}
+
+@media (min-width: 1024px) {
+  .case-shot--devices {
+    --devices-width: min(72.5rem, 100vw - 2 * var(--content-pad));
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-10);
+    width: var(--devices-width);
+    margin-inline: calc((100% - var(--devices-width)) / 2);
+  }
+  .case-shot--devices > .case-shot__media {
+    flex: var(--shot-ratio) 1 calc(2 * var(--device-bezel));
+    max-width: none;
+  }
+  /* the phone's bezel is 4px thinner: this keeps both devices equally tall */
+  .case-shot--devices > .case-shot__media--phone { flex-basis: calc(2 * var(--device-bezel) + 8px * var(--shot-ratio)); }
+}
+
+/* scrolly: a mockup that stays in view while captions scroll past it and switch its
+   states. The base is the static version (phones, tablets, low windows, reduced motion):
+   picture, caption, picture, caption. The sticky one takes over from 1100px */
+.case-scrolly { --node: 1.375rem; }
+.case-scrolly__stage { display: none; }
+.case-scrolly__steps { display: grid; gap: var(--space-10); margin: 0; padding: 0; list-style: none; }
+.case-scrolly__step { display: grid; gap: var(--space-5); }
+.case-scrolly__caption {
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  row-gap: var(--space-2);
+}
+.case-scrolly__caption > * { grid-column: 2; }
+.case-scrolly__caption > .case-dg__num {
+  grid-column: 1;
+  margin-top: calc((1.25rem * var(--lh-snug) - var(--node)) / 2);
+  background: var(--color-surface);
+}
+.case-scrolly__caption .case-sec__anchor { color: var(--color-text); }
+
+@media (min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .case-scrolly {
+    --scrolly-header: 80px;
+    --scrolly-width: min(72.5rem, 100vw - 2 * var(--content-pad));
+    --scrolly-text: 17.5rem;
+    --scrolly-stage: min(var(--scrolly-width) - var(--scrolly-text) - var(--space-12), (100vh - var(--scrolly-header) - 4rem) * 1.179);
+    --scrolly-stage-h: calc((var(--scrolly-stage) - 2 * var(--space-3) - 2px) * 0.8481 + 2 * var(--space-3) + 2px);
+  }
+  .case-scrolly__grid {
+    display: grid;
+    grid-template-columns: var(--scrolly-stage) var(--scrolly-text);
+    justify-content: center;
+    align-items: start;
+    column-gap: var(--space-12);
+    width: var(--scrolly-width);
+    margin-inline: calc((100% - var(--scrolly-width)) / 2);
+  }
+  .case-scrolly__stage {
+    display: block;
+    position: sticky;
+    top: calc(var(--scrolly-header) + (100vh - var(--scrolly-header) - var(--scrolly-stage-h)) / 2);
+  }
+  .case-scrolly__still { display: none; }
+  .case-scrolly__steps { display: block; }
+  .case-scrolly__step { min-height: 75vh; align-content: center; }
+  /* the first and the last caption line up with the mockup where it stops */
+  .case-scrolly__step:is(:first-child, :last-child) { min-height: var(--scrolly-stage-h); }
+
+  .case-scrolly__step .case-path__h { color: var(--color-text-muted); transition: color 0.24s var(--ease); }
+  .case-scrolly__step.is-active .case-path__h { color: var(--color-text); }
+
+  .case-scrolly__stage .case-scrolly__screen { display: grid; width: 100%; }
+  .case-scrolly__layer { grid-area: 1 / 1; position: relative; display: block; opacity: 0; }
+  .case-scrolly__layer.is-previous { opacity: 1; z-index: 1; }
+  .case-scrolly__layer.is-active { opacity: 1; z-index: 2; transition: opacity 0.24s var(--ease); }
+
+  /* a cover in the colour of the empty track, wiped away to the right: the fill grows */
+  .case-scrolly__bar {
+    position: absolute;
+    border-radius: 99px 0 0 99px;
+    background: #fff;
+    clip-path: inset(0);
+  }
+  .is-active > .case-scrolly__bar {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.6s var(--ease) 0.12s;
+  }
+}
+
+/* even (pair option even: true): standard cards whose widths follow the proportions
+   of the pictures, so both pictures are equally tall and shown whole. The basis is the
+   card's own padding and border: only the rest is shared by proportion */
+@media (min-width: 769px) {
+  .case-pair--even { display: flex; align-items: stretch; }
+  .case-pair--even > .case-shot { flex: var(--shot-ratio) 1 calc(2 * var(--shot-inset) + 2px); min-width: 0; }
+}
+
 /* placeholder until the image file exists: same 16:9 frame, slide number */
 .case-shot.is-missing {
   aspect-ratio: 16 / 9;
@@ -1372,8 +1510,21 @@ html.is-scroll-locked {
   .case-next__link:focus-visible .case-next__arrow { transform: none; }
 }
 
+/* phones: compact. The label has its own line, the title takes all the width up to
+   the arrow, and the arrow stands on the title's first line */
 @media (max-width: 720px) {
-  .case-next__link { padding: var(--space-7) 0; }       /* 28 */
+  .case-next__link {
+    --next-line: 1.575rem;             /* 21px × 1.2 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-5) 0;         /* 20 */
+  }
+  .case-next__text { display: contents; }
+  .case-next__label { grid-column: 1 / -1; }
+  .case-next__title { font-size: 1.3125rem; line-height: var(--next-line); overflow-wrap: break-word; }
+  .case-next__arrow { width: 1.5rem; height: var(--next-line); }
 }
 
 /* ---------- Responsive ---------- */
@@ -1546,6 +1697,68 @@ html.is-scroll-locked {
   .case-path__step .case-dg__num { position: absolute; left: 0; top: 0; z-index: 1; }
   .case-path__stop::after { display: none; }
   .case-path__stop--end::after { display: block; left: calc(var(--node) / 2 - var(--dot) / 2); }
+}
+
+/* ---------- counts: a compact table on one card, its title and note on the page ---------- */
+.case-shot--bare.case-shot--bare { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.case-shot--bare .case-dg__title { margin-bottom: var(--space-5); }
+.case-shot--bare .case-shot__caption { padding-top: var(--space-4); }
+
+/* ---------- beside: text and a small picture side by side, no card around the picture ---------- */
+.case-slide--beside > .case-shot { max-width: var(--beside-max); }
+.case-slide--beside > .case-shot img { border-radius: var(--radius-sm); }
+.case-slide--beside .case-shot__caption { padding: var(--space-3) 0 0; line-height: var(--lh-body); }
+@media (min-width: 900px) {
+  .case-slide--beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--beside-max));
+    column-gap: var(--space-10);
+    align-items: start;
+  }
+  .case-slide--beside > .case-sec { margin-bottom: 0; }
+}
+
+.case-counts__panel {
+  padding: var(--space-3) var(--space-7);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+.case-counts { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: var(--lh-ui); }
+.case-counts :is(th, td) { padding: var(--space-4) 0; text-align: left; vertical-align: baseline; font-weight: var(--fw-regular, 400); }
+.case-counts :is(th, td):first-child { width: 34%; padding-right: var(--space-4); }
+.case-counts thead th { font-size: var(--fs-small); color: var(--color-text-muted); }
+.case-counts tbody :is(th, td) { border-top: 1px solid var(--color-border-subtle); }
+.case-counts tbody th { font-weight: var(--fw-medium); }
+.case-counts td { font-size: var(--fs-small); color: var(--color-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.case-counts__note { margin-left: var(--space-1); font-size: 0.8125rem; font-weight: var(--fw-regular, 400); color: var(--color-text-muted); white-space: nowrap; }
+/* the count sits in a slot of three digits, pressed to the right: counts end and
+   totals start on the same line in every row */
+.case-counts b {
+  display: inline-block;
+  width: 1.9em;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-solid);
+  letter-spacing: var(--ls-display);
+  color: var(--color-text);
+}
+@container (max-width: 480px) {
+  .case-counts__panel { padding: var(--space-2) var(--space-5); }
+  .case-counts :is(th, td):first-child { width: 33%; padding-right: var(--space-2); }
+  .case-counts tbody th { font-size: 0.9375rem; }
+  .case-counts__note { display: block; margin: 2px 0 0; }
+  .case-counts b { font-size: 1.25rem; }
+}
+/* the smallest phones (320px) */
+@container (max-width: 300px) {
+  .case-counts__panel { padding-inline: var(--space-3); }
+  .case-counts :is(th, td):first-child { width: 35%; padding-right: var(--space-1); }
+  .case-counts tbody th { font-size: 0.8125rem; }
+  .case-counts td { font-size: 0.8125rem; }
+  .case-counts b { font-size: 1.125rem; }
 }
 
 /* ---------- groups: neutral panels in a 2×2 grid, and a rule under them ---------- */

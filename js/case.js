@@ -476,7 +476,7 @@
      Not shown: product (the title and lead say it), tags (the project card has
      them), company when the eyebrow above the title already names it.
      A missing fact simply leaves no column; no outcome — no card. */
-  const OVERVIEW_STRIP = ['company', 'role', 'platform', 'year', 'team'];
+  const OVERVIEW_STRIP = ['company', 'role', 'platform', 'year', 'team', 'roles'];
 
   function overview(facts, t, lang) {
     const of = (kind) => facts.filter((fact) => fact.kind === kind && fact.value);
@@ -490,7 +490,8 @@
         .filter((fact) => kind !== 'company' || fact.value.trim().toLowerCase() !== eyebrow)
         .forEach((fact) => {
           const item = el('div', `case-overview__item case-overview__item--${kind}`);
-          if (kind === 'team') {
+          if (kind === 'team' || kind === 'roles') { // roles: the user groups as chips, the same row as the team
+            item.classList.add('case-overview__item--team');
             const team = teamValue(fact.value);
             item.append(el('dt', 'case-overview__label', teamLabel(fact.label, team.total, lang)), team.dd);
           } else {
@@ -562,7 +563,7 @@
   const playedOnce = new Set();
 
   /* ---------- Diagrams: explanatory schemes in HTML (not pictures) ----------
-     A slide { id, type: 'diagram', diagram: 'path' | 'groups' } takes its text
+     A slide { id, type: 'diagram', diagram: 'path' | 'groups' | 'counts' } takes its text
      from <textKey>.dgNN in data/content.js, so it follows the language and the
      theme, reflows on phones and never opens in the lightbox.
      path   — steps on the left, what happens on the right, joined by one line:
@@ -572,8 +573,47 @@
               the first and the last stops end the line
      groups — a 2×2 grid of panels (4 columns on very wide, 1 on phones) and a rule:
               { title, groups: [{ icon, term, title, items: [[name, sub?]], note }],
-                rule: { title, text, ladder: [low … high], ladderNote, after } } */
+                rule: { title, text, ladder: [low … high], ladderNote, after } }
+     counts — a compact table of counts on one card: groups in rows, what is compared in columns:
+              { title, corner, columns: [title…], rows: [{ label, note?, values: [[count, 'of 87']…] }] } */
+  let countsId = 0; // unique ids: a language switch builds the new slides next to the old ones
   const diagrams = {
+    counts(data) {
+      const fig = el('div', 'case-dg');
+      const title = el('p', 'case-dg__title', data.title);
+      title.id = `counts-${++countsId}`;
+      const table = el('table', 'case-counts');
+      table.setAttribute('aria-labelledby', title.id);
+      const head = el('tr');
+      const body = el('tbody');
+      const th = (text, scope) => {
+        const cell = el('th', null, text);
+        cell.scope = scope;
+        return cell;
+      };
+      // the group column has no visible name: the title says what the rows are
+      const corner = th('', 'col');
+      corner.append(el('span', 'visually-hidden', data.corner));
+      head.append(corner, ...data.columns.map((name) => th(name, 'col')));
+      data.rows.forEach(({ label, note, values }) => {
+        const row = el('tr');
+        const name = th(label, 'row');
+        if (note) name.append(' ', el('span', 'case-counts__note', note)); // e.g. "estimated"
+        row.append(name, ...values.map(([count, total]) => {
+          const cell = el('td');
+          cell.append(el('b', null, count), '\u00a0', el('span', 'case-counts__total', total));
+          return cell;
+        }));
+        body.append(row);
+      });
+      const thead = el('thead');
+      thead.append(head);
+      table.append(thead, body);
+      const panel = el('div', 'case-counts__panel');
+      panel.append(table);
+      fig.append(title, panel);
+      return fig;
+    },
     path(data) {
       const fig = el('figure', 'case-dg case-path');
       if (data.title) fig.append(el('figcaption', 'case-dg__title', data.title));
@@ -747,6 +787,14 @@
         }
         if (section) item.append(section);
 
+        // beside: 480 — the text on the left, a small picture (up to that many px) on the right
+        // without the card around it; one under the other on narrow screens
+        if (file.beside) {
+          item.classList.add('case-slide--beside');
+          item.style.setProperty('--beside-max', `${file.beside}px`);
+          card.classList.add('case-shot--bare');
+        }
+
         // same card as images; never opened in a lightbox
         const videoCard = (shot, videoSrc, videoWidth, videoHeight, poster, labelKey, playOnce) => {
           const video = document.createElement('video');
@@ -837,6 +885,7 @@
           const build = diagrams[file.diagram];
           if (!data || !build) return;
           card.classList.add('case-shot--diagram');
+          if (file.diagram === 'counts') card.classList.add('case-shot--bare');
           card.append(build(data));
           const caption = text(`${CASE.textKey}.cap${number}`);
           [].concat(caption || []).forEach((line) => card.append(el('p', 'case-shot__caption', line)));
@@ -901,6 +950,7 @@
           card.classList.add('case-shot--with-details');
           if (file.roomy) card.classList.add('case-shot--roomy');
           if (file.details !== 'above') card.classList.add('case-pair');
+          if (file.device) media.classList.add(`case-shot__media--${file.device}`); // 'phone': a thin device frame drawn around the screen
           if (file.mediaMaxWidth) media.style.setProperty('--shot-media-max', `${file.mediaMaxWidth}px`);
           if (type === 'video') videoCard(media, src, width, height, pick(file.poster), label, file.playOnce);
           else imageCard(media, src, width, height, number, fallback(file.src));
@@ -928,6 +978,9 @@
             pair.classList.add('case-pair--tiles');
             pair.style.setProperty('--tile-ratio', file.tile);
           }
+          // even: true — standard cards, but the widths follow the proportions of the pictures,
+          // so two pictures of different shape are equally tall and shown whole
+          if (file.even) pair.classList.add('case-pair--even');
           (file.images || []).forEach((image) => {
             const imgSrc = pick(image.src) || '';
             pair.append(pick(image.type) === 'video'
@@ -935,7 +988,40 @@
               : imageCard(el('div', 'case-shot'), imgSrc, pick(image.width), pick(image.height),
                 image.id || imgSrc.match(/^\d+/)?.[0], fallback(image.src), file.tile ? 'case.openImage' : undefined));
           });
+          if (file.even) {
+            (file.images || []).forEach((image, i) => {
+              pair.children[i].style.setProperty('--shot-ratio', (pick(image.width) / pick(image.height)).toFixed(4));
+            });
+          }
           item.append(pair);
+          list.append(item);
+          return;
+        }
+
+        // whole screens in device frames on one card, side by side on wide screens, one
+        // under another below; images: [{ id, src, width, height, device }] with device
+        // 'tablet' or 'phone', alt and caption keys use each image's id
+        if (type === 'devices') {
+          card.classList.add('case-shot--devices');
+          (file.images || []).forEach((image) => {
+            const media = el('div', `case-shot__media case-shot__media--${image.device}`);
+            media.style.setProperty('--shot-ratio', (pick(image.width) / pick(image.height)).toFixed(4));
+            card.append(imageCard(media, pick(image.src) || '', pick(image.width), pick(image.height),
+              image.id, fallback(image.src)));
+          });
+          item.append(card);
+          list.append(item);
+          return;
+        }
+
+        // one mockup stays in view while short captions scroll past and switch its states;
+        // steps text: <textKey>.stepsNN = { title, steps: [{ title, text, link? }] };
+        // images: [{ id, src, phone, width, height, phoneWidth, phoneHeight, bars? }].
+        // On narrow or low screens and with reduced motion: the same states as pictures in order
+        if (type === 'scrolly') {
+          const data = text(`${CASE.textKey}.steps${number}`);
+          if (!data) return;
+          item.append(scrolly(file, data, { pick, text, imageCard, fallback, lang }));
           list.append(item);
           return;
         }
@@ -969,6 +1055,87 @@
       });
     }
   };
+
+  // the slide type 'scrolly' (see above); bars: Progress Bar fills in % of the picture,
+  // [left, top, width, height], drawn in from the left as that state appears
+  function scrolly(file, data, { pick, text, imageCard, fallback, lang }) {
+    const root = el('div', 'case-scrolly');
+    if (data.title) root.append(el('h4', 'case-dg__title', data.title));
+    const grid = el('div', 'case-scrolly__grid');
+    const stage = el('div', 'case-shot case-scrolly__stage');
+    const screen = el('button', 'case-shot__zoom case-scrolly__screen');
+    screen.type = 'button';
+    const steps = el('ol', 'case-scrolly__steps');
+    let current = -1;
+
+    const layers = file.images.map((image, i) => {
+      const layer = el('span', 'case-scrolly__layer');
+      const img = new Image();
+      img.width = image.width; img.height = image.height;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.src = asset(pick(image.src));
+      img.alt = text(`${CASE.textKey}.alt${image.id}`) || '';
+      layer.append(img);
+      (image.bars || []).forEach(([left, top, width, height]) => {
+        const bar = el('span', 'case-scrolly__bar');
+        Object.assign(bar.style, { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` });
+        layer.append(bar);
+      });
+      screen.append(layer);
+
+      const step = el('li', 'case-scrolly__step');
+      const still = imageCard(el('div', 'case-shot case-scrolly__still'), pick(image.src), image.width, image.height, image.id, fallback(image.src));
+      const stillImg = still.querySelector('img');
+      if (image.phone && stillImg) {
+        const picture = el('picture');
+        const source = el('source');
+        source.media = '(max-width: 720px)';
+        source.srcset = asset(pick(image.phone));
+        source.width = image.phoneWidth; source.height = image.phoneHeight;
+        stillImg.replaceWith(picture);
+        picture.append(source, stillImg);
+      }
+      const { title, text: body, link } = data.steps[i];
+      const caption = el('div', 'case-scrolly__caption');
+      caption.append(el('span', 'case-dg__num', String(i + 1)), el('h5', 'case-path__h', title), el('p', 'case-path__p', body));
+      if (link) {
+        const more = el('p', 'case-path__p');
+        const a = el('a', 'case-sec__anchor', link.label);
+        a.href = link.href;
+        more.append(a);
+        caption.append(more);
+      }
+      step.append(still, caption);
+      steps.append(step);
+      return { layer, img, step };
+    });
+
+    const show = (index) => {
+      if (index === current) return;
+      layers.forEach(({ layer, img, step }, i) => {
+        layer.classList.toggle('is-active', i === index);
+        layer.classList.toggle('is-previous', i === current); // stays under the new one while it fades in
+        layer.setAttribute('aria-hidden', String(i !== index));
+        step.classList.toggle('is-active', i === index);
+        if (i === index) screen.setAttribute('aria-label', `${ui(lang, 'case.zoom')}: ${img.alt}`);
+      });
+      current = index;
+    };
+    show(0);
+    screen.addEventListener('click', () => lightbox.open(layers[current].img, screen, lang));
+    // the caption crossing the middle of the screen picks the state
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        const hit = entries.filter((entry) => entry.isIntersecting).pop();
+        if (hit) show(layers.findIndex(({ step }) => step === hit.target));
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      layers.forEach(({ step }) => io.observe(step));
+    }
+    stage.append(screen);
+    grid.append(stage, steps);
+    root.append(grid);
+    return root;
+  }
 
   /* Language switch on an already rendered case: build the new slides aside,
      let the pictures now on screen load and decode, then swap them in at once,
