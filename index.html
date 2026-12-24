@@ -78,7 +78,7 @@
   </script>
 
   <link rel="stylesheet" href="css/tokens.css?v=20261203n" />
-  <link rel="stylesheet" href="css/style.css?v=20261227a" />
+  <link rel="stylesheet" href="css/style.css?v=20261227g" />
 </head>
 <body>
 
@@ -264,8 +264,8 @@
              hidden while there are fewer than 3 -->
         <li class="stat" data-case-count hidden>
           <span class="stat__index">03</span>
-          <!-- the number of cases (js/projects.js), and the AI project on top of them -->
-          <span class="stat__value"><span data-case-count-value></span><sup class="stat__extra">+2 AI</sup></span>
+          <!-- the number of cases (js/projects.js), and the AI projects on top of them: the full note, or the short one when it does not fit (css/style.css) -->
+          <span class="stat__value stat__value--extra"><span data-case-count-value></span><sup class="stat__extra"><span class="stat__extra-full" data-i18n="stats.3.ai">+2 AI projects</span><span class="stat__extra-short">+2 AI</span></sup></span>
           <span class="stat__label" data-case-count-label></span>
         </li>
         <li class="stat">
@@ -355,10 +355,10 @@
       <ul class="tools__chips">
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--figma"></span></span>Figma</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--figma_make"></span></span>Figma Make</li>
-        <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--claude"></span></span>Claude</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--claude_code"></span></span>Claude Code</li>
-        <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--cursor"></span></span>Cursor</li>
+        <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--cursor"></span></span>Grok Build</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--codex"></span></span>Codex</li>
+        <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--antigravity"></span></span>Antigravity</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--adobe_photoshop"></span></span>Adobe Photoshop</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--adobe_illustrator"></span></span>Adobe Illustrator</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--adobe_after_effects"></span></span>Adobe After Effects</li>
@@ -367,6 +367,7 @@
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--confluence"></span></span>Confluence</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--miro"></span></span>Miro</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--supabase"></span></span>Supabase</li>
+        <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--storybook"></span></span>Storybook</li>
         <li class="tool"><span class="tool__slot" aria-hidden="true"><span class="tool__icon tool__icon--git"></span></span>Git</li>
       </ul>
     </section>
@@ -474,7 +475,7 @@
     </div>
   </footer>
 
-  <script src="data/content.js?v=20261227a" defer></script>
+  <script src="data/content.js?v=20261227b" defer></script>
   <script src="data/projects.js?v=20261225s" defer></script>
   <script src="js/projects.js?v=20261207f" defer></script>
   <script src="js/i18n.js?v=20261207f" defer></script>

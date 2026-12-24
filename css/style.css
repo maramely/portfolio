@@ -1335,6 +1335,16 @@ html.menu-open { overflow: hidden; }
   letter-spacing: 0;
   color: var(--color-accent);
   vertical-align: top;
+  white-space: nowrap;
+}
+
+/* the full note while it fits beside the number, the short one in a narrow card */
+.stat__value--extra { container-type: inline-size; white-space: nowrap; }
+.stat__extra-short { display: none; }
+
+@container (max-width: 9.25rem) {
+  .stat__extra-full { display: none; }
+  .stat__extra-short { display: inline; }
 }
 
 .stat__label {
@@ -1562,16 +1572,17 @@ html.menu-open { overflow: hidden; }
 
 .tool__icon--figma { --tool-icon: url(../images/icons/tools/figma.svg); }
 .tool__icon--figma_make { --tool-icon: url(../images/icons/tools/figma_make.svg); }
-.tool__icon--claude { --tool-icon: url(../images/icons/tools/claude.svg); }
 .tool__icon--claude_code { --tool-icon: url(../images/icons/tools/claude_code.svg); }
 .tool__icon--cursor { --tool-icon: url(../images/icons/tools/cursor.svg); }
 .tool__icon--codex { --tool-icon: url(../images/icons/tools/codex.svg); }
+.tool__icon--antigravity { --tool-icon: url(../images/icons/tools/Google-Antigravity-Icon-One-Color.svg); }
 .tool__icon--miro { --tool-icon: url(../images/icons/tools/miro.svg); }
 .tool__icon--procreate { --tool-icon: url(../images/icons/tools/procreate.svg); }
 .tool__icon--adobe_photoshop { --tool-icon: url(../images/icons/tools/adobe_photoshop.svg); }
 .tool__icon--adobe_illustrator { --tool-icon: url(../images/icons/tools/adobe_illustrator.svg); }
 .tool__icon--adobe_after_effects { --tool-icon: url(../images/icons/tools/adobe_after_effects.svg); }
 .tool__icon--supabase { --tool-icon: url(../images/icons/tools/supabase.svg); }
+.tool__icon--storybook { --tool-icon: url(../images/icons/tools/storybook.svg); }
 .tool__icon--git { --tool-icon: url(../images/icons/tools/git.svg); }
 .tool__icon--jira { --tool-icon: url(../images/icons/tools/jira.svg); }
 .tool__icon--confluence { --tool-icon: url(../images/icons/tools/confluence.svg); }

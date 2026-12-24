@@ -47,6 +47,7 @@ const CONTENT = {
     "stats.3.one": "Продуктовый кейс",
     "stats.3.few": "Продуктовых кейса",
     "stats.3.many": "Продуктовых кейсов",
+    "stats.3.ai": "+2 AI‑проекта",
     "stats.4": "Отрасли, включая FinTech и EdTech",
 
     "exp.label": "Опыт",
@@ -598,6 +599,7 @@ const CONTENT = {
     "stats.2": "Companies I’ve worked for",
     "stats.3.one": "Product case study",
     "stats.3.other": "Product case studies",
+    "stats.3.ai": "+2 AI projects",
     "stats.4": "Industries, including FinTech and EdTech",
 
     "exp.label": "Experience",
