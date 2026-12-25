@@ -119,7 +119,7 @@
         const after = [node, ...candidates(node)].filter((el) => el.matches(selector) && el.dataset.reveal !== 'off');
         after.forEach((el, j) => {
           if (before[j] && isPending(before[j])) hide(el);
-          else if (el.dataset.reveal) el.removeAttribute('data-reveal');
+          else el.removeAttribute('data-reveal');
         });
       });
       removed.forEach((node) => [node, ...candidates(node)].forEach((el) => io.unobserve(el)));
@@ -131,9 +131,10 @@
       root.classList.add('js-reveal');
       const fold = window.innerHeight;
       candidates(document).forEach((el) => {
-        // on screen or above it at load: leave as it is (no blink)
+        // on screen or above it at load: leave as it is (no blink). The
+        // attribute from the markup is empty, so it goes without a check
         if (el.getBoundingClientRect().top < fold) {
-          if (el.dataset.reveal) el.removeAttribute('data-reveal');
+          el.removeAttribute('data-reveal');
           return;
         }
         hide(el);
