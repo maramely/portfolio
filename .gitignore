@@ -44,3 +44,6 @@ images/cases/perlem-student-statuses/**/.DS_Store
 # Local raster alternatives to the AI Management Platform HTML diagrams
 /images/cases/ai-management-platform/*/03.webp
 /images/cases/ai-management-platform/*/10.webp
+
+# Local project instructions, never published
+/CLAUDE.md
