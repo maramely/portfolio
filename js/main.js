@@ -447,3 +447,18 @@ function initOffscreenPause() {
 }
 
 document.addEventListener('DOMContentLoaded', initOffscreenPause);
+
+/* Earlier career, the accordion under Experience: closed by default,
+   the whole row is a button (css/style.css, .career) */
+function initEarlierCareer() {
+  const toggle = document.querySelector('.career__toggle');
+  const panel = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!panel) return;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initEarlierCareer);

@@ -1,0 +1,129 @@
+/* PORTFOLIO ASSISTANT: the round button. Loaded by js/assistant/loader.js.
+   Frosted glass: ::before is the surface, ::after its light and edge. Only they
+   and the icon scale, so the button's box, hit area and tooltip stay put.
+   The surface is dense enough for the icon to keep 3:1 over any project cover. */
+.pa-button {
+  --pa-edge: var(--space-6);
+  --pa-size: 56px;
+  --pa-scale: 1;
+  --pa-icon: #7A3F3A; /* dusty rose, darker than the accent */
+  --pa-surface: linear-gradient(145deg, rgba(255, 252, 252, 0.74), rgba(246, 230, 229, 0.7));
+  --pa-blur: blur(14px) saturate(150%);
+  --pa-shine: radial-gradient(120% 80% at 28% 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%);
+  --pa-rim: inset 0 0 0 1px rgba(150, 88, 82, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+  --pa-shadow: 0 6px 20px rgba(92, 50, 48, 0.14), 0 1px 3px rgba(92, 50, 48, 0.08);
+  --pa-shadow-hover: 0 10px 28px rgba(92, 50, 48, 0.21), 0 2px 5px rgba(92, 50, 48, 0.1);
+  --pa-shadow-press: 0 2px 8px rgba(92, 50, 48, 0.16);
+  position: fixed;
+  right: max(var(--pa-edge), env(safe-area-inset-right));
+  bottom: calc(max(var(--pa-edge), env(safe-area-inset-bottom)) + var(--pa-lift, 0px));
+  z-index: 45; /* under the header (50) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pa-size);
+  height: var(--pa-size);
+  padding: 0 15px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--pa-icon);
+  font: var(--fw-medium) var(--fs-small) / 1 var(--font-body);
+  cursor: pointer;
+  animation: pa-appear 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes pa-appear { from { opacity: 0; } }
+[data-theme="dark"] .pa-button {
+  --pa-icon: var(--color-accent);
+  --pa-surface: linear-gradient(145deg, rgba(56, 47, 52, 0.7), rgba(30, 22, 29, 0.76));
+  --pa-blur: blur(14px) saturate(150%) brightness(0.7); /* white covers must not wash out the gold */
+  --pa-shine: radial-gradient(120% 80% at 28% 0%, rgba(255, 246, 220, 0.13), rgba(255, 246, 220, 0) 60%);
+  --pa-rim: inset 0 0 0 1px rgba(226, 214, 170, 0.22), inset 0 1.5px 1px rgba(255, 250, 235, 0.16);
+  --pa-shadow: 0 6px 22px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.24);
+  --pa-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.5), 0 2px 5px rgba(0, 0, 0, 0.28);
+  --pa-shadow-press: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.pa-button::before,
+.pa-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  scale: var(--pa-scale);
+  transition: scale 0.3s cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 0.3s var(--ease);
+}
+.pa-button::before {
+  background: var(--pa-surface);
+  box-shadow: var(--pa-shadow);
+  -webkit-backdrop-filter: var(--pa-blur);
+  backdrop-filter: var(--pa-blur);
+}
+.pa-button::after { background: var(--pa-shine); box-shadow: var(--pa-rim); }
+@media (hover: hover) { .pa-button:hover { --pa-scale: 1.05; --pa-shadow: var(--pa-shadow-hover); } }
+.pa-button:active { --pa-scale: 0.96; --pa-shadow: var(--pa-shadow-press); }
+.pa-button:active::before, .pa-button:active::after, .pa-button:active svg { transition-duration: 0.12s; }
+
+.pa-button svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  scale: var(--pa-scale);
+  transition: scale 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.pa-button__spark { fill: currentColor; stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.pa-button__close { display: none; }
+.pa-button.is-open .pa-button__chat { display: none; }
+.pa-button.is-open .pa-button__close { display: block; }
+
+/* once per hover (loader.js): the bubble tilts, the sparkle makes a quarter turn,
+   after which it looks the same, so nothing jumps back */
+.pa-button.is-greeting .pa-button__chat { transform-origin: 45% 65%; animation: pa-tilt 0.45s ease-in-out; }
+.pa-button.is-greeting .pa-button__spark { animation: pa-spark 0.45s cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes pa-tilt { 30% { rotate: -6deg; } 68% { rotate: 6deg; } }
+@keyframes pa-spark { 45% { scale: 1.25; } 100% { rotate: 90deg; } }
+
+.pa-button__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 0.35s var(--ease), margin 0.35s var(--ease), opacity 0.2s var(--ease);
+}
+.pa-button.is-labelled .pa-button__label { max-width: 160px; margin: 0 10px 0 5px; line-height: 1.4; opacity: 1; }
+
+.pa-button__tip {
+  position: absolute;
+  right: calc(100% + var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: var(--color-inverse-bg);
+  color: var(--color-inverse-text);
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s var(--ease), visibility 0.15s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pa-button:not(.is-open):hover .pa-button__tip { opacity: 1; visibility: visible; }
+}
+.pa-button:not(.is-open):focus-visible .pa-button__tip { opacity: 1; visibility: visible; }
+
+html.menu-open .pa-button { visibility: hidden; }
+@media (max-width: 720px) { .pa-button { --pa-edge: var(--space-4); } }
+@media (prefers-reduced-motion: reduce) {
+  .pa-button, .pa-button:hover, .pa-button:active { --pa-scale: 1; }
+  .pa-button.is-greeting .pa-button__chat, .pa-button.is-greeting .pa-button__spark { animation: none; }
+}
+@media (forced-colors: active) { .pa-button { border: 1px solid; } }
+@media print { .pa-button { display: none; } }
