@@ -31,7 +31,7 @@
     { id: 'admin', over: [PLATFORM], home: PLATFORM,
       en: /\badmin(istration|istrative|istrator)?s?\b( (panels?|interfaces?|tools?|systems?|consoles?|dashboards?))?|back-? ?office|\binternal (tools?|systems?|products?|platforms?)|\btools? for (employees|staff|internal use|the team|operators)|\bdashboards?\b|control panels?/,
       ru: / админ(к|ок |ск|истратор)\S*| админ[ -]?панел\S*| бэк-?офис\S*| внутренн\S* (инструмент|систем|сервис|продукт)\S*| дашборд\S*| панел\S* управлени\S*/ },
-    { id: 'webAnalytics', en: /\b(web |product |google )?analytics\b/, ru: / (веб-?)?аналитик(а|ой|у|е|и) / },
+    { id: 'webAnalytics', en: /\b(web |product |google )?analytics\b/, ru: / (веб[- ]?)?аналитик(а|ой|у|е|и) / },
     { id: 'research', over: [REDESIGN],
       en: /\b(user |ux |customer |discovery )?research\b|\b(user |customer |in-depth )?interviews?\b|usability|\ba\/?b[ -]?test\S*|\b(talk|talks|talked|talking|spoke|speak) (to|with) (real |actual |the |her )?(users?|customers?|clients?)|\bdata-?(driven|informed)?\b|\bhypothes\S*|\bvalidat\S*|\b(with|on) (real |actual )?(users|customers)\b|\bcustomer development\b|\bsurveys?\b|\bdiscovery\b|\b(relies|rely) on (numbers|metrics|data)/,
       ru: / исследовани\S*| интервью | юзабилити\S*| [aа]\/?[bб][ -]?тест\S*| (общал|говорил|разговаривал)\S* с (реальн\S* )?(пользовател|клиент)\S*| (с|на) (реальн\S* )?пользовател(ями|ях) | каст-?дев\S*| (с )?данны(ми|х|е) | гипотез\S*| опрашива\S*| опрос(ы|ов|ами)? / },

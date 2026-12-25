@@ -1621,7 +1621,9 @@ html.is-scroll-locked {
 .case-state::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
 .case-state--warn { color: var(--color-partial-text); }
 .case-state--ok { color: var(--color-positive-text); }
-.case-state--idle { color: var(--color-text-muted); }
+.case-state--soon { color: var(--color-partial-text); }
+.case-state--rework::before { background: var(--color-accent); }
+.case-state--idle, .case-state--plain { color: var(--color-text-muted); }
 .case-state--idle::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
 
 /* ---------- path: steps on the left, what happens on the right ---------- */
@@ -1698,6 +1700,14 @@ html.is-scroll-locked {
 /* the outcome: semantic green */
 .case-path__item--ok { background: var(--color-positive-tint); box-shadow: inset 0 0 0 1.5px var(--color-positive-text); }
 .case-path__item--ok .case-path__prio { color: var(--color-text); }
+/* a deadline getting closer: neutral → amber → accent tint → accent outline */
+.case-path__item--soon { background: var(--color-partial-tint); }
+.case-path__item--rework,
+.case-path__item--late { background: var(--color-accent-tint); }
+.case-path__item--late { box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+.case-path__item:is(.case-path__item--soon, .case-path__item--rework, .case-path__item--late) .case-path__prio { color: var(--color-text); }
+.case-path--end-late .case-path__stop--end { padding-bottom: 0; }
+.case-path--end-late .case-path__stop--end::after { background: var(--color-accent); }
 /* out of the path: dashed, no fill */
 .case-path__item--idle { margin-top: var(--space-2); background: none; outline: 1.5px dashed var(--color-border-strong); outline-offset: -1.5px; }
 
@@ -1725,6 +1735,59 @@ html.is-scroll-locked {
 .case-shot--bare.case-shot--bare { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .case-shot--bare .case-dg__title { margin-bottom: var(--space-5); }
 .case-shot--bare .case-shot__caption { padding-top: var(--space-4); }
+
+/* ---------- bars: periods compared on one zero-based scale, figures at the bar ends ---------- */
+.case-bars__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-7);
+}
+/* the card's padding is measured from the letters, not from their line boxes:
+   the same distance on all four sides, title and callout level at the top */
+.case-bars__head :is(.case-dg__title, .case-bars__change) { text-box: trim-start cap alphabetic; }
+.case-bars > .case-bars__source:last-child { text-box: trim-end cap alphabetic; }
+.case-bars__heading { flex: 1 1 16rem; display: grid; gap: var(--space-2); }
+.case-bars__head .case-dg__title { margin: 0; }
+.case-bars__subtitle { font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-muted); }
+.case-bars__change {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-solid);
+  letter-spacing: var(--ls-display);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+.case-bars__list { display: grid; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.case-bars__row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: var(--space-5); align-items: center; }
+.case-bars__name { display: grid; gap: 2px; line-height: var(--lh-ui); }
+.case-bars__label { font-weight: var(--fw-medium); }
+.case-bars__dates { font-size: var(--fs-small); color: var(--color-text-muted); }
+/* one-line names: a narrower column, rows closer together */
+.case-bars--short .case-bars__list { gap: var(--space-4); }
+.case-bars--short .case-bars__row { grid-template-columns: 8.5rem minmax(0, 1fr); }
+/* every track keeps the same room for its figure, so the bars share one scale */
+.case-bars__track { --figure: 4.5rem; display: flex; align-items: center; gap: var(--space-3); }
+.case-bars__bar {
+  flex: none;
+  width: calc((100% - var(--figure)) * var(--share));
+  height: 1.75rem;
+  background: color-mix(in srgb, var(--color-text-muted) 72%, var(--color-surface));
+  border-radius: 0 4px 4px 0;
+}
+.case-bars__row:last-child .case-bars__bar { background: var(--color-accent-fill); }
+.case-bars__value { font-size: 1.125rem; font-weight: var(--fw-bold); line-height: var(--lh-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-bars__note { margin-top: var(--space-7); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text-muted); text-wrap: pretty; }
+.case-bars__list + .case-bars__source { margin-top: var(--space-7); }
+.case-bars__note + .case-bars__source { margin-top: var(--space-2); }
+.case-bars__source { font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); }
+@container (max-width: 34rem) {
+  .case-bars .case-bars__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .case-bars__bar { height: 1.5rem; }
+}
 
 /* ---------- months: a monthly trend (its table is for screen readers only) ---------- */
 .case-months { position: relative; }
@@ -1776,7 +1839,6 @@ html.is-scroll-locked {
 
 .case-months__note { margin-top: var(--space-6); font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); }
 .case-months__figure--extra { max-width: 34rem; margin-top: var(--space-7); }
-.case-bars__source { font-size: 0.8125rem; line-height: var(--lh-body); color: var(--color-text-muted); }
 .case-months .case-bars__source { margin-top: var(--space-5); }
 
 @container (max-width: 34rem) {

@@ -31,10 +31,7 @@ const CASE = {
     { id: '03', type: 'text' },                                // 02 research insight
     { id: '04', src: { ru: 'ru/03.webp', en: 'en/03.webp' }, width: { ru: 2880, en: 2600 }, height: { ru: 1620, en: 1462 } },   // 03 building the foundation
     { id: '05', src: { ru: 'ru/04.webp', en: 'en/04.webp' }, width: { ru: 2880, en: 2600 }, height: { ru: 1620, en: 1462 } },
-    { id: '06', type: 'pair', images: [                        // 04 why AI
-      { id: '06', src: { ru: 'ru/05_1.webp', en: 'en/05_01.webp' }, width: 1929, height: 1074 },
-      { id: '07', src: { ru: 'ru/05_2.webp', en: 'en/05_2.webp' }, width: 1930, height: 1074 }
-    ] },
+    { id: '06', type: 'text' },                                // 04 why AI
     { id: '08', src: { ru: 'ru/06.svg', en: 'en/06.svg' }, width: 8204, height: 3972 },   // 05 AI assignment review: principles
     { id: '09', src: { ru: 'ru/07.webp', en: 'en/07.webp' }, width: { ru: 2880, en: 2600 }, height: { ru: 1620, en: 1462 } },   // how it works
     { id: '10', type: { ru: 'image', en: 'video' }, src: { ru: 'ru/08.webp', en: 'en/08.mp4' }, width: { ru: 2880, en: 1440 }, height: { ru: 1620, en: 810 }, poster: { en: 'en/08-poster.webp' }, label: 'case.perlemReview.video10' },

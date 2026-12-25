@@ -38,7 +38,7 @@ const CASE = {
       { id: '12', src: { ru: 'ru/08.webp', en: '08.webp' }, width: 2064, height: 2492 },
       { id: '13', src: { ru: 'ru/09.webp', en: '09.webp' }, width: 2064, height: 2492 }
     ] },
-    { id: '14', src: { ru: 'ru/10.webp', en: '10.webp' }, width: 3363, height: 1869 },
+    { id: '14', src: '10-statement.webp', width: 2720, height: 1880 },
     { id: '15', src: '11.webp', width: 2242, height: 1246 },   // 04 VTB design system
     { id: '16', src: '12.mp4', type: 'video', width: 2436, height: 1404, poster: '12-poster.webp', label: 'case.multibank.video16' },
     { id: '17', src: '13.mp4', type: 'video', width: 2436, height: 1576, poster: '13-poster.webp', label: 'case.multibank.video17' },

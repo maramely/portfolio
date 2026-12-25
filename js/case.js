@@ -180,7 +180,7 @@
           scroller.setAttribute('aria-label', ui(lang, `${CASE.textKey}.media.imageArea`));
           setActualSize(false);
         }
-        image.src = img.currentSrc || img.src;
+        image.src = img.dataset.full || img.currentSrc || img.src; // a close-up opens the whole screen
         image.alt = img.alt;
         dialog.setAttribute('aria-label', img.alt);
         close.setAttribute('aria-label', ui(lang, 'case.close'));
@@ -566,7 +566,7 @@
   const playedOnce = new Set();
 
   /* ---------- Diagrams: explanatory schemes in HTML (not pictures) ----------
-     A slide { id, type: 'diagram', diagram: 'path' | 'groups' | 'counts' | 'months' } takes its text
+     A slide { id, type: 'diagram', diagram: 'path' | 'groups' | 'counts' | 'bars' | 'months' } takes its text
      from <textKey>.dgNN in data/content.js, so it follows the language and the
      theme, reflows on phones and never opens in the lightbox.
      path   — steps on the left, what happens on the right, joined by one line:
@@ -579,6 +579,8 @@
                 rule: { title, text, ladder: [low … high], ladderNote, after } }
      counts — a compact table of counts on one card: groups in rows, what is compared in columns:
               { title, corner, columns: [title…], rows: [{ label, note?, values: [[count, 'of 87']…] }] }
+     bars   — a few periods compared on one scale that starts at zero; the last bar is the accent one:
+              { title, subtitle?, change?, bars: [{ label, dates?, value (number), text (as shown) }], note?, source? }
      months — a monthly trend from zero, the same figures in a table for screen readers; columns on wide
               screens, horizontal bars on phones. The last month is the accent one:
               { lead: { value, label }, change?: { value, label }, subtitle, columns: [title…],
@@ -649,6 +651,35 @@
       if (data.source) fig.append(el('p', 'case-bars__source', data.source));
       return fig;
     },
+    bars(data) {
+      const fig = el('figure', 'case-dg case-bars');
+      if (!data.bars.some(({ dates }) => dates)) fig.classList.add('case-bars--short'); // one-line names
+      const head = el('figcaption', 'case-bars__head');
+      const heading = el('span', 'case-bars__heading');
+      heading.append(el('span', 'case-dg__title', data.title));
+      if (data.subtitle) heading.append(el('span', 'case-bars__subtitle', data.subtitle));
+      head.append(heading);
+      if (data.change) head.append(el('span', 'case-bars__change', data.change));
+      const max = Math.max(...data.bars.map(({ value }) => value));
+      const list = el('ul', 'case-bars__list');
+      data.bars.forEach(({ label, dates, value, text }) => {
+        const row = el('li', 'case-bars__row');
+        const name = el('div', 'case-bars__name');
+        name.append(el('span', 'case-bars__label', label));
+        if (dates) name.append(el('span', 'case-bars__dates', dates));
+        const track = el('div', 'case-bars__track');
+        const bar = el('span', 'case-bars__bar');
+        bar.setAttribute('aria-hidden', 'true');
+        bar.style.setProperty('--share', value / max);
+        track.append(bar, el('b', 'case-bars__value', text));
+        row.append(name, track);
+        list.append(row);
+      });
+      fig.append(head, list);
+      if (data.note) fig.append(el('p', 'case-bars__note', data.note));
+      if (data.source) fig.append(el('p', 'case-bars__source', data.source));
+      return fig;
+    },
     counts(data) {
       const fig = el('div', 'case-dg');
       const title = el('p', 'case-dg__title', data.title);
@@ -687,6 +718,7 @@
     },
     path(data) {
       const fig = el('figure', 'case-dg case-path');
+      if (data.end) fig.classList.add(`case-path--end-${data.end}`); // 'late': the path ends on an overdue state, not on success
       if (data.title) fig.append(el('figcaption', 'case-dg__title', data.title));
       const grid = el('div', 'case-path__grid');
       const explanations = data.independentColumns ? el('div', 'case-path__explanations') : grid;
@@ -966,10 +998,12 @@
         }
 
         // an image card: the picture is a button that opens the lightbox
-        const imageCard = (shot, imgSrc, imgWidth, imgHeight, imgNumber, fallbackSrc, labelKey = 'case.zoom') => {
+        // fullSrc: the picture is a close-up of this file, and the lightbox opens the whole of it
+        const imageCard = (shot, imgSrc, imgWidth, imgHeight, imgNumber, fallbackSrc, labelKey = 'case.zoom', fullSrc = '') => {
           const img = new Image();
           if (imgWidth && imgHeight) { img.width = imgWidth; img.height = imgHeight; } // reserves the space while loading
           img.src = asset(imgSrc);
+          if (fullSrc) img.dataset.full = asset(fullSrc);
           img.alt = text(`${CASE.textKey}.alt${imgNumber}`) || `${t.slideAlt} ${imgNumber}`;
           img.loading = first ? 'eager' : 'lazy';
           if (first) img.fetchPriority = 'high';
@@ -1034,12 +1068,14 @@
 
         if (type === 'video') {
           item.append(videoCard(card, src, width, height, pick(file.poster), label, file.playOnce));
+          [].concat(text(`${CASE.textKey}.cap${number}`) || []).forEach((line) => card.append(el('p', 'case-shot__caption', line)));
           list.append(item);
           return;
         }
 
         // two pictures side by side in the width of one (one column on phones);
-        // images: [{ id, src, width, height }], alt keys use each image's id;
+        // images: [{ id, src, width, height, full? }], alt keys use each image's id;
+        // full — the whole screen for a close-up: it opens in the lightbox;
         // an image with type 'video' (may be per language) also takes poster, label, playOnce
         if (type === 'pair') {
           const pair = el('div', 'case-pair');
@@ -1057,7 +1093,7 @@
             pair.append(pick(image.type) === 'video'
               ? videoCard(el('div', 'case-shot'), imgSrc, pick(image.width), pick(image.height), pick(image.poster), image.label, image.playOnce)
               : imageCard(el('div', 'case-shot'), imgSrc, pick(image.width), pick(image.height),
-                image.id || imgSrc.match(/^\d+/)?.[0], fallback(image.src), file.tile ? 'case.openImage' : undefined));
+                image.id || imgSrc.match(/^\d+/)?.[0], fallback(image.src), file.tile || image.full ? 'case.openImage' : undefined, pick(image.full)));
           });
           if (file.even) {
             (file.images || []).forEach((image, i) => {

@@ -76,8 +76,8 @@ const PROJECTS = [
     // short title for cards and links; the case page has the full one
     title: { en: 'Multibank: MVP', ru: 'Мультибанк: MVP' },
     summary: {
-      en: 'A service within VTB Business, VTB’s banking app for SMEs, that brings accounts from other banks into one mobile interface',
-      ru: 'Сервис в ВТБ Бизнес, банковском приложении ВТБ для малого и среднего бизнеса, который собирает счета из других банков в одном мобильном интерфейсе'
+      en: 'Business owners opened 3–4 apps to see how much money they had. Multibank put those accounts in one service inside VTB Business, VTB’s banking app for SMEs',
+      ru: 'Предприниматели открывали 3–4 приложения, чтобы понять, сколько у них денег. Мультибанк собрал счета в одном сервисе внутри ВТБ Бизнес, приложения ВТБ для малого и среднего бизнеса'
     },
     // temporary: the hero picture of the case
     cover: 'images/cases/multibank/01.webp',
@@ -135,8 +135,8 @@ const PROJECTS = [
     slug: 'perlem-student-statuses',
     title: { en: 'Student Assignment Statuses', ru: 'Статусы заданий ученика' },
     summary: {
-      en: 'How to help students see urgent assignments and diagnostic tests at once: new deadline and status indication, a prototype built with AI and a hallway test.',
-      ru: 'Как помочь ученику сразу увидеть срочные задания и диагностические работы: новая индикация сроков и статусов, прототип с ИИ и коридорное тестирование.'
+      en: 'Students had to open every subject to find urgent work. Now they see it on the home screen',
+      ru: 'Чтобы найти срочное, ученик заходил в каждый предмет. Теперь срочные задания видны сразу на главной'
     },
     cover: { en: 'images/cases/perlem-student-statuses/en/cover.webp', ru: 'images/cases/perlem-student-statuses/ru/cover.webp' },
     coverAlt: {
@@ -159,8 +159,8 @@ const PROJECTS = [
     slug: 'ai-management-platform',
     title: { en: 'AI Management Platform', ru: 'Система управления ИИ' },
     summary: {
-      en: 'An admin panel for managing the school’s AI assistant models, configuring limits, and monitoring resource usage.',
-      ru: 'Админ-панель для управления моделями школьного ИИ‑ассистента, настройки лимитов и мониторинга расхода ресурсов.'
+      en: 'School AI used to be configured mostly by developers. Now staff manage limits, models and prompts themselves',
+      ru: 'Раньше школьный ИИ настраивали в основном разработчики. Теперь лимитами, моделями и промптами управляют сами сотрудники'
     },
     cover: { en: 'images/cases/ai-management-platform/en/cover-small.webp', ru: 'images/cases/ai-management-platform/ru/cover-small.webp' },
     coverAlt: {
@@ -183,8 +183,8 @@ const PROJECTS = [
     slug: 'perlem-polls-reactions',
     title: { en: 'Polls and Reactions in Chats', ru: 'Опросы и реакции в чатах' },
     summary: {
-      en: 'Poll results shown right in the message, and quick reactions built on an existing design system component',
-      ru: 'Голосование, результаты и реакции прямо в школьных чатах.'
+      en: 'Polls and reactions for settling school matters right in the chat. Results appear in the message itself',
+      ru: 'Опросы и реакции, чтобы договариваться о школьных делах прямо в чате. Результаты видны в самом сообщении'
     },
     cover: 'images/cases/perlem-polls-reactions/cover-small.webp',
     coverAlt: {
@@ -206,8 +206,8 @@ const PROJECTS = [
     slug: 'design-system-contribution',
     title: { en: 'Design System Contribution', ru: 'Развитие дизайн-системы' },
     summary: {
-      en: 'Designing and refining components for Perlem’s web and mobile design libraries, and building an AI-assisted workflow in Figma.',
-      ru: 'Проектирование и доработка компонентов Perlem для веба и мобильного приложения. Работа с дизайн-системой в Figma с помощью ИИ‑агента.'
+      en: 'Eight components from scratch, two reworked, and the rules an AI agent follows when it uses the design system',
+      ru: 'Восемь компонентов с нуля, два переработанных и правила, по которым с дизайн-системой работает ИИ‑агент'
     },
     cover: { en: 'images/cases/design-system-contribution/en/cover-small.webp', ru: 'images/cases/design-system-contribution/ru/cover-small.webp' },
     coverAlt: {

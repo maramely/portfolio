@@ -28,8 +28,8 @@ const CASE = {
     { id: '03', type: 'diagram', diagram: 'groups' },   // 02 understanding the system: anatomy of a limit
     { id: '04', type: 'text' },                                                      // 03 information architecture
     { id: '05', type: 'pair', images: [                                              // 04 decision 1: model priority → connections
-      { id: '05', src: { ru: '05.webp', en: 'en/05.webp' }, width: 2560, height: 1664 },
-      { id: '06', src: { ru: '06.webp', en: 'en/06.webp' }, width: 2560, height: 1664 }
+      { id: '05', src: { ru: '05-crop.webp', en: 'en/05-crop.webp' }, full: { ru: '05.webp', en: 'en/05.webp' }, width: 1240, height: 720 },
+      { id: '06', src: { ru: '06-crop.webp', en: 'en/06-crop.webp' }, full: { ru: '06.webp', en: 'en/06.webp' }, width: 1240, height: 720 }
     ] },
     { id: '07', src: { ru: '07.webp', en: 'en/07.webp' }, width: 2560, height: 1664 },                         // a connection: prompt, audience, model chain
     { id: '08', type: 'pair', tile: '1156 / 1088', images: [                                              // adding a model, the Advanced tab
@@ -50,15 +50,16 @@ const CASE = {
       ] },
     { id: '14', src: { ru: '14.webp', en: 'en/14.webp' }, width: 2560, height: 3064 },                         // limits by level
     { id: '15', type: 'pair', images: [                                              // decision 4: error prevention
-      { id: '15', src: { ru: '15.webp', en: 'en/15.webp' }, width: 2560, height: 1664 },
-      { id: '16', src: { ru: '16.webp', en: 'en/16.webp' }, width: 2560, height: 1664 }
+      { id: '15', src: { ru: '15-crop.webp', en: 'en/15-crop.webp' }, full: { ru: '15.webp', en: 'en/15.webp' }, width: 920, height: 572 },
+      { id: '16', src: { ru: '16-crop.webp', en: 'en/16-crop.webp' }, full: { ru: '16.webp', en: 'en/16.webp' }, width: 1610, height: 1000 }
     ] },
     { id: '17', src: { ru: '17.webp', en: 'en/17.webp' }, width: 2560, height: 1664 },                         // 05 statistics
     { id: '18', src: { ru: '18.webp', en: 'en/18.webp' }, width: 2560, height: 1664 },                         // logs
+    { id: '18-usage', type: 'diagram', diagram: 'bars' },   // the scale of student AI use that staff monitor
     { id: '19', src: { ru: '19.webp', en: 'en/19.webp' }, width: 1688, height: 2378, narrow: '70%' },      // prompt library; 70% wide on desktop
     { id: '20', type: 'pair', images: [                                              // 06 beyond the happy path
-      { id: '20', src: { ru: '20.webp', en: 'en/20.webp' }, width: 2560, height: 2300 },
-      { id: '21', src: { ru: '21.webp', en: 'en/21.webp' }, width: 2560, height: 1664 }
+      { id: '20', src: { ru: '20-crop.webp', en: 'en/20-crop.webp' }, full: { ru: '20.webp', en: 'en/20.webp' }, width: 1650, height: 1025 },
+      { id: '21', src: { ru: '21-crop.webp', en: 'en/21-crop.webp' }, full: { ru: '21.webp', en: 'en/21.webp' }, width: 1650, height: 1025 }
     ] },
     { id: '22', type: 'text' }                                                       // 07 outcomes & next steps
   ],

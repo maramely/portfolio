@@ -10,23 +10,6 @@
 // reduced motion: the final state as a still picture instead of the video
 const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Polls created in the first week: the one place to edit the count. Both languages
-// read it, and the word after it agrees with the number (54 опроса, 55 опросов).
-const FIRST_WEEK_POLLS = 54;
-
-Object.entries({
-  ru: { name: 'Результат', period: 'за первую неделю', forms: { one: 'опрос', few: 'опроса', many: 'опросов', other: 'опроса' } },
-  en: { name: 'Outcome', period: 'in the first week', forms: { one: 'poll', other: 'polls' } }
-}).forEach(([lang, { name, period, forms }]) => {
-  const word = forms[new Intl.PluralRules(lang).select(FIRST_WEEK_POLLS)];
-  const label = `${word} ${period}`;
-  const value = String(FIRST_WEEK_POLLS);
-  CONTENT[lang]['case.perlemPolls.facts'].push({ label: name, value: `${value} ${label}`, kind: 'outcome', metrics: [{ value, label }] });
-  // the same count in the text under "After launch"
-  const launch = 'case.perlemPolls.sec10.body';
-  CONTENT[lang][launch] = CONTENT[lang][launch].map((p) => p.replace('{polls}', `${value}\u00a0${word}`));
-});
-
 const CASE = {
   slug: 'perlem-polls-reactions',
 
@@ -78,7 +61,10 @@ const CASE = {
         { id: '07-tablet', src: { ru: 'ru/07-tablet.webp', en: 'en/07-tablet.webp' }, width: 1000, height: 799 },
         { id: '07-mobile', src: { ru: 'ru/07-mobile.webp', en: 'en/07-mobile.webp' }, width: 1000, height: 2165 }
       ] },
-    { id: '10', beside: 480, src: '10-feedback.webp', width: 2060, height: 440 }   // after launch: usage and feedback, with the same anonymized screenshot from school leadership in both languages
+    // after launch: teacher messages in two 14-day periods, then feedback from school leadership,
+    // the same anonymized screenshot in both languages with a translation under it in English
+    { id: '10', type: 'diagram', diagram: 'bars' },
+    { id: '11', beside: 480, src: '10-feedback.webp', width: 2060, height: 440 }
   ],
 
   // Пустая строка или пустой список — блок на странице скрыт.

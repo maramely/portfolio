@@ -249,8 +249,8 @@ Object.assign(CONTENT.en, {
   'case.designSystem.sec02.label': '02',
   'case.designSystem.sec02.title': 'Progress Bar',
   'case.designSystem.sec02.body': [
-    'I designed the Progress Bar component from scratch for web and mobile. It is now used across several use cases, including displaying poll results, monitoring AI resource consumption, and visualizing dashboard metrics.',
-    'The goal was to create a versatile component with consistent visual and behavioral rules across product interfaces.'
+    'Poll results, AI usage and dashboard metrics all need to show a share of a whole. I designed Progress Bar from scratch for web and mobile, and it is now used in all three.',
+    'One component had to work in all of them, so I set shared rules for how it looks and behaves.'
   ],
   'case.designSystem.cap02': 'Progress bar anatomy',
   'case.designSystem.alt02': 'Progress bar diagram with four callouts for the bar, progress, label and value',
@@ -274,9 +274,9 @@ Object.assign(CONTENT.en, {
   'case.designSystem.altvalueRule': 'A truncated text value in the incorrect example and a 30% value in the correct example',
   'case.designSystem.secmotion.title': 'Motion',
   'case.designSystem.secmotion.body': [
-    'To ensure smooth data updates, I defined animation parameters for the progress fill and value transitions.'
+    'I defined how the fill and the value animate so that data updates look smooth.'
   ],
-  'case.designSystem.secmotion.details': ['Fill — 250 ms, ease-out.', 'Value — 250 ms, ease-in-out.'],
+  'case.designSystem.secmotion.details': ['Fill: 250 ms, ease-out.', 'Value: 250 ms, ease-in-out.'],
   'case.designSystem.motionMobile': 'Mobile Progress Bar animation',
   'case.designSystem.altmotion': 'Mobile Progress Bar showing 32% progress',
   'case.designSystem.secusagePoll.title': 'Product Use Cases',
@@ -299,7 +299,7 @@ Object.assign(CONTENT.en, {
   'case.designSystem.sec03.label': '03',
   'case.designSystem.sec03.title': 'Pagination',
   'case.designSystem.sec03.body': [
-    'I designed the Pagination component from scratch for the web platform. It was needed to navigate large tables and lists.'
+    'Some lists in the admin panel run to hundreds of pages. I designed Pagination from scratch for the web platform so people could move through them.'
   ],
   'case.designSystem.cap03': 'Component anatomy',
   'case.designSystem.alt03': 'Pagination anatomy labeling the back button, forward button, ellipsis and page number',
@@ -321,7 +321,7 @@ Object.assign(CONTENT.en, {
   'case.designSystem.sec04.label': '04',
   'case.designSystem.sec04.title': 'Floating Action Button',
   'case.designSystem.sec04.body': [
-    'I designed the Floating Action Button component from scratch for Perlem’s web and mobile platforms. The goal was to create a reusable floating button with consistent positioning and behavior rules tailored to each platform.',
+    'A floating button can easily cover something important. I designed Floating Action Button from scratch for web and mobile, with positioning and behavior rules for each platform.',
     'One use case is quick navigation to the latest message in chats.'
   ],
   'case.designSystem.cap04': 'Floating Action Button anatomy',
@@ -461,16 +461,16 @@ Object.assign(CONTENT.en, {
       { label: 'Floating Action Button', href: '#floating-action-button' },
       ' and refining the ',
       { label: 'Tag', href: '#tag' },
-      ' component. The agent assists with routine tasks in Figma, working with components and validating the results. I retain ownership of design decisions and quality control.'
+      ' component. The agent assists with routine tasks in Figma, working with components and validating the results. Design decisions and quality control stay with me.'
     ] }
   ],
   'case.designSystem.secresults.title': 'Results',
   'case.designSystem.secresults.stats': [
-    { value: '10', label: 'Components' },
-    { value: '8', label: 'Designed from scratch' },
-    { value: '2', label: 'Refined' },
-    { value: '7', label: 'In production' },
-    { value: '3', label: 'In development' }
+    { value: '10', label: 'components' },
+    { value: '8', label: 'designed from scratch' },
+    { value: '2', label: 'refined' },
+    { value: '7', label: 'in production' },
+    { value: '3', label: 'in development' }
   ]
 });
 
@@ -489,7 +489,7 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.sec01.label': '01',
   'case.designSystem.sec01.title': 'Контекст и задачи',
   'case.designSystem.sec01.body': [
-    'Perlem — образовательная платформа для учеников, педагогов, родителей и сотрудников. Для веб-платформы и мобильного приложения используются отдельные UI-киты.',
+    'Perlem — образовательная платформа для учеников, педагогов, родителей и сотрудников. Для веб платформы и мобильного приложения используются отдельные UI-киты.',
     'По мере роста платформы команде требовались новые компоненты и обновления существующих. В мои задачи входило:'
   ],
   'case.designSystem.sec01.list': [
@@ -501,14 +501,14 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.sec02.label': '02',
   'case.designSystem.sec02.title': 'Progress Bar',
   'case.designSystem.sec02.body': [
-    'Я спроектировала Progress Bar с нуля для веба и мобильного приложения. Сейчас компонент используется в разных сценариях: для отображения результатов голосований, мониторинга потребления ресурсов ИИ и визуализации показателей на дашбордах.',
-    'Задача заключалась в создании универсального компонента с едиными правилами отображения и поведения в разных продуктовых интерфейсах.'
+    'В голосованиях, мониторинге ИИ и на дашбордах нужно показать долю от целого. Для этого я с нуля спроектировала Progress Bar для веба и мобильного приложения. Сейчас он работает во всех трёх сценариях.',
+    'Компонент один, а места разные, поэтому я задала общие правила: как он выглядит и как себя ведёт.'
   ],
   'case.designSystem.cap02': 'Устройство индикатора прогресса',
   'case.designSystem.alt02': 'Схема индикатора с четырьмя выносками: дорожка, заполнение, подпись и значение',
   'case.designSystem.secvariantsWeb.title': 'Варианты',
   'case.designSystem.secvariantsWeb.body': [
-    'У Tinted серая дорожка на белой поверхности, у Plain — белая на серой. В веб-библиотеке есть размеры M и S. Мобильная документация показывает оба варианта поверхности.'
+    'У Tinted серая дорожка на белой поверхности, у Plain белая на серой. В веб библиотеке есть размеры M и S. Мобильная документация показывает оба варианта поверхности.'
   ],
   'case.designSystem.capvariantsWeb': 'Варианты для веба',
   'case.designSystem.altvariantsWeb': 'Документация Progress Bar для веба: Tinted и Plain в размерах M и S на разных поверхностях',
@@ -517,7 +517,7 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.secfillRange.title': 'Правила поведения',
   'case.designSystem.secfillRange.details': [
     'При 0% шкала остаётся пустой.',
-    'При ненулевом значении минимальная ширина заполнения — 2 px.',
+    'При ненулевом значении минимальная ширина заполнения 2 px.',
     'Полное заполнение отображается только при 100%. Например, 99,6% не округляется до 100%.'
   ],
   'case.designSystem.capfillRange': 'Правила отображения минимальных и максимальных значений',
@@ -526,9 +526,9 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.altvalueRule': 'Обрезанный текст в примере неправильного значения и 30% в примере правильного',
   'case.designSystem.secmotion.title': 'Анимация',
   'case.designSystem.secmotion.body': [
-    'Для плавного обновления данных я определила параметры анимации заполнения и изменения значения.'
+    'Чтобы данные обновлялись плавно, я задала параметры анимации для заполнения и значения.'
   ],
-  'case.designSystem.secmotion.details': ['Fill — 250 ms, ease-out.', 'Value — 250 ms, ease-in-out.'],
+  'case.designSystem.secmotion.details': ['Fill: 250 ms, ease-out.', 'Value: 250 ms, ease-in-out.'],
   'case.designSystem.motionMobile': 'Анимация мобильной версии Progress Bar',
   'case.designSystem.altmotion': 'Мобильная версия Progress Bar со значением 32%',
   'case.designSystem.secusagePoll.title': 'Применение в продукте',
@@ -551,7 +551,7 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.sec03.label': '03',
   'case.designSystem.sec03.title': 'Pagination',
   'case.designSystem.sec03.body': [
-    'Я спроектировала компонент Pagination с нуля для веб-платформы. Необходимость в нём возникла из-за навигации по большим таблицам и спискам.'
+    'Некоторые списки в админке занимают сотни страниц. Чтобы по ним можно было перемещаться, я с нуля спроектировала Pagination для веб платформы.'
   ],
   'case.designSystem.cap03': 'Структура компонента',
   'case.designSystem.alt03': 'Схема пагинации с выносками к кнопкам «Назад» и «Вперёд», многоточию и номеру страницы',
@@ -573,14 +573,14 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.sec04.label': '04',
   'case.designSystem.sec04.title': 'Floating Action Button',
   'case.designSystem.sec04.body': [
-    'Я спроектировала компонент Floating Action Button с нуля для веб-платформы и мобильного приложения Perlem. Задача заключалась в создании универсальной плавающей кнопки с едиными правилами позиционирования и поведения, учитывающими особенности каждой платформы.',
-    'Один из сценариев применения — быстрый переход к последнему сообщению в чатах.'
+    'Плавающая кнопка легко может перекрыть что-то важное. Я с нуля спроектировала Floating Action Button для веба и мобильного приложения и задала правила позиционирования и поведения для каждой платформы.',
+    'Один из сценариев: быстрый переход к последнему сообщению в чатах.'
   ],
   'case.designSystem.cap04': 'Структура Floating Action Button',
   'case.designSystem.alt04': 'Схема Floating Action Button с выносками к контейнеру и иконке',
   'case.designSystem.secfabStatesWeb.title': 'Состояния',
   'case.designSystem.capfabStatesWeb': 'Состояния для веба',
-  'case.designSystem.altfabStatesWeb': 'Веб-версия Floating Action Button в размерах S и M и состояниях Default, Hover, Active и Disabled',
+  'case.designSystem.altfabStatesWeb': 'Веб версия Floating Action Button в размерах S и M и состояниях Default, Hover, Active и Disabled',
   'case.designSystem.capfabStatesMobile': 'Состояния для мобильного приложения',
   'case.designSystem.altfabStatesMobile': 'Мобильная версия Floating Action Button в размерах S и M и состояниях Default, Tap и Disabled',
   'case.designSystem.secfabRules.title': 'Правила поведения',
@@ -591,7 +591,7 @@ Object.assign(CONTENT.ru, {
     title: 'Позиционирование',
     body: 'Кнопка сохраняет отступы от границ контейнера и не перекрывает закреплённые элементы управления.'
   },
-  'case.designSystem.altfabPosition': 'В неправильном примере кнопка перекрывает поле ввода, в правильном — расположена над ним с отступом',
+  'case.designSystem.altfabPosition': 'В неправильном примере кнопка перекрывает поле ввода, в правильном расположена над ним с отступом',
   'case.designSystem.secfabKeyboard.details': {
     title: 'Взаимодействие с клавиатурой',
     body: 'При открытии мобильной клавиатуры FAB перемещается вместе с закреплённой областью ввода, сохраняя отступ 16 px.'
@@ -615,9 +615,9 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.altfabMotion': 'Плавающая кнопка над полем ввода в мобильном чате',
   'case.designSystem.secfabChatWeb.title': 'Применение в продукте',
   'case.designSystem.secfabChatWeb.body': [
-    'В веб-чате Perlem FAB возвращает пользователя к последнему сообщению после прокрутки вверх.'
+    'В веб чате Perlem FAB возвращает пользователя к последнему сообщению после прокрутки вверх.'
   ],
-  'case.designSystem.altfabChatWeb': 'Веб-чат Perlem с кнопкой со стрелкой вниз над полем ввода',
+  'case.designSystem.altfabChatWeb': 'Веб чат Perlem с кнопкой со стрелкой вниз над полем ввода',
   'case.designSystem.sec05.label': '05',
   'case.designSystem.sec05.title': 'Bottom Sheet',
   'case.designSystem.sec05.body': [
@@ -630,7 +630,7 @@ Object.assign(CONTENT.ru, {
   'case.designSystem.altbottomSheetVariants': 'В Short показано ежемесячное пожертвование с кнопками «Отменить» и «Оформить». В Long показана программа поездки в Карелию с кнопкой «Записаться»',
   'case.designSystem.secbottomSheetRules.title': 'Правила поведения',
   'case.designSystem.secbottomSheetRules.body': [
-    'Short адаптируется под содержимое и подходит для быстрых действий и компактных форм. Для объёмного содержимого используется Long — панель фиксированной высоты с прокручиваемым содержимым.',
+    'Short адаптируется под содержимое и подходит для быстрых действий и компактных форм. Для объёмного содержимого используется Long, панель фиксированной высоты с прокручиваемым содержимым.',
     'При открытии клавиатуры содержимое панели при необходимости сдвигается вверх, сохраняя минимальный отступ 24 px между активным полем и клавиатурой. Кнопка действия скрывается за клавиатурой и снова становится доступной после её закрытия.'
   ],
   'case.designSystem.capbottomSheetRules': 'Форма с закрытой и открытой клавиатурой',
@@ -672,7 +672,7 @@ Object.assign(CONTENT.ru, {
     'Описала структуру Avatar для обеих платформ: с индикатором для веба и бейджем для мобильного приложения.'
   ],
   'case.designSystem.capavatarWeb': 'Веб',
-  'case.designSystem.altavatarWeb': 'Веб-версия Avatar с выносками к фону, инициалам и индикатору',
+  'case.designSystem.altavatarWeb': 'Веб версия Avatar с выносками к фону, инициалам и индикатору',
   'case.designSystem.capavatarMobile': 'Мобильное приложение',
   'case.designSystem.altavatarMobile': 'Мобильная версия Avatar с выносками к фону, обводке, инициалам и бейджу',
   'case.designSystem.sec07.label': '07',
@@ -718,10 +718,10 @@ Object.assign(CONTENT.ru, {
   ],
   'case.designSystem.secresults.title': 'Результаты',
   'case.designSystem.secresults.stats': [
-    { value: '10', label: 'Компонентов' },
-    { value: '8', label: 'Созданы с нуля' },
-    { value: '2', label: 'Переработаны' },
-    { value: '7', label: 'В проде' },
-    { value: '3', label: 'В разработке' }
+    { value: '10', label: 'компонентов' },
+    { value: '8', label: 'созданы с нуля' },
+    { value: '2', label: 'переработаны' },
+    { value: '7', label: 'в проде' },
+    { value: '3', label: 'в разработке' }
   ]
 });

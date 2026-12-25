@@ -234,7 +234,7 @@
       return;
     }
 
-    const fullTitle = name ? `${title} — ${name}` : title;
+    const fullTitle = name ? `${title} | ${name}` : title;
     document.title = fullTitle;
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', fullTitle);

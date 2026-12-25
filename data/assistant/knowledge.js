@@ -175,13 +175,13 @@
    },
    "neg-app:timing": {
     "text": [
-     "This project: June 2020 — December 2021."
+     "This project: June 2020 – December 2021."
     ],
     "projects": []
    },
    "neg-app:employment": {
     "text": [
-     "At The Netherlands Education Group: Designer, Jun 2020 — Dec 2021."
+     "At The Netherlands Education Group: Designer, Jun 2020 – Dec 2021."
     ],
     "links": [
      "experience"
@@ -232,7 +232,7 @@
    },
    "guide-you:employment": {
     "text": [
-     "At Antipoff IT: UX/UI Designer, Dec 2021 — Sep 2022.",
+     "At Antipoff IT: UX/UI Designer, Dec 2021 – Sep 2022.",
      "This project: 2 months, 2022."
     ],
     "links": [
@@ -277,7 +277,7 @@
    },
    "multibank:employment": {
     "text": [
-     "At VTB: Product Designer, Oct 2022 — Mar 2025.",
+     "At VTB: Product Designer, Oct 2022 – Mar 2025.",
      "This project: 2022."
     ],
     "links": [
@@ -364,7 +364,7 @@
    },
    "multibank-main-screen:employment": {
     "text": [
-     "At VTB: Product Designer, Oct 2022 — Mar 2025.",
+     "At VTB: Product Designer, Oct 2022 – Mar 2025.",
      "This project: 2023."
     ],
     "links": [
@@ -383,11 +383,11 @@
      ],
      [
       "93%",
-      "first-attempt success rate"
+      "of users opened the right bank account on the first try, 8 points above the 85% target"
      ],
      [
       "27.2%",
-      "fewer wrong account openings"
+      "fewer wrong account openings, just short of the 30% target"
      ]
     ],
     "projects": []
@@ -459,7 +459,7 @@
    },
    "perlem-ai-review:employment": {
     "text": [
-     "At Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "At Perlem: Senior Product Designer, Mar 2025 – Present.",
      "This project: designed in late 2025. Launched in January 2026."
     ],
     "links": [
@@ -554,7 +554,7 @@
    },
    "perlem-student-statuses:employment": {
     "text": [
-     "At Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "At Perlem: Senior Product Designer, Mar 2025 – Present.",
      "This project: 2026."
     ],
     "links": [
@@ -634,7 +634,7 @@
    },
    "ai-management-platform:employment": {
     "text": [
-     "At Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "At Perlem: Senior Product Designer, Mar 2025 – Present.",
      "This project: 2026."
     ],
     "links": [
@@ -692,6 +692,12 @@
     "text": [
      "Helping teachers, parents, and students make plans and respond to messages in school chats."
     ],
+    "stats": [
+     [
+      "+56.6%",
+      "more messages from teachers in core class groups"
+     ]
+    ],
     "projects": []
    },
    "perlem-polls-reactions:role": {
@@ -709,11 +715,17 @@
    },
    "perlem-polls-reactions:employment": {
     "text": [
-     "At Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "At Perlem: Senior Product Designer, Mar 2025 – Present.",
      "This project: 2026."
     ],
     "links": [
      "experience"
+    ],
+    "projects": []
+   },
+   "perlem-polls-reactions:results": {
+    "text": [
+     "In the first week, school staff created polls in class chats, parent groups and chats for school trips. School leaders and teachers shared positive feedback."
     ],
     "projects": []
    },
@@ -744,15 +756,9 @@
     ],
     "projects": []
    },
-   "perlem-polls-reactions:results": {
-    "text": [
-     "In the first week, school staff created polls in class chats, parent groups and chats for school trips. School leaders and teachers shared positive feedback."
-    ],
-    "projects": []
-   },
    "design-system-contribution:overview": {
     "text": [
-     "Designing and refining components for Perlem’s web and mobile design libraries, and building an AI-assisted workflow in Figma."
+     "Eight components from scratch, two reworked, and the rules an AI agent follows when it uses the design system."
     ],
     "projects": []
    },
@@ -770,7 +776,7 @@
    },
    "design-system-contribution:employment": {
     "text": [
-     "At Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "At Perlem: Senior Product Designer, Mar 2025 – Present.",
      "This project: 2025–2026."
     ],
     "links": [
@@ -1497,10 +1503,10 @@
      "Marina has worked at:"
     ],
     "list": [
-     "Perlem: Senior Product Designer, Mar 2025 — Present",
-     "VTB: Product Designer, Oct 2022 — Mar 2025",
-     "Antipoff IT: UX/UI Designer, Dec 2021 — Sep 2022",
-     "The Netherlands Education Group: Designer, Jun 2020 — Dec 2021"
+     "Perlem: Senior Product Designer, Mar 2025 – Present",
+     "VTB: Product Designer, Oct 2022 – Mar 2025",
+     "Antipoff IT: UX/UI Designer, Dec 2021 – Sep 2022",
+     "The Netherlands Education Group: Designer, Jun 2020 – Dec 2021"
     ],
     "links": [
      "experience",
@@ -1556,7 +1562,7 @@
    },
    "workPerlem": {
     "text": [
-     "Perlem: Senior Product Designer, Mar 2025 — Present.",
+     "Perlem: Senior Product Designer, Mar 2025 – Present.",
      "She designs web and mobile solutions for teachers, students and parents on an EdTech platform for private schools and develops the design system.",
      "Already live: the MVP of a web platform for kindergarten teachers, which she designed from scratch, and AI-assisted assignment review."
     ],
@@ -1573,7 +1579,7 @@
    },
    "workVtb": {
     "text": [
-     "VTB: Product Designer, Oct 2022 — Mar 2025.",
+     "VTB: Product Designer, Oct 2022 – Mar 2025.",
      "Marina worked on VTB Business, a mobile banking app for small and medium-sized businesses. Multibank was her main responsibility from the MVP stage.",
      "She also contributed to other parts of the app and to the bank’s design system, and onboarded and mentored new designers."
     ],
@@ -1587,7 +1593,7 @@
    },
    "workAntipoff": {
     "text": [
-     "Antipoff IT: UX/UI Designer, Dec 2021 — Sep 2022.",
+     "Antipoff IT: UX/UI Designer, Dec 2021 – Sep 2022.",
      "She designed web and mobile interfaces as part of a team, ran user interviews and usability tests, and built prototypes for client presentations. With the team, she completed the design of the Guide You app and took part in the early design of a platform for film and video editors."
     ],
     "projects": [
@@ -1599,7 +1605,7 @@
    },
    "workNeg": {
     "text": [
-     "The Netherlands Education Group: Designer, Jun 2020 — Dec 2021.",
+     "The Netherlands Education Group: Designer, Jun 2020 – Dec 2021.",
      "She was the company’s only designer, responsible for product design, the website, marketing and visual communication. She also initiated and designed a mobile app, which stakeholders approved for development."
     ],
     "projects": [
@@ -1625,13 +1631,13 @@
    },
    "neg-app:timing": {
     "text": [
-     "Этот проект: июнь 2020 — декабрь 2021."
+     "Этот проект: июнь 2020 – декабрь 2021."
     ],
     "projects": []
    },
    "neg-app:employment": {
     "text": [
-     "The Netherlands Education Group: Designer, июнь 2020 — декабрь 2021."
+     "The Netherlands Education Group: Designer, июнь 2020 – декабрь 2021."
     ],
     "links": [
      "experience"
@@ -1682,7 +1688,7 @@
    },
    "guide-you:employment": {
     "text": [
-     "Antipoff IT: UX/UI Designer, декабрь 2021 — сентябрь 2022.",
+     "Antipoff IT: UX/UI Designer, декабрь 2021 – сентябрь 2022.",
      "Этот проект: 2 месяца, 2022."
     ],
     "links": [
@@ -1727,7 +1733,7 @@
    },
    "multibank:employment": {
     "text": [
-     "ВТБ: Product Designer, октябрь 2022 — март 2025.",
+     "ВТБ: Product Designer, октябрь 2022 – март 2025.",
      "Этот проект: 2022."
     ],
     "links": [
@@ -1789,7 +1795,7 @@
    },
    "multibank-main-screen:overview": {
     "text": [
-     "Редизайн главного экрана Мультибанка — сервиса в банковском приложении ВТБ для бизнеса."
+     "Редизайн главного экрана Мультибанка, сервиса в банковском приложении ВТБ для бизнеса."
     ],
     "stats": [
      [
@@ -1814,7 +1820,7 @@
    },
    "multibank-main-screen:employment": {
     "text": [
-     "ВТБ: Product Designer, октябрь 2022 — март 2025.",
+     "ВТБ: Product Designer, октябрь 2022 – март 2025.",
      "Этот проект: 2023."
     ],
     "links": [
@@ -1903,14 +1909,14 @@
    },
    "perlem-ai-review:timing": {
     "text": [
-     "Этот проект: дизайн — конец 2025. Запуск — январь 2026."
+     "дизайн: конец 2025. Запуск: январь 2026."
     ],
     "projects": []
    },
    "perlem-ai-review:employment": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
-     "Этот проект: дизайн — конец 2025. Запуск — январь 2026."
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
+     "дизайн: конец 2025. Запуск: январь 2026."
     ],
     "links": [
      "experience"
@@ -2004,7 +2010,7 @@
    },
    "perlem-student-statuses:employment": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
      "Этот проект: 2026."
     ],
     "links": [
@@ -2084,7 +2090,7 @@
    },
    "ai-management-platform:employment": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
      "Этот проект: 2026."
     ],
     "links": [
@@ -2142,6 +2148,12 @@
     "text": [
      "Как учителя, родители и ученики договариваются о школьных делах и отвечают на сообщения одним нажатием."
     ],
+    "stats": [
+     [
+      "+56,6%",
+      "больше сообщений от учителей в основных учебных группах"
+     ]
+    ],
     "projects": []
    },
    "perlem-polls-reactions:role": {
@@ -2159,11 +2171,17 @@
    },
    "perlem-polls-reactions:employment": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
      "Этот проект: 2026."
     ],
     "links": [
      "experience"
+    ],
+    "projects": []
+   },
+   "perlem-polls-reactions:results": {
+    "text": [
+     "За первую неделю сотрудники школы создали опросы в чатах классов, родительских группах и чатах школьных поездок. Руководство школы и учителя положительно отозвались об обновлении."
     ],
     "projects": []
    },
@@ -2190,19 +2208,13 @@
    },
    "perlem-polls-reactions:reactions": {
     "text": [
-     "В веб-версии иконка рядом с сообщением открывает панель с десятью эмодзи. На планшете и в мобильном приложении её открывает долгое нажатие. Реакция появляется под сообщением со счётчиком, а повторное нажатие её снимает."
-    ],
-    "projects": []
-   },
-   "perlem-polls-reactions:results": {
-    "text": [
-     "За первую неделю сотрудники школы создали опросы в чатах классов, родительских группах и чатах школьных поездок. Руководство школы и учителя положительно отозвались об обновлении."
+     "В веб версии иконка рядом с сообщением открывает панель с десятью эмодзи. На планшете и в мобильном приложении её открывает долгое нажатие. Реакция появляется под сообщением со счётчиком, а повторное нажатие её снимает."
     ],
     "projects": []
    },
    "design-system-contribution:overview": {
     "text": [
-     "Проектирование и доработка компонентов Perlem для веба и мобильного приложения. Работа с дизайн-системой в Figma с помощью ИИ‑агента."
+     "Восемь компонентов с нуля, два переработанных и правила, по которым с дизайн-системой работает ИИ‑агент."
     ],
     "projects": []
    },
@@ -2220,7 +2232,7 @@
    },
    "design-system-contribution:employment": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
      "Этот проект: 2025–2026."
     ],
     "links": [
@@ -2230,7 +2242,7 @@
    },
    "design-system-contribution:challenge": {
     "text": [
-     "Для веб-платформы и мобильного приложения Perlem используются отдельные UI-киты. По мере роста платформы команде требовались новые компоненты и обновления существующих."
+     "Для веб платформы и мобильного приложения Perlem используются отдельные UI-киты. По мере роста платформы команде требовались новые компоненты и обновления существующих."
     ],
     "projects": []
    },
@@ -2296,15 +2308,15 @@
    },
    "web": {
     "text": [
-     "Марина много работает с веб-продуктами, особенно в Perlem:"
+     "Марина много работает с веб продуктами, особенно в Perlem:"
     ],
     "list": [
      "Платформа учителя и платформа ученика для компьютера и планшета.",
-     "MVP веб-платформы для воспитателей детских садов, который она спроектировала с нуля.",
+     "MVP веб платформы для воспитателей детских садов, который она спроектировала с нуля.",
      "Система управления ИИ: админка для моделей, лимитов и промптов."
     ],
     "after": [
-     "Раньше она вместе с командой проектировала веб-интерфейсы в Antipoff IT, а сайт The Netherlands Education Group спроектировала и собрала самостоятельно."
+     "Раньше она вместе с командой проектировала веб интерфейсы в Antipoff IT, а сайт The Netherlands Education Group спроектировала и собрала самостоятельно."
     ],
     "projects": [
      "ai-management-platform",
@@ -2333,13 +2345,13 @@
    },
    "eduProducts": {
     "text": [
-     "Сейчас Марина работает в EdTech. В Perlem, на платформе для частных школ, она проектирует веб- и мобильные продукты для учителей, учеников и родителей:"
+     "Сейчас Марина работает в EdTech. В Perlem, на платформе для частных школ, она проектирует веб и мобильные продукты для учителей, учеников и родителей:"
     ],
     "list": [
      "ИИ-проверка заданий для учителей.",
      "Статусы заданий для учеников.",
      "Опросы и реакции в школьных чатах.",
-     "Веб-платформа для воспитателей детских садов."
+     "Веб платформа для воспитателей детских садов."
     ],
     "after": [
      "До этого в The Netherlands Education Group она спроектировала сайт компании и мобильное приложение."
@@ -2584,7 +2596,7 @@
    "beforeDesign": {
     "text": [
      "Марина начинала карьеру в PwC в должности ассистента партнёра, а затем работала координатором маркетинга в компании «НоваМедика».",
-     "После этого она занялась веб-дизайном на фрилансе (февраль 2018 — июнь 2020)."
+     "После этого она занялась веб дизайном на фрилансе (февраль 2018 — июнь 2020)."
     ],
     "links": [
      "experience"
@@ -2620,13 +2632,13 @@
    },
    "freelance": {
     "text": [
-     "Да. В начале карьеры в дизайне Марина работала над фриланс-проектами по веб-дизайну (февраль 2018 — июнь 2020). Она проектировала и собирала лендинги и более сложные многостраничные сайты на Tilda и WordPress."
+     "Да. В начале карьеры в дизайне Марина работала над фриланс-проектами по веб дизайну (февраль 2018 — июнь 2020). Она проектировала и собирала лендинги и более сложные многостраничные сайты на Tilda и WordPress."
     ]
    },
    "designEducation": {
     "text": [
      "Марина прошла полуторагодовую программу профессиональной переподготовки по UX/UI-дизайну в «Нетологии». Основное внимание уделялось мобильным интерфейсам.",
-     "Также она изучала веб-дизайн и аналитику, успешно защитила дипломный проект и получила диплом. На момент обучения Марина уже работала дизайнером."
+     "Также она изучала веб дизайн и аналитику, успешно защитила дипломный проект и получила диплом. На момент обучения Марина уже работала дизайнером."
     ],
     "links": [
      "about"
@@ -2635,7 +2647,7 @@
    "employmentGaps": {
     "text": [
      "С 2020 года Марина работает дизайнером без перерывов между компаниями: The Netherlands Education Group, Antipoff IT, ВТБ и Perlem.",
-     "До этого она занималась веб-дизайном на фрилансе: делала сайты для отдельных проектов (февраль 2018 — июнь 2020)."
+     "До этого она занималась веб дизайном на фрилансе: делала сайты для отдельных проектов (февраль 2018 — июнь 2020)."
     ],
     "links": [
      "experience"
@@ -2643,7 +2655,7 @@
    },
    "antipoffProjects": {
     "text": [
-     "Кроме Guide You, Марина участвовала в начальных этапах дизайна платформы для монтажёров кино и видео. В проект входили веб- и мобильные интерфейсы.",
+     "Кроме Guide You, Марина участвовала в начальных этапах дизайна платформы для монтажёров кино и видео. В проект входили веб и мобильные интерфейсы.",
      "Из компании она ушла до его завершения. Дизайн Guide You был завершён."
     ],
     "links": [
@@ -2666,7 +2678,7 @@
      "Продуктовый дизайн, в том числе мобильное приложение по собственной инициативе.",
      "Сайт компании: дизайн, сборка на WordPress и контент.",
      "Маркетинг и визуальные коммуникации.",
-     "Веб-аналитика."
+     "Веб аналитика."
     ],
     "links": [
      "experience"
@@ -2691,7 +2703,7 @@
    },
    "webAnalytics": {
     "text": [
-     "Да. Марина работала с веб-аналитикой в The Netherlands Education Group. Там она также отвечала за контент сайта и SEO.",
+     "Да. Марина работала с веб аналитикой в The Netherlands Education Group. Там она также отвечала за контент сайта и SEO.",
      "В программе по UX/UI-дизайну в «Нетологии» тоже был большой блок по аналитике."
     ],
     "links": [
@@ -2871,7 +2883,7 @@
    },
    "nearDevices": {
     "text": [
-     "Марина проектирует веб- и мобильные продукты. В Perlem это интерфейсы для компьютера, планшета и телефона, а в ВТБ она работала над мобильным банковским приложением.",
+     "Марина проектирует веб и мобильные продукты. В Perlem это интерфейсы для компьютера, планшета и телефона, а в ВТБ она работала над мобильным банковским приложением.",
      "Интерфейсы для других устройств в портфолио не показаны."
     ],
     "projects": []
@@ -2947,10 +2959,10 @@
      "Марина работала в таких компаниях:"
     ],
     "list": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас",
-     "ВТБ: Product Designer, октябрь 2022 — март 2025",
-     "Antipoff IT: UX/UI Designer, декабрь 2021 — сентябрь 2022",
-     "The Netherlands Education Group: Designer, июнь 2020 — декабрь 2021"
+     "Perlem: Senior Product Designer, март 2025 – сейчас",
+     "ВТБ: Product Designer, октябрь 2022 – март 2025",
+     "Antipoff IT: UX/UI Designer, декабрь 2021 – сентябрь 2022",
+     "The Netherlands Education Group: Designer, июнь 2020 – декабрь 2021"
     ],
     "links": [
      "experience",
@@ -3006,9 +3018,9 @@
    },
    "workPerlem": {
     "text": [
-     "Perlem: Senior Product Designer, март 2025 — сейчас.",
-     "Марина проектирует веб- и мобильные решения для учителей, учеников и родителей на EdTech-платформе для частных школ и развивает дизайн-систему.",
-     "Уже запущены MVP веб-платформы для воспитателей детских садов, который она спроектировала с нуля, и проверка заданий с помощью ИИ."
+     "Perlem: Senior Product Designer, март 2025 – сейчас.",
+     "Марина проектирует веб и мобильные решения для учителей, учеников и родителей на EdTech-платформе для частных школ и развивает дизайн-систему.",
+     "Уже запущены MVP веб платформы для воспитателей детских садов, который она спроектировала с нуля, и проверка заданий с помощью ИИ."
     ],
     "projects": [
      "perlem-ai-review",
@@ -3023,7 +3035,7 @@
    },
    "workVtb": {
     "text": [
-     "ВТБ: Product Designer, октябрь 2022 — март 2025.",
+     "ВТБ: Product Designer, октябрь 2022 – март 2025.",
      "Марина работала над «ВТБ Бизнес», мобильным банковским приложением для малого и среднего бизнеса. Она отвечала прежде всего за «Мультибанк» и вела его с этапа MVP.",
      "Ещё она участвовала в работе над другими частями приложения и дизайн-системой банка, занималась онбордингом и менторством новых дизайнеров."
     ],
@@ -3037,7 +3049,7 @@
    },
    "workAntipoff": {
     "text": [
-     "Antipoff IT: UX/UI Designer, декабрь 2021 — сентябрь 2022.",
+     "Antipoff IT: UX/UI Designer, декабрь 2021 – сентябрь 2022.",
      "Марина в команде проектировала интерфейсы для веба и мобильных приложений, проводила интервью и юзабилити-тесты, готовила прототипы для клиентов. Вместе с командой она завершила дизайн приложения Guide You и участвовала в начальных этапах дизайна платформы для монтажёров."
     ],
     "projects": [
@@ -3049,7 +3061,7 @@
    },
    "workNeg": {
     "text": [
-     "The Netherlands Education Group: Designer, июнь 2020 — декабрь 2021.",
+     "The Netherlands Education Group: Designer, июнь 2020 – декабрь 2021.",
      "Марина была единственным дизайнером в компании: отвечала за продуктовый дизайн, сайт, маркетинг и визуальные коммуникации. По своей инициативе спроектировала мобильное приложение, и его одобрили для разработки."
     ],
     "projects": [
@@ -3124,11 +3136,11 @@
    "perlem-polls-reactions:role": "What was Marina’s role?",
    "perlem-polls-reactions:timing": "When was this project done?",
    "perlem-polls-reactions:employment": "How long has Marina worked at Perlem?",
+   "perlem-polls-reactions:results": "What happened after launch?",
    "perlem-polls-reactions:challenge": "What were users missing?",
    "perlem-polls-reactions:process": "What was the design process?",
    "perlem-polls-reactions:polls": "How do polls work?",
    "perlem-polls-reactions:reactions": "How do reactions work?",
-   "perlem-polls-reactions:results": "What happened after launch?",
    "design-system-contribution:overview": "What was this project about?",
    "design-system-contribution:role": "What was Marina’s role?",
    "design-system-contribution:timing": "When was this project done?",
@@ -3249,11 +3261,11 @@
    "perlem-polls-reactions:role": "Какая роль была у Марины?",
    "perlem-polls-reactions:timing": "Когда шла работа над проектом?",
    "perlem-polls-reactions:employment": "Как давно Марина работает в Perlem?",
+   "perlem-polls-reactions:results": "Что было после запуска?",
    "perlem-polls-reactions:challenge": "Чего не хватало пользователям?",
    "perlem-polls-reactions:process": "Как проходила работа над дизайном?",
    "perlem-polls-reactions:polls": "Как устроены опросы?",
    "perlem-polls-reactions:reactions": "Как устроены реакции?",
-   "perlem-polls-reactions:results": "Что было после запуска?",
    "design-system-contribution:overview": "О чём этот проект?",
    "design-system-contribution:role": "Какая роль была у Марины?",
    "design-system-contribution:timing": "Когда шла работа над проектом?",
@@ -3265,7 +3277,7 @@
    "design-system-contribution:results": "Сколько компонентов уже используют в продукте?",
    "intro": "Расскажи о Марине за 30 секунд",
    "chats": "Что она проектировала для чатов?",
-   "web": "Какие веб-интерфейсы она проектировала?",
+   "web": "Какие веб интерфейсы она проектировала?",
    "admin": "Проектировала ли она админ-панели?",
    "banking": "Над какими банковскими продуктами она работала?",
    "eduProducts": "Какие образовательные продукты она проектировала?",
@@ -3296,7 +3308,7 @@
    "separateDev": "Работала ли она с отдельной командой разработки?",
    "soleDesigner": "Была ли она единственным дизайнером в компании?",
    "negMarketing": "Какой у неё опыт в маркетинговом дизайне?",
-   "webAnalytics": "Есть ли у неё опыт работы с веб-аналитикой?",
+   "webAnalytics": "Есть ли у неё опыт работы с веб аналитикой?",
    "perlemOther": "Чем ещё она занимается в Perlem?",
    "perlemAi": "Участвует ли она в экспериментах с ИИ в Perlem?",
    "process": "Как устроен её процесс?",
