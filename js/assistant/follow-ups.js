@@ -18,6 +18,11 @@
     'design-system-contribution:components': { en: 'Which design system components did Marina design?', ru: 'Какие компоненты дизайн-системы спроектировала Марина?' },
     'design-system-contribution:agent': { en: 'How does the design system’s AI agent work?', ru: 'Как работает ИИ-агент дизайн-системы?' },
     'ai-management-platform:process': { en: 'How was the AI Management Platform designed?', ru: 'Как проектировали систему управления ИИ?' },
+    'perlem-polls-reactions:challenge': { en: 'What were users missing in school chats?', ru: 'Чего не хватало пользователям школьных чатов?' },
+    'perlem-polls-reactions:polls': { en: 'How do polls in school chats work?', ru: 'Как устроены опросы в школьных чатах?' },
+    'perlem-polls-reactions:results': { en: 'What happened after polls and reactions launched?', ru: 'Что было после запуска опросов и реакций?' },
+    'ai-management-platform:challenge': { en: 'What problem did the AI Management Platform solve?', ru: 'Какую задачу решала система управления ИИ?' },
+    'ai-management-platform:limits': { en: 'How do overlapping AI limits work?', ru: 'Что происходит, когда лимиты ИИ пересекаются?' },
     'design-system-contribution:process': { en: 'What rules did Marina define for design system components?', ru: 'Какие правила Марина задала для компонентов дизайн-системы?' },
     negWebsite: { en: 'What did Marina do for the NEG website?', ru: 'Что Марина сделала для сайта NEG?' },
   };
@@ -32,6 +37,11 @@
   const AFTER = {
     intro: ['projects', 'experience', 'ai'],
     projects: ['impact', REDESIGN, PLATFORM],
+    chats: ['perlem-polls-reactions:challenge', 'perlem-polls-reactions:polls', 'perlem-polls-reactions:results', 'perlemAreas'],
+    web: ['admin', 'perlemProducts', 'negWebsite', 'mobile'],
+    admin: [`ai-management-platform:challenge`, 'ai-management-platform:limits', 'collaboration'],
+    banking: [REDESIGN, 'multibank:challenge', 'vtbOther'],
+    eduProducts: ['perlem-ai-review:reaction', 'chats', 'perlem-student-statuses:challenge'],
     'tag:FinTech': ['multibank:challenge', 'multibank:results', REDESIGN],
     'tag:EdTech': ['perlem-ai-review:reaction', 'perlem-student-statuses:challenge', PLATFORM],
     'tag:B2B': ['impact', PLATFORM, REDESIGN],
@@ -96,6 +106,11 @@
   const COMMON = ['overview', 'challenge', 'process', 'results', 'role', 'employment', 'timing'];
   const STORY_FIRST = ['role', 'employment', 'timing'];
 
+  // Next to a subject: first what is confirmed about it, then what usually follows.
+  const after = (id) => {
+    const near = PA.subjects.nearOf(id);
+    return near ? [near, ...(AFTER[near] || [])] : AFTER[id] || [];
+  };
   const isCase = (id) => id.includes(':') && !id.startsWith('tag:');
   const slugOf = (id) => (isCase(id) ? id.split(':')[0] : null);
   const exists = (id) => id.startsWith('tag:') || Boolean(PA.kb.answers.en[id]);
@@ -118,7 +133,7 @@
   const STAY = ['demo', 'hello', 'fallback', 'gap', 'contact', 'tools', 'education', 'skills', 'leadership', 'mentoring', 'directReports'];
   function inCase(id, asked, page) {
     const home = [...afterCase(slugOf(id) === page ? id : `${page}:overview`), `${page}:overview`, `${page}:role`];
-    const away = slugOf(id) === page || STAY.includes(id) ? [] : slugOf(id) ? afterCase(id) : AFTER[id] || [];
+    const away = slugOf(id) === page || STAY.includes(id) ? [] : slugOf(id) ? afterCase(id) : after(id);
     if (!away.length) {
       const fresh = pick(home, id, asked, 3).filter((next) => !asked.has(next));
       return fresh.length >= 2 ? fresh : pick(home, id, asked, 2);
@@ -128,14 +143,14 @@
   }
 
   function anywhere(id, asked) {
-    const own = isCase(id) ? afterCase(id) : (AFTER[id] || []).filter(exists);
+    const own = isCase(id) ? afterCase(id) : after(id).filter(exists);
     const fresh = own.filter((next) => next !== id && !asked.has(next)).slice(0, 3);
     return fresh.length >= 2 ? fresh : [...new Set([...fresh, ...pick([...own, ...STARTERS], id, asked, 3)])].slice(0, 3);
   }
 
   // What continues the same topic, without the general questions that fill the row.
   const NO_TOPIC = ['contact', 'gap', 'directReports', 'demo', 'hello', 'fallback', 'offTopic'];
-  const related = (id) => (NO_TOPIC.includes(id) ? [] : isCase(id) ? afterCase(id) : (AFTER[id] || []).filter(exists));
+  const related = (id) => (NO_TOPIC.includes(id) ? [] : isCase(id) ? afterCase(id) : after(id).filter(exists));
 
   // near: the case the reader has in mind, so a question about it needs no name.
   function label(id, lang, near) {

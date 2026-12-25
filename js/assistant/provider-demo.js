@@ -11,6 +11,17 @@
   const MINIMUM = 1500; // ms, so an answer never flashes in
   const CARDS = 4;
 
+  // For a related topic without a reply of its own: the closest confirmed work, then what it doesn't settle.
+  const CLOSEST = {
+    en: ['Here’s the closest example from Marina’s work.', 'The portfolio doesn’t cover the specific case you mention.'],
+    ru: ['Вот самый близкий пример из работы Марины.', 'О конкретном случае из вашего вопроса в портфолио не рассказано.'],
+  };
+  function nearest(id, lang) {
+    const own = PA.kb.answers[lang][PA.subjects.nearOf(id)], [lead, note] = CLOSEST[lang];
+    const [opening, ...rest] = own.text;
+    return { ...own, text: [lead, opening.replace(/^(Yes|Да)[.,] /, ''), ...rest], after: [...(own.after || []), note] };
+  }
+
   function find({ question, topicId, context, history }) {
     const id = topicId || PA.match(question, context);
     const last = history.length ? history[history.length - 1].id : null;
@@ -27,7 +38,7 @@
     const lang = request.topicId ? request.lang : PA.langOf(request.question, request.lang);
     const id = find(request);
     const tag = id.startsWith('tag:') ? id.slice(4) : null;
-    let prepared = kb.answers[lang][id];
+    let prepared = kb.answers[lang][id] || (PA.subjects.nearOf(id) && nearest(id, lang));
     if (tag) {
       const slugs = context.projects.filter((p) => kb.cases[p.slug] && (p.tags || []).includes(tag)).map((p) => p.slug);
       prepared = { text: [kb.only[lang].replace('{tag}', tag)], projects: slugs.slice(0, CARDS), links: ['projects'] };

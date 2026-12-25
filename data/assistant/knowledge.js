@@ -819,13 +819,85 @@
    },
    "intro": {
     "text": [
-     "Marina Tkachenko is a Senior Product Designer with 6+ years of experience, including work in EdTech and FinTech.",
-     "At Perlem, she develops the design system and launched AI-assisted assignment review.",
-     "At VTB, she led design from the MVP stage for Multibank, a service within the VTB Business mobile app for small and medium-sized businesses."
+     "Marina is a Senior Product Designer with more than six years of experience in FinTech and EdTech.",
+     "At Perlem, she designs products for teachers, students and parents, develops the design system and works on AI features.",
+     "At VTB, she was responsible for the design of Multibank from the MVP stage. In an A/B test of the redesign, users found the right account 31.8% faster.",
+     "Earlier, she worked at Antipoff IT and was the only designer at The Netherlands Education Group."
     ],
     "links": [
      "about",
      "cv"
+    ]
+   },
+   "chats": {
+    "text": [
+     "Chats are one of Marina’s areas at Perlem. She designs them for teachers and students, and the chat module is one of her main responsibilities in the parent app."
+    ],
+    "list": [
+     "Polls: teachers create them in the chat, people vote there, and the results appear in the message.",
+     "Reactions: a quick way to respond to a message without writing a reply."
+    ],
+    "after": [
+     "She designed both features for web, tablet and mobile. The team chose them after asking teachers, parents and students what the chats were missing."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "web": {
+    "text": [
+     "Web products are a large part of Marina’s work, especially at Perlem:"
+    ],
+    "list": [
+     "The teacher platform, and the student platform for desktop and tablet.",
+     "The MVP of a web platform for kindergarten teachers, which she designed from scratch.",
+     "AI Management Platform: an admin tool for AI models, limits and prompts."
+    ],
+    "after": [
+     "Earlier, she designed web interfaces with a team at Antipoff IT, and designed and built the website of The Netherlands Education Group on her own."
+    ],
+    "projects": [
+     "ai-management-platform",
+     "perlem-ai-review"
+    ]
+   },
+   "admin": {
+    "text": [
+     "Yes. At Perlem, Marina contributes to parts of the admin panel, which several product teams share.",
+     "The case study to look at is the AI Management Platform, where school staff set up AI models, limits and prompts. Her task was to make complex backend logic clear to people who don’t know how the system works inside."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "banking": {
+    "text": [
+     "At VTB, Marina worked on VTB Business, a mobile banking app for small and medium-sized businesses.",
+     "Her main responsibility was Multibank, a service that brings accounts from other banks into one interface. She led its design from the MVP stage and later redesigned the main screen: in an A/B test, users found the right account 31.8% faster.",
+     "She also worked on the app’s home screen, government support and the Services section."
+    ],
+    "projects": [
+     "multibank-main-screen",
+     "multibank"
+    ]
+   },
+   "eduProducts": {
+    "text": [
+     "EdTech is Marina’s current field. At Perlem, a platform for private schools, she designs web and mobile products for teachers, students and parents:"
+    ],
+    "list": [
+     "AI-assisted assignment review for teachers.",
+     "Assignment statuses for students.",
+     "Polls and reactions in school chats.",
+     "A web platform for kindergarten teachers."
+    ],
+    "after": [
+     "Earlier, at The Netherlands Education Group, she designed the company’s website and a mobile app."
+    ],
+    "projects": [
+     "perlem-ai-review",
+     "perlem-student-statuses",
+     "perlem-polls-reactions"
     ]
    },
    "ai": {
@@ -1270,6 +1342,143 @@
    "repeat": {
     "text": [
      "Would you like more detail on this topic?"
+    ]
+   },
+   "nearLiveChat": {
+    "text": [
+     "At Perlem, Marina designs school chats for teachers, students and parents, including polls and reactions.",
+     "They are made for school communication rather than customer support."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "nearChatbots": {
+    "text": [
+     "The closest example is Perlemis, the school AI assistant at Perlem and one of the areas Marina works on. She also designed the platform where staff manage AI models, prompts and limits.",
+     "The portfolio doesn’t include a separate chatbot project."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearVoice": {
+    "text": [
+     "One of Marina’s areas at Perlem is Perlemis, the school’s AI assistant.",
+     "The portfolio doesn’t describe voice interaction."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearCalls": {
+    "text": [
+     "At Perlem, Marina works on school chats and designed polls and reactions for them.",
+     "The case study is about messaging and doesn’t cover calls."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "nearModels": {
+    "text": [
+     "Marina works with AI as a product designer. At Perlem, she designed AI-assisted assignment review for teachers and a platform for managing models, prompts and limits.",
+     "Both projects are about using and managing AI rather than training models."
+    ],
+    "projects": [
+     "ai-management-platform",
+     "perlem-ai-review"
+    ]
+   },
+   "nearFinance": {
+    "text": [
+     "Marina’s experience in finance comes from business banking. At VTB, she worked on a mobile app for small and medium-sized businesses and was mainly responsible for Multibank, which brings accounts from other banks into one interface.",
+     "The product you mention is of a different type and isn’t covered in the portfolio."
+    ],
+    "projects": [
+     "multibank-main-screen",
+     "multibank"
+    ]
+   },
+   "nearLearning": {
+    "text": [
+     "At Perlem, Marina designs products for an educational platform used by private schools. Earlier, she designed an app for choosing and paying for short-term education programs.",
+     "Both are in education, but the format you mention isn’t among her case studies."
+    ],
+    "projects": [
+     "perlem-ai-review",
+     "neg-app"
+    ]
+   },
+   "nearBusinessSystems": {
+    "text": [
+     "A relevant example is the AI Management Platform, an internal tool Marina designed at Perlem. Staff use it to monitor AI usage and manage limits, models and prompts.",
+     "It’s a different type of system, but it also involves complex rules and settings."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearDevices": {
+    "text": [
+     "Marina designs for web and mobile. At Perlem, this means desktop, tablet and phone, and at VTB she worked on a mobile banking app.",
+     "The portfolio doesn’t show interfaces for other devices."
+    ],
+    "projects": []
+   },
+   "nearMobileCode": {
+    "text": [
+     "Marina has worked as a designer on mobile products, including VTB Business and Perlem’s parent app.",
+     "It’s best to ask her whether she also writes code for mobile apps."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
+    ]
+   },
+   "nearDesignSystem": {
+    "text": [
+     "At Perlem, Marina develops the web and mobile design systems and has designed new components from scratch. At VTB, she helped develop the bank’s design system together with other designers.",
+     "Her case study is about contributing to a design system: new components, usage rules and documentation."
+    ],
+    "projects": [
+     "design-system-contribution"
+    ]
+   },
+   "nearThreeD": {
+    "text": [
+     "At VTB, Marina explored Cinema 4D together with other designers, and they created 3D illustrations for the banking app.",
+     "The portfolio doesn’t include other types of 3D work."
+    ],
+    "projects": []
+   },
+   "nearBrand": {
+    "text": [
+     "At The Netherlands Education Group, Marina was responsible for visual identity and content. At VTB, she also created visual materials alongside her product work.",
+     "The portfolio focuses on product design, so for examples in the format you need, it’s best to ask her."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
+    ]
+   },
+   "nearResearchMethods": {
+    "text": [
+     "In her case studies, Marina uses interviews and usability tests. Together with the team, she has also used a survey and an A/B test.",
+     "The method you mention isn’t among them, but the cases show how research shaped her decisions."
+    ],
+    "projects": [
+     "multibank-main-screen"
+    ]
+   },
+   "nearTeaching": {
+    "text": [
+     "Marina has onboarded and mentored new designers, including juniors, and has shown colleagues how to work in Adobe After Effects.",
+     "This was within the teams she worked in. If you’re looking for a course teacher or a speaker, it’s best to discuss it with her."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
     ]
    },
    "offTopic": {
@@ -2060,13 +2269,85 @@
    },
    "intro": {
     "text": [
-     "Марина Ткаченко — Senior Product Designer. У неё более шести лет опыта в продуктовом дизайне, в том числе в EdTech и FinTech.",
-     "В Perlem она развивает дизайн-систему и запустила проверку заданий с помощью ИИ.",
-     "Раньше Марина работала в банке ВТБ. Там она вела дизайн «Мультибанка» с этапа MVP. Это сервис в приложении «ВТБ Бизнес» для малого и среднего бизнеса."
+     "Марина — Senior Product Designer с опытом более шести лет в FinTech и EdTech.",
+     "В Perlem она проектирует продукты для учителей, учеников и родителей, развивает дизайн-систему и работает над функциями с ИИ.",
+     "В ВТБ отвечала за дизайн «Мультибанка» с этапа MVP. После редизайна в A/B-тесте пользователи находили нужный счёт на 31,8% быстрее.",
+     "Ранее работала в Antipoff IT и была единственным дизайнером в The Netherlands Education Group."
     ],
     "links": [
      "about",
      "cv"
+    ]
+   },
+   "chats": {
+    "text": [
+     "В Perlem Марина проектирует чаты для учителей и учеников. В приложении для родителей модуль чатов входит в её основные задачи."
+    ],
+    "list": [
+     "Опросы: учитель создаёт опрос в чате, участники там же голосуют, а результаты видны прямо в сообщении.",
+     "Реакции: быстрый способ ответить на сообщение, не набирая текст."
+    ],
+    "after": [
+     "Обе функции она спроектировала для веба, планшета и мобильного приложения. Команда выбрала их после того, как спросила учителей, родителей и учеников, чего не хватает в чатах."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "web": {
+    "text": [
+     "Марина много работает с веб-продуктами, особенно в Perlem:"
+    ],
+    "list": [
+     "Платформа учителя и платформа ученика для компьютера и планшета.",
+     "MVP веб-платформы для воспитателей детских садов, который она спроектировала с нуля.",
+     "Система управления ИИ: админка для моделей, лимитов и промптов."
+    ],
+    "after": [
+     "Раньше она вместе с командой проектировала веб-интерфейсы в Antipoff IT, а сайт The Netherlands Education Group спроектировала и собрала самостоятельно."
+    ],
+    "projects": [
+     "ai-management-platform",
+     "perlem-ai-review"
+    ]
+   },
+   "admin": {
+    "text": [
+     "Да. В Perlem Марина участвует в работе над частями админ-панели, за которую отвечают несколько продуктовых команд.",
+     "Пример есть в кейсе «Система управления ИИ»: сотрудники школы настраивают модели, лимиты и промпты. Марине нужно было сделать сложную логику бэкенда понятной людям, которые не знают, как система устроена внутри."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "banking": {
+    "text": [
+     "В банке ВТБ Марина работала над «ВТБ Бизнес», мобильным приложением для малого и среднего бизнеса.",
+     "Она отвечала прежде всего за «Мультибанк». Этот сервис собирает счета из других банков в одном интерфейсе. Вела его дизайн с этапа MVP, а позже переработала главный экран: в A/B-тесте пользователи находили нужный счёт на 31,8% быстрее.",
+     "Ещё она работала над главным экраном приложения, господдержкой и разделом сервисов."
+    ],
+    "projects": [
+     "multibank-main-screen",
+     "multibank"
+    ]
+   },
+   "eduProducts": {
+    "text": [
+     "Сейчас Марина работает в EdTech. В Perlem, на платформе для частных школ, она проектирует веб- и мобильные продукты для учителей, учеников и родителей:"
+    ],
+    "list": [
+     "ИИ-проверка заданий для учителей.",
+     "Статусы заданий для учеников.",
+     "Опросы и реакции в школьных чатах.",
+     "Веб-платформа для воспитателей детских садов."
+    ],
+    "after": [
+     "До этого в The Netherlands Education Group она спроектировала сайт компании и мобильное приложение."
+    ],
+    "projects": [
+     "perlem-ai-review",
+     "perlem-student-statuses",
+     "perlem-polls-reactions"
     ]
    },
    "ai": {
@@ -2513,6 +2794,143 @@
      "Хотите узнать больше по этой теме?"
     ]
    },
+   "nearLiveChat": {
+    "text": [
+     "В Perlem Марина проектирует школьные чаты для учителей, учеников и родителей, в том числе опросы и реакции.",
+     "Эти чаты предназначены для школьного общения, а не для поддержки клиентов."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "nearChatbots": {
+    "text": [
+     "Самый близкий пример — Перлемида, школьный ИИ-ассистент в Perlem. Это одно из направлений работы Марины. Она также спроектировала систему, в которой сотрудники управляют моделями, промптами и лимитами ИИ.",
+     "Отдельного проекта с чат-ботом в портфолио нет."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearVoice": {
+    "text": [
+     "Одно из направлений работы Марины в Perlem — школьный ИИ-ассистент Перлемида.",
+     "Голосовое взаимодействие в портфолио не описано."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearCalls": {
+    "text": [
+     "В Perlem Марина занимается школьными чатами и спроектировала для них опросы и реакции.",
+     "Кейс посвящён переписке, о звонках в нём не рассказано."
+    ],
+    "projects": [
+     "perlem-polls-reactions"
+    ]
+   },
+   "nearModels": {
+    "text": [
+     "Марина работает с ИИ как продуктовый дизайнер. В Perlem она спроектировала ИИ-проверку заданий для учителей и систему управления моделями, промптами и лимитами.",
+     "Оба проекта посвящены использованию ИИ и управлению им, а не обучению моделей."
+    ],
+    "projects": [
+     "ai-management-platform",
+     "perlem-ai-review"
+    ]
+   },
+   "nearFinance": {
+    "text": [
+     "Опыт Марины в финансах связан с банковскими продуктами для бизнеса. В ВТБ она работала над мобильным приложением для малого и среднего бизнеса и отвечала прежде всего за «Мультибанк», который собирает счета из других банков в одном интерфейсе.",
+     "Вы спрашиваете о продукте другого типа, в портфолио он не представлен."
+    ],
+    "projects": [
+     "multibank-main-screen",
+     "multibank"
+    ]
+   },
+   "nearLearning": {
+    "text": [
+     "В Perlem Марина проектирует продукты для образовательной платформы, которой пользуются частные школы. Раньше она спроектировала приложение для выбора и оплаты краткосрочных образовательных программ.",
+     "Оба проекта относятся к образованию, но формата, о котором вы спрашиваете, среди кейсов нет."
+    ],
+    "projects": [
+     "perlem-ai-review",
+     "neg-app"
+    ]
+   },
+   "nearBusinessSystems": {
+    "text": [
+     "Близкий пример — «Система управления ИИ», внутренний инструмент, который Марина спроектировала в Perlem. Сотрудники отслеживают в нём использование ИИ и настраивают лимиты, модели и промпты.",
+     "Это система другого типа, но в ней тоже сложные правила и настройки."
+    ],
+    "projects": [
+     "ai-management-platform"
+    ]
+   },
+   "nearDevices": {
+    "text": [
+     "Марина проектирует веб- и мобильные продукты. В Perlem это интерфейсы для компьютера, планшета и телефона, а в ВТБ она работала над мобильным банковским приложением.",
+     "Интерфейсы для других устройств в портфолио не показаны."
+    ],
+    "projects": []
+   },
+   "nearMobileCode": {
+    "text": [
+     "Марина работала как дизайнер над мобильными продуктами, в том числе над «ВТБ Бизнес» и приложением Perlem для родителей.",
+     "Пишет ли она код для мобильных приложений, лучше уточнить у неё."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
+    ]
+   },
+   "nearDesignSystem": {
+    "text": [
+     "В Perlem Марина развивает дизайн-системы для веба и мобильного приложения и создаёт для них новые компоненты с нуля. В ВТБ она вместе с другими дизайнерами развивала дизайн-систему банка.",
+     "Её кейс посвящён развитию дизайн-системы: новым компонентам, правилам использования и документации."
+    ],
+    "projects": [
+     "design-system-contribution"
+    ]
+   },
+   "nearThreeD": {
+    "text": [
+     "В ВТБ Марина вместе с другими дизайнерами изучала Cinema 4D, и они создавали 3D-иллюстрации для банковского приложения.",
+     "Другие виды 3D-работ в портфолио не представлены."
+    ],
+    "projects": []
+   },
+   "nearBrand": {
+    "text": [
+     "В The Netherlands Education Group Марина отвечала за визуальный стиль и контент. В ВТБ она, помимо работы над продуктом, создавала визуальные материалы.",
+     "Портфолио посвящено продуктовому дизайну, поэтому о примерах в нужном вам формате лучше спросить её."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
+    ]
+   },
+   "nearResearchMethods": {
+    "text": [
+     "В кейсах Марина использует интервью и юзабилити-тесты. Вместе с командой она также использовала опрос и A/B-тест.",
+     "Метода, о котором вы спрашиваете, среди них нет, но по кейсам видно, как исследования влияли на её решения."
+    ],
+    "projects": [
+     "multibank-main-screen"
+    ]
+   },
+   "nearTeaching": {
+    "text": [
+     "Марина проводила онбординг новых дизайнеров, в том числе джуниоров, и была их ментором. Она также показывала коллегам, как работать в Adobe After Effects.",
+     "Это было внутри команд, в которых она работала. Если вы ищете преподавателя или спикера, лучше обсудить это с ней."
+    ],
+    "projects": [],
+    "links": [
+     "contact"
+    ]
+   },
    "offTopic": {
     "text": [
      "Я здесь, чтобы рассказать о Марине и её работе. Могу показать проекты или рассказать о её опыте.",
@@ -2721,6 +3139,11 @@
    "design-system-contribution:agent": "How does the AI agent work?",
    "design-system-contribution:results": "How many components are live?",
    "intro": "Give me a 30-second overview",
+   "chats": "What has she designed for chats?",
+   "web": "What web interfaces has she designed?",
+   "admin": "Has she designed admin panels?",
+   "banking": "What banking products has she worked on?",
+   "eduProducts": "What educational products has she designed?",
    "ai": "How does she use AI?",
    "contact": "How can I contact her?",
    "impact": "Which projects had the most impact?",
@@ -2841,6 +3264,11 @@
    "design-system-contribution:agent": "Как работает ИИ-агент?",
    "design-system-contribution:results": "Сколько компонентов уже используют в продукте?",
    "intro": "Расскажи о Марине за 30 секунд",
+   "chats": "Что она проектировала для чатов?",
+   "web": "Какие веб-интерфейсы она проектировала?",
+   "admin": "Проектировала ли она админ-панели?",
+   "banking": "Над какими банковскими продуктами она работала?",
+   "eduProducts": "Какие образовательные продукты она проектировала?",
    "ai": "Как она использует AI?",
    "contact": "Как с ней связаться?",
    "impact": "Какие проекты дали самый заметный результат?",

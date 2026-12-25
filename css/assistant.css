@@ -80,6 +80,8 @@
   background: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
+/* light theme: a soft tint, the full accent is heavy behind dark text */
+html:not([data-theme="dark"]) .pa-message--question { background: color-mix(in srgb, var(--color-accent-fill) 38%, white); }
 .pa-message--answer {
   align-self: stretch;
   padding: var(--space-3) var(--space-4);
@@ -188,6 +190,7 @@
   caret-color: var(--color-accent-fill);
   font: 1rem / 1.4 var(--font-body); /* below 16px iOS zooms the page in */
 }
+html:not([data-theme="dark"]) .pa-input { background: var(--color-surface); } /* white */
 .pa-input::placeholder { color: var(--color-text-muted); opacity: 1; }
 .pa-input:focus { outline: none; border-color: var(--color-accent-fill); }
 .pa-send {
@@ -242,9 +245,13 @@ html.pa-locked { overflow: hidden; }
     height: var(--pa-height, 100dvh);
     border: 0;
     border-radius: 0;
-    box-shadow: none;
+    /* With the keyboard open Safari shows what lies below the chat: behind the keyboard's toolbar and
+       its rounded corners. The chat's colour goes on there, and the page behind it is not drawn. */
+    box-shadow: 0 0 0 100vmax var(--color-surface);
   }
   .pa-window::backdrop { background: var(--color-surface); }
+  html.pa-locked, html.pa-locked body { background: var(--color-surface); transition: none; }
+  html.pa-locked body > :not(.pa-window) { opacity: 0 !important; transition: none !important; }
   .pa-header { padding-top: max(var(--space-2), env(safe-area-inset-top)); }
   .pa-form { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
   .pa-window.has-keyboard .pa-form { padding-bottom: var(--space-3); }

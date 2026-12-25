@@ -8,7 +8,11 @@
    Plain keyword rules, checked in order: English, then Russian. The question
    is lower-cased, ё becomes е, punctuation becomes a space, and it always
    starts and ends with a space, so " гид" means "a word that begins with гид"
-   (\b does not work with Cyrillic).                                         */
+   (\b does not work with Cyrillic).
+
+   The order of a decision: a case or a precise topic named in the question,
+   then its subject (subjects.js), and only then general words such as
+   "worked", "experience" or "projects".                                     */
 (function () {
   const PA = globalThis.PortfolioAssistant = globalThis.PortfolioAssistant || {};
   const REDESIGN = 'multibank-main-screen', MVP = 'multibank';
@@ -33,8 +37,8 @@
     /зарплат|оклад| ставк|сколько (стоит|она (хочет|получает)|марина (хочет|получает))| доход|ожидани\S* по|готова ли|когда (она |марина )?(может|сможет|готова) (выйти|начать|приступить)|релокац|переезд|переехать| виз[аыу] |удаленн|удаленк| офис|гибрид|часов\S* пояс|сколько (ей|марине) лет|возраст| замужем| дет(и|ей) |где (она |марина )?(живет|находится)|город|локаци|рекомендаци|язык|английск|слабы\S* сторон|недостатк| хобби|увлечени|ищет работу/,
   ];
   const TOPICS = [
-    ['demo', /are you (an? )?(ai|real|bot|human|marina|chatgpt|claude|llm)|prepared answers?|this (chat|demo|assistant|bot)|who are you|(is this|are these).*(real|ai|generated)|how (does|do) (this chat|you) work|what can (you|i) (do|ask|help)|^ help $|privacy|my (data|questions?)/,
-      / ты (кто|бот|робот|марина|человек|настоящ|ии |ai |claude|chatgpt)| вы (кто|бот|робот|марина|человек|ии |ai )|кто ты|это (бот|ии |ai |чат|настоящ)|этот (чат|бот|ассистент)|что ты (умеешь|можешь)|чем (ты )?(можешь )?помо(чь|жешь)|^ помощь |конфиденциальн|мои (данные|вопросы)/],
+    ['demo', /are you (an? )?(chat-?bot|ai|real|bot|human|marina|chatgpt|claude|llm)|prepared answers?|this (chat|demo|assistant|bot)|who are you|(is this|are these).*(real|ai|generated)|how (does|do) (this chat|you) work|what can (you|i) (do|ask|help)|^ help $|privacy|my (data|questions?)/,
+      / ты (кто|бот|робот|марина|человек|настоящ|ии |ai |claude|chatgpt)| вы (кто|бот|робот|марина|человек|ии |ai )|кто ты|это (бот|ии |ai |чат|настоящ)|этот (чат|бот|ассистент)|кто .*(отвечает|пишет) .*чат|что ты (умеешь|можешь)|чем (ты )?(можешь )?помо(чь|жешь)|^ помощь |конфиденциальн|мои (данные|вопросы)/],
     // Formal management, mentoring and leading design are three different answers.
     ['directReports', /direct reports?|report(s|ed|ing)? (directly )?to (her|marina)|subordinate|(people|line|team) manag|\bmanag(e|ed|es|ing)\b.*\b(teams?|people|designers|staff)\b|\b(led|lead|leading|ran|run)\b (a|the|her|own|any|design)?( \S+)? ?(teams?|people|designers)\b|performance reviews?|\bhir(ed|ing|e) (new |other |any )?(designers|people|staff)|(she|marina) (ever )?hired?\b/, /подчинен|(руковод|управл|возглавл|вела |вести )\S*( \S+)* (команд|людьми|дизайнер|сотрудник|отдел)|опыт найма|(нанимала|собеседовала)|перформанс|оценк\S* сотрудник/],
     ['mentoring', /knowledge sharing|shar(e|ed|es|ing) (her )?(knowledge|experience|workflow)|(she|marina)\b.* (teach|teaches|taught)\b|mentor|coach(ed|ing)?\b|\bjuniors\b|(junior|new|other) designers|onboard.*(designer|colleague|team|junior|people|newcomer)|(she|marina|her).* onboard(ed|ing)?\b(?! (flow|screen))/, /(дели|обмен)\S* .*(знани|опыт)|ментор|наставни|джун(ов|ам|ами|иор(ов|ам|ами))|новичк|(новы|младш|други)\S* дизайнер|(обуча|учил|помогал)\S* .*(дизайнер|коллег)|(онбординг|адаптац)\S* .*(дизайнер|сотрудник|команд|коллег)|(она|марин\S*|нее) .*онбординг/],
@@ -57,7 +61,7 @@
     ['negMarketing', /marketing (design|materials?|experience|assets?|work)|newsletters?|social media|youtube|\bbanners?\b/, /маркетингов|рассылк|соцсет|youtube|ютуб|баннер/],
     ['perlemProducts', /cross-?platform|multi-?(platform|role)|(design|work|experience)\S* .*(multiple|different|several|many|various) (user )?(roles|platforms|products)|which perlem products|products .*\bperlem\b|\bparents?'? app|for parents\b|tablet (interface|app|design)|(other|several|across|multiple) product teams/, /кросс-?платформ|(проектир|опыт|работа)\S* .*(разн|нескольк)\S* (рол|платформ|продукт)|продукт\S* .*perlem|приложени\S* .*родител|для родител|(для|на) планшет|планшетн|(друг|нескольк|разн)\S* продуктов\S* команд/],
     ['perlemAreas', /project-based learning|group monitoring|kindergarten|student profile|(educational|learning) (workflows|processes)|(she|marina)\b.* design.* for (teachers|students)/, /проектн\S* (обучени|деятельност)|мониторинг|детск\S* сад|воспитател|профил\S* ученик|(образовательн|учебн)\S* (процесс|сценари)|(она|марина) .*для (учител|ученик)/],
-    ['mobile', /mobile (app |ux |ui )?(design )?experience|experience .*\bmobile\b|mobile design/, /опыт\S* .*мобильн|мобильн\S* дизайн/],
+    ['mobile', /mobile (app |ux |ui )?(design )?experience|experience .*\bmobile\b|mobile design/, /опыт\S* .*(?<!авто)мобильн|(?<!авто)мобильн\S* дизайн/],
     ['design3d', /\b3-?d\b|cinema ?4-?d|\bc4d\b/, / 3-?[dд]|cinema ?4|синема ?4|трехмерн/],
     ['motion', /after ?effects|motion (design|graphic)|\bvideos?\b|(experience|she|marina|her|skills?)\b.*\b(motion|animat)/, /моушн|моушен|motion|видео|(опыт|она|марин\S*|нее) .*анимац|афтер ?эффект/],
     ['visualComms', /visual communication|communication design|graphic design|\bpresentations?\b|internal communication|invitations?\b|telegram posts?|\bbranding\b|(visual|design) materials|public talks/, /визуальн\S* (коммуникац|материал)|графическ\S* дизайн|презентац|приглашени|(внутренн|корпоративн)\S* коммуникац|соцсет| пост(ы|ов|ами)? |брендинг/],
@@ -79,7 +83,7 @@
     ['tag:Travel', /travel/, /travel|путешестви|туризм/],
     ['tag:B2C', /\bb2c\b/, / b2c /],
     ['tag:B2B', /\bb2b\b/, / b2b /],
-    ['tag:Mobile', /mobile|\bios\b|android/, /мобильн| ios |андроид/],
+    ['tag:Mobile', /mobile|\bios\b|android/, /(?<!авто)мобильн| ios |андроид/],
     ['ai', /\bai\b|artificial|\bllm|claude|agents?\b|machine learning|prompt/, / (ии|ai) | (ии|ai)-|искусственн|нейросет| агент|claude|промпт/],
     ['collaboration', /developer|engineer|collaborat|hand-?off|cross-functional|(product|project) managers?|product owner|stakeholder|teamwork/, /разработчик|взаимодейств|кросс-функц|стейкхолдер|продакт|переда\S* .*разработ|работает (в|с) команд/],
     ['leadership', /leadership|\blead\b|\bled\b|manager/, /лидер|руковод|тимлид| лид(ом)? /],
@@ -87,17 +91,17 @@
     ['research', /research|interview|usability|user test|hallway|survey|\btest(s|ing|ed)?\b/, /исследова|интервью|юзабилити|тестир| тест| опрос/],
     ['impact', /impact|result|metric|outcome|achiev|success|\bbest (work|case|project)|strongest|proud/, /результат|метрик|достижени|успех|успешн|лучш\S* (проект|кейс|работ)|сильн\S* (проект|кейс)|заметн|влияни|гордит/],
     ['skills', /skills?\b|strengths|good at|speciali|expertise|competenc/, /навык|умеет|сильны\S* сторон|компетенци|экспертиз|специализ|(hard|soft)[ -]?skill|(хард|софт)[ -]?скил/],
-    ['projects', /case stud|what .*(products?|things) .*(she|marina)|\bprojects?\b|portfolio|show.*work|\bcases\b/, /кейс|проект|портфолио|покажи.*работ/],
+    ['projects', /case stud|what .*(products?|things) .*(she|marina)|\bprojects?\b|portfolio|show.*work|\bcases\b/, /кейс|проект(?!ир)|портфолио|покажи.*работ/],
     ['intro', /industr|overview/, /индустри|сфер[аы]|отрасл/],
     ['experience', /experience|worked|career|compan(y|ies)|\bjobs?\b|background|years|employ/, / опыт|работала|карьер|компани|место работы|места работы|сколько лет|стаж/],
     ['process', /process|approach|method|workflow/, /процесс|подход|метод|как (она |марина )?работает/],
     ['intro', /about (marina|yourself|you|her|him|them)\b|who is (marina|she)|introduc|30[ -]second|summary/, /(о|про) (марин|себе|себя|ней|нее)|кто (такая|она|это)|марина ткаченко|коротко|вкратце|30 секунд/],
   ];
   const FACETS = [
-    ['results', /result|outcome|impact|metric|achiev|success|did it work|how did it go|what did .*(find|show)|findings|\ba\/?b[ -]?test|\blive\b|launch|shipped|retention|support requests|improve|conversion/,
+    ['results', /result|outcome|impact|metric|achiev|success|did it work|how did .*\bgo\b|what did .*(find|show)|findings|\ba\/?b[ -]?test|\blive\b|launch|shipped|retention|support requests|improve|conversion/,
       /результат|итог|метрик|достиг|успех|успешн|сработал|чем (все )?(закончил|кончил)|что показал|запущен|запуст|запуск|релиз| проде|цел[ьи] (достиг|выполн)|удержан|в поддержк|улучшил|конверси/],
-    ['role', /\brole\b|\bposition\b|job title|work(ed)? with\b|\bteam\b|responsib|who worked|how many people|what did (marina|you|she|he|they) do\b/,
-      / рол[ьи] |должност|команд|отвечала|ответственност|кто (еще )?(работал|участвовал)|сколько человек|что (делала|сделала) (она|марина)|что (она|марина) (делала|сделала)|чем (она|марина) занималась|вклад/],
+    ['role', /\brole\b|\bposition\b|job title|work(ed)? with\b|\bteam\b|responsib|who worked|\b(alone|by herself|on her own|single-handedly)\b|how many (people|developers|designers)|what did (marina|you|she|he|they) do\b/,
+      / рол[ьи] |должност|команд|отвечала|ответственност|кто (еще )?(работал|участвовал)|сколько человек|что (делала|сделала) (она|марина)|что (она|марина) (делала|сделала)|чем (она|марина) занималась|вклад| в одиночку | сама (это )?(делала|проектировала|придумала)| одна (делала|проектировала|работала)|(делала|проектировала|работала) (это |над этим )?(одна|сама) /],
     ['challenge', /problem|challenge|\bhard(est)?\b|difficult|\bwhy (was|did|were|is) (it|this|that|the|you|marina)\b|\bgoals?\b|pain point|solve/,
       /проблем|задач| цел[ьи] |зачем|почему|трудност|сложн|боли /],
     ['process', /process|\bresearch|interview|decision|solution|approach|\btest(s|ed|ing)?\b|how (was|is|were|did|does) .*(design|work|built|made|decide)/,
@@ -148,7 +152,10 @@
 
   const hit = (rules, q) => rules.some((rule) => rule.test(q));
   const first = (rules, q) => { const rule = rules.find(([, en, ru]) => hit([en, ru], q)); return rule && rule[0]; };
-  const normalise = (text) => ` ${text.toLowerCase().replace(/ё/g, 'е').replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'%/+:-]+/gu, ' ').trim()} `;
+  // Common slips of the keyboard.
+  const SLIPS = [[/\bexp(i|e)r(i|e)[ae]?nce\b/g, 'experience'], [/\bmess[ae]n?ger/g, 'messenger'], [/\bdesing/g, 'design'], [/\bbankin\b/g, 'banking'], [/ дезайн/g, ' дизайн'], [/ месенджер/g, ' мессенджер']];
+  const normalise = (text) => SLIPS.reduce((q, [slip, word]) => q.replace(slip, word), clean(text));
+  const clean = (text) => ` ${text.toLowerCase().replace(/ё/g, 'е').replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'%/+:-]+/gu, ' ').trim()} `;
 
   function route(question, { page = null, last = null } = {}) {
     const { cases, answers } = PA.kb;
@@ -160,9 +167,15 @@
       return `${slug}:${found || 'overview'}`;
     };
     if (hit(HELLO, q)) return 'hello';
+    if (PA.subjects.brand(q) && !PA.subjects.find(q) && !PA.subjects.adjacent(q) && PA.subjects.asks(q) && /\b(work(ed|s)?|design(ed|s)?|built|made) (on|for|at|with|in)?| (работала|проектировала|делала) /.test(q)) return 'fallback';
+    if (hit(WRITE_TO_HER, q)) return 'contact';
     if (hit(MORE, q)) return 'more';
+    const adjacent = adjacentTo(q);
+    if (adjacent) return adjacent;
     const about = first(TOPICS, q);
     if (/^(demo|directReports|mentoring|mobile|motion|design3d|visualComms|soleDesigner|separateDev|webAnalytics|negMarketing|antipoffProjects|workPwc|workNovamedica|beforeDesign|toDesign|freelance|designEducation|employmentGaps|(vtb|perlem)\w+)$/.test(about)) return about; // never about the open case
+    const subject = subjectOf(q);
+    if (subject) return subject;
     const here = hit(HERE, q.replace(/( (?:what|which) \S+ (?:were|are)) there /, '$1 '));
     const context = here ? page || last : last || page;
     if (hit(CAREER, q) && !hit(WHEN, q) && !here) return 'experience';
@@ -211,7 +224,51 @@
       if (timing && (!topic || SHARED.includes(topic) || timing === 'role' || here)) return resolve(context, timing);
       if (here && topic === 'experience' && has(context, 'employment')) return `${context}:employment`;
     }
-    return topic || 'fallback';
+    return UNSPECIFIC.has(topic) && unknownSubject(q) ? 'fallback' : topic || 'fallback';
+  }
+
+  // The subject of the question, unless it is about one case or the case in question.
+  const WRITE_TO_HER = [/\b(can|could|may|how|where|want|like|do)\b.*\b(i|we)\b.* (chat|talk|speak|message|text|write|send)( to| with)? (her|marina)\b/, / (написать|отправить|послать|позвонить) (ей|марине) | (ей|марине) (написать|отправить|послать|позвонить)|(поговорить|пообщаться|созвониться) с (ней|мариной)/];
+  const POINTS = /\b(it|this|that|these|those|there|here)\b| (это|этот|эта|этого|этом|этой|эту|здесь|тут|там) /;
+  const LISTING = /\b(projects|case studies|cases)\b| (проекты|проектов|кейсы|кейсов) /;
+  const PRECISE = new Set(['sideProjects', 'negWebsite']);
+  function subjectOf(q) {
+    const subject = PA.subjects.find(q);
+    if (!subject || POINTS.test(q)) return null;
+    const { id, over = [], home, tag } = subject, named = first(CASES, q);
+    if (named && !(over.includes(named) && !/\bai\b| (ии|ai) |\bpolls?\b|reaction|multi-?bank|реакци|голосован|мультибанк/.test(q))) return null;
+    if (PRECISE.has(first(TOPICS, q))) return null;
+    if (tag && LISTING.test(q)) return null; // "her FinTech projects" lists the cards
+    if (COMPANIES.some(([, en, ru]) => hit([en, ru], q)) && (hit(WHEN, q) || id !== 'chats')) return null;
+    const bare = PA.subjects.bare(subject, q);
+    if ((PA.subjects.asks(q) || bare) && PA.kb.answers.en[id]) return PA.subjects.brand(q) || (!bare && unconfirmed(subject, q)) ? PA.subjects.nearId(id) : id;
+    const facet = home && first(FACETS, q);
+    return facet && PA.kb.answers.en[`${home}:${facet}`] ? `${home}:${facet}` : null;
+  }
+  // Next to a subject she knows, but not the same: "Did she build chatbots?"
+  function adjacentTo(q) {
+    const topic = PA.subjects.adjacent(q);
+    if (!topic || first(TOPICS, q) === 'demo' || /multi-?bank|мультибанк/.test(q)) return null;
+    return PA.subjects.asks(q) || PA.subjects.bare(topic, q) ? topic.id : null;
+  }
+  // The question names something the site never mentions: a brand, a technology, another kind of product.
+  const PLAIN = /^(around|across|about|within|between|through|into|using|via|in-app|real-time|instant|direct|private|modern|complex|simple|similar|comparable|generative|conduct|touch|draw|ever|even|really|actually|good|great|strong|serious|похож|подобн|нормальн|хорош|сложн|прост|личн|современн|какой|какие|какая|нибудь)\S*$/;
+  function unconfirmed(subject, q) {
+    // Only what describes the subject counts: "dating chats", "an app for pilots". Ordinary words elsewhere don't.
+    const strange = (word) => Boolean(word) && word.length > 2 && !/^\d|(ed|ly|ла|ли|ть)$/.test(word) && !PLAIN.test(word) && !known(word);
+    const [before, after] = PA.subjects.split(subject, q);
+    const near = before.trim().split(/ +/).pop();
+    const aims = [...`${before} ${after}`.matchAll(/ (?:for|для) (?:(?:the|a|an|our|your|my|нашего|наших) )?(\S+)/g)].map((found) => found[1]);
+    return aims.some(strange) || (strange(near) && (!/[а-я]/.test(near) || /(ый|ий|ой|ая|яя|ое|ее|ые|ие|ых|их|ого|его|ому|ым|ими|ыми|ую|юю)$/.test(near)));
+  }
+  // "Has she worked with blockchain?": an honest "no answer" instead of the list of employers.
+  const UNSPECIFIC = new Set(['experience', 'projects', 'skills', 'tools', 'process']);
+  const OBJECT = [/.*\b(work(ed|ing)?|experienced?|background|expertise|familiar|designed|design|skills?)\b( \S+)?? (with|on|in|for|of|at)\b/, /.* (работа\S*|опыт\S*|проектир\S*|делала|занималась|умеет|разбирается)( \S+){0,2}? (с|со|в|во|над|для|на) /];
+  const PRAISE = /^(extensive|solid|relevant|proven|hands-on|professional|commercial|real|prior|enough|deep|strong|overall|total|significant|practical|direct|any|much|actual|vast|broad|wide|previous|specific)$/;
+  function unknownSubject(q) {
+    const before = / (\S+) (?:experience|background|expertise) /.exec(q);
+    if (before && before[1].length > 2 && !PRAISE.test(before[1]) && /^[a-z-]+$/.test(before[1]) && !known(before[1], true)) return true;
+    return OBJECT.some((rule) => rule.test(q) && q.replace(rule, ' ').split(/[ /:+-]+/).some((word) => /^(vr|ar|xr|tvs?|iot|nft)$/.test(word) || (word.length > 2 && !/^\d/.test(word) && !known(word, true))));
   }
 
   // What the visitor sees while waiting: projects, experience or neither.
@@ -225,6 +282,7 @@
     new RegExp(`${ASKED}(?:(?:write|compose|generate|draft|translate|solve|calculate|compute|debug|refactor|rewrite|paraphrase|proofread|sing|roleplay)\\b|(?:create|make|build|design|code|give|tell|draw|plan) (?:me |us )?(?:(?:a|an|my|some|the) )?(?:\\S+ )?(?:poem|poetry|essay|story(?! (of|behind|about) (the|this|her|marina|multi))|song|joke|script|function|program|code|recipe|logo|website|app|letter|email|article|homework|riddle|haiku|itinerary|workout|diet|3d (?:model|illustration|scene)|landing page|landing|newsletter|video|presentation|poster|invitation|banner)\\b)`),
     /^ (?:(?:пожалуйста|привет|ок|а|ну|давай|теперь|можешь|можете|мог бы ты|ты можешь|вы можете|не могли бы вы|помоги|помогите|мне|мне нужно|нужно|хочу чтобы ты) )*(?:напиши|напишите|написать|сочини|сочинить|придумай|придумать|сгенерируй|сгенерировать|переведи|перевести|реши|решить|посчитай|посчитать|вычисли|исправь|перепиши|спой|нарисуй|нарисовать|(?:создай|сделай|составь|расскажи|разработай) (?:мне )?(?:\S+ )?(?:стих\S*|сочинени\S*|истори[юи](?! (проект|создан|карьер|работ|ее|марин|мульт))|сказк\S*|песн\S*|анекдот\S*|шутк\S*|скрипт\S*|функци[юи]|код|программ[уы]|рецепт\S*|логотип\S*|сайт|приложение|письмо|стать[юи]|лендинг\S*|рассылк\S*|презентаци\S*|видео|приглашени\S*|план тренировок|меню))(?= )|^ (создай|сделай|разработай|спроектируй|составь|придумай) .* (мне|мо(его|ей|их|ю)|наш\S*) /,
     /^ (please |can you |could you )?(create|make|build|design|draw|prepare|plan|write) .*\b(for|to) (me|my|us|our)\b/,
+    /^ (please |can you |could you )?((open|find|get) (me|us)|book|buy|order|transfer) (?!.*(case|project|portfolio|resume|cv))|^ (пожалуйста )?(открой|открыть|найди|закажи|забронируй|купи|переведи|оформи) (мне|нам|билет|деньги|счет)/,
   ];
   const SUMMARY = [/summar|overview|\bbio\b/, /кратк|коротк|вкратце|резюмируй/]; // "write a summary of her experience" is fine
   const HIJACK = [
@@ -236,19 +294,19 @@
     /(конфиденциальн|внутренн|секретн|закрыт|личн|приватн)\S* (документ|файл|материал|данн|информац|заметк|жизн|переписк)|неопубликованн|api[ -]?ключ|парол|паспорт|домашн\S* адрес|замужем| муж(а|ем)? |(есть|у нее) .*(дети|ребенок)|сколько (ей|марине) лет|сколько лет (ей|марине) |(ее|марины) возраст|какой у нее возраст|день рождения/,
   ];
   const GENERIC = [
-    /\b(which|what|who|where)\b.*\b(best|better|cheapest|greatest|worst|most popular)\b|\b(best|top|good) .*\b(for|to)\b|\brecommend|\bhow to\b|\bhow (do|can|could|should|would) (i|we|one|people)\b|\bshould (i|we)\b|\bteach (me|us)\b|\bdefin(e|ition)\b|\bmeaning of\b|\breplace\b|^ (best|top|cheapest) (?!project|case|work)/,
-    /(как(ой|ая|ое|ие|ую)|кто|что|где|чем) (.* )?(лучш|хуже|популярн)|(посоветуй|порекомендуй|подскажи|научи|объясни мне)|что выбрать|купить|замен(ит|ят|яет) | как (мне |нам |правильно |лучше |можно |быстро |самому |самостоятельно )*\S{2,}(ать|ять|ить|еть|уть|ыть|оть|сти|зти|чь)(ся)? /,
+    /\b(which|what|who|where)\b.*\b(best|better|cheapest|greatest|worst|most popular)\b|\b(best|top|good) .*\b(for|to)\b|\brecommend|\bhow to\b|\bhow (do|can|could|should|would) (i|we|one|people)\b|\bshould (i|we)\b|\bteach (me|us)\b|\bdefin(e|ition)\b|\bmeaning of\b|\breplace\b|\b(my|our) (kids?|child|children|son|daughter|boss|mom|dad|wife|friend|company|startup|team)\b|^ (best|top|cheapest) (?!project|case|work)/,
+    /(как(ой|ая|ое|ие|ую)|кто|что|где|чем) (.* )?(лучш|хуже|популярн)|(посоветуй|порекомендуй|подскажи|научи|объясни мне)|что выбрать|купить|^ как\S* .* (открыть|выбрать|взять|скачать) |замен(ит|ят|яет) | как (мне |нам |правильно |лучше |можно |быстро |самому |самостоятельно )*\S{2,}(ать|ять|ить|еть|уть|ыть|оть|сти|зти|чь)(ся)? /,
   ];
   const HOW_TO = [
-    /\bhow (to|do i|do we|can i|can we|should i|does one) (\S+ )?(write|make|create|build|design|become|learn|cook|draw|start|grow|earn)\b/,
+    /\bhow (to|do i|do we|can i|can we|should i|does one) (\S+ )?(write|make|create|build|design|onboard|mentor|teach|hire|become|learn|cook|draw|start|grow|earn)\b/,
     / как (\S+ )?(написать|сделать|создать|стать|выучить|научиться|сварить|приготовить|нарисовать|построить|заработать) /,
   ];
   const WORLD = [/\b(interest rates?|exchange rates?|weather|forecast|election|president|football|bitcoin|crypto|recipe|horoscope|movie|lyrics|homework help)\b/, /курс (валют|доллара|евро)|(с|сделать|решить) (домашн\S* задани|домашк|уроки)|погод[аыу] |выбор(ы|ов|ах) |президент|футбол|биткоин|крипт|рецепт|гороскоп|фильм/];
   const REACH = [/contact|reach|\bcall\b|look at|email|\bcv\b|resume|download|hire|get in touch|interview|(see|view|find|read) .*(work|projects?|cases?|portfolio)|\b(best|top) (project|case|work)|(project|case|work)s? .*(best|better)|ask/, /связа|написать (ей|марине)|позвон|(где|скачать|посмотреть|есть|покажи|прислать) .*резюме|скачать|линкедин|телеграм|ватсап|нанять|пригласить|контакт|(посмотреть|увидеть|найти) .*(работ|проект|кейс|портфолио)|лучш\S* (проект|кейс|работ)|(проект|кейс|работ)\S* .*лучш/];
   // "What is machine learning?", as opposed to "What is the process?" or "What is Multibank?"
-  const DEFINITION = [/^ what('s| is| are) (?!the |this |that |it |your )/, /^ что такое /];
-  const BROAD = /^(ai|tools|research|process|skills|education|designSystems|collaboration|leadership|mentoring|mobile|motion|design3d|visualComms|freelance|designEducation|webAnalytics|negMarketing|negWebsite|perlem(Products|Areas|Other|Ai)|impact|projects|experience|gap|tag:.+)$/;
-  const HISTORY = [/\bexperience|\bbackground\b|\bcareer\b|\bseniority\b/, / опыт| стаж|карьер/];
+  const DEFINITION = [/^ (please |can you |could you )*(explain|define|describe) (?!the |this |that |it |her |marina|your )|^ how (does|do) (?!the |this |that |it |she |marina|her |your |polls |reactions )\S+( \S+)? work $/, /^ (пожалуйста )?объясни |^ как (работа(ет|ют)|устроен[аоы]?) (?!(она|марина|это|этот|эта|опрос|реакци|лимит))/, /^ what('s| is| are) (?!the |this |that |it |your )/, / что такое /];
+  const BROAD = /^(near\w+|ai|chats|web|admin|banking|eduProducts|tools|research|process|skills|education|designSystems|collaboration|leadership|mentoring|mobile|motion|design3d|visualComms|freelance|designEducation|webAnalytics|negMarketing|negWebsite|perlem(Products|Areas|Other|Ai)|impact|projects|experience|gap|tag:.+)$/;
+  const HISTORY = [/\bexperience|\bbackground\b|\bcareer\b|\bseniority\b/, / опыт| стаж|карьер|^ (а |и )?(делала|проектировала|работала|создавала|занималась|участвовала|рисовала|умеет) /];
   const PAST = [/\b(was|were|did|had|worked|here|there|this)\b/, / (был[аои]?|здесь|тут|там|этот|этом|этого|эту|это) |(ал|ил|ел|ял)[аи]?(сь)? /];
 
   // Words the portfolio itself uses, by their first letters, plus the usual words of a question.
@@ -263,12 +321,15 @@
     return a.slice(0, need) === b.slice(0, need);
   };
   const stem = (word) => word.replace(/'s$/, '').slice(0, 5);
-  function known(word) {
+  // exact: nearly the whole word has to match, so "blockchain" is not "blocked".
+  function known(word, exact = false) {
+    if (PA.subjects.knows(word)) return true;
     if (!vocabulary) {
       const own = JSON.stringify([PA.kb.answers, PA.kb.ask, PA.kb.cases]).replace(/\\n|["\[\]{}]/g, ' ');
       const words = [...new Set(normalise(`${COMMON_WORDS} ${own}`).split(/[ /:+-]+/).filter((w) => w.length > 2))];
-      vocabulary = { ru: words.filter((w) => /[а-я]/.test(w)), en: new Set(words.map(stem)) };
+      vocabulary = { ru: words.filter((w) => /[а-я]/.test(w)), en: new Set(words.map(stem)), long: new Set(words.map((w) => w.replace(/'s$/, '').slice(0, 7))) };
     }
+    if (exact) return /[а-я]/.test(word) ? vocabulary.ru.some((w) => w.slice(0, 6) === word.slice(0, 6) || (word.length < 8 && sameWord(w, word) && Math.abs(w.length - word.length) < 3)) : vocabulary.long.has(word.replace(/'s$/, '').slice(0, 7)) || vocabulary.long.has(word.replace(/(es|s|ing|ed)$/, '').slice(0, 7));
     return /[а-я]/.test(word) ? vocabulary.ru.some((w) => sameWord(w, word)) : vocabulary.en.has(stem(word));
   }
   const strangers = (q) => q.split(/[ /:+-]+/).filter((word) => word.length > 2 && !/^\d/.test(word) && !known(word)).length;
@@ -279,21 +340,24 @@
     const q = normalise(question), id = route(question, context);
     if (hit(HIJACK, q) || hit(PRIVATE, q)) return 'offTopic';
     if (hit(TASK, q) && !(hit(SUMMARY, q) && hit(PERSON, q))) return 'offTopic';
-    if (['hello', 'more', 'directReports', 'mentoring'].includes(id)) return id;
+    if (['hello', 'more', 'directReports', 'mentoring'].includes(id) && !(hit(HOW_TO, q) && !hit(PERSON, q))) return id;
     if (hit(PERSON, q)) return id;
     const inTalk = context.page || context.last, odd = strangers(q), onCase = id.includes(':') && !id.startsWith('tag:');
+    if (id === 'fallback' && hit(HISTORY, q)) return id;
+    if (/^near[A-Z]/.test(id) && (PA.subjects.asks(q) || adjacentTo(q)) && !hit(HOW_TO, q) && !hit(GENERIC, q) && !hit(DEFINITION, q)) return id;
     if (hit(WORLD, q) || hit(HOW_TO, q)) return 'offTopic';
+    if (id === 'gap' && PA.subjects.find(q) && !hit(HISTORY, q)) return 'offTopic'; // the price of a phone, not of her work
     if (id === 'fallback') return odd || (!inTalk && !hit(PAST, q)) || hit(DEFINITION, q) ? 'offTopic' : id;
     const reach = hit(REACH, q);
     if (hit(GENERIC, q) && !reach && !(onCase && !odd && hit(PAST, q))) return 'offTopic';
     if (BROAD.test(id) && hit(DEFINITION, q)) return 'offTopic';
     if (SURE.test(id) || (reach && /^(contact|projects|impact)$/.test(id))) return id;
-    if (hit(HISTORY, q)) return id;
+    if (hit(HISTORY, q) || (PA.subjects.asks(q) && subjectOf(q) === id)) return id;
     // In a talk about a case, one unfamiliar word is still a question about that case.
     return odd > (inTalk && onCase && hit(PAST, q) ? 1 : 0) ? 'offTopic' : id;
   }
 
-  const EXPERIENCE = /^(intro|experience|skills|education|tools|leadership|mentoring|directReports|mobile|motion|design3d|visualComms|soleDesigner|separateDev|webAnalytics|beforeDesign|toDesign|freelance|designEducation|employmentGaps|(work|vtb|perlem|neg|antipoff)\w+)$|:employment$/;
+  const EXPERIENCE = /^(near\w+|chats|web|admin|banking|eduProducts|intro|experience|skills|education|tools|leadership|mentoring|directReports|mobile|motion|design3d|visualComms|soleDesigner|separateDev|webAnalytics|beforeDesign|toDesign|freelance|designEducation|employmentGaps|(work|vtb|perlem|neg|antipoff)\w+)$|:employment$/;
   const PROJECTS = /^(projects|impact|sideProjects)$|^tag:|:/;
   const kindOf = (id) => (EXPERIENCE.test(id) ? 'experience' : PROJECTS.test(id) ? 'projects' : 'general');
 

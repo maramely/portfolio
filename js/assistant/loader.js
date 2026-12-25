@@ -12,7 +12,7 @@
     en: { tip: 'Ask about Marina’s work', label: 'Ask a question', close: 'Close chat' },
     ru: { tip: 'Спросить о работе Марины', label: 'Задать вопрос', close: 'Закрыть чат' },
   };
-  const FILES = ['data/assistant/strings.js', 'data/assistant/knowledge.js', 'js/assistant/store.js', 'js/assistant/matcher.js', 'js/assistant/follow-ups.js', 'js/assistant/provider-demo.js', 'js/assistant/ui.js'];
+  const FILES = ['data/assistant/strings.js', 'data/assistant/knowledge.js', 'js/assistant/store.js', 'js/assistant/subjects.js', 'js/assistant/matcher.js', 'js/assistant/follow-ups.js', 'js/assistant/provider-demo.js', 'js/assistant/ui.js'];
   const touch = matchMedia('(hover: none)');
   const lang = () => (html.lang === 'ru' ? 'ru' : 'en');
   const session = {
@@ -50,8 +50,11 @@
     tip.textContent = text.tip;
     button.setAttribute('aria-label', open ? text.close : touch.matches ? text.label : text.tip);
   }
+  // Closed by touch, not with a key: the button keeps its focus but shows no focus ring.
+  let touched = false;
   function setOpen(value) {
     open = value;
+    button.classList.toggle('is-touched', !open && touched);
     button.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
     fold();
@@ -97,7 +100,7 @@
     button.className = 'pa-button';
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
-    button.innerHTML = '<span class="pa-button__label" data-no-typograph></span><svg class="pa-button__chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 4H8a5 5 0 0 0-5 5v3.5a5 5 0 0 0 3.5 4.8V21l4.2-3.5H15a5 5 0 0 0 5-5V12"/><path class="pa-button__spark" d="M18 2.5l.9 2.6 2.6.9-2.6.9L18 9.5l-.9-2.6-2.6-.9 2.6-.9z"/></svg><svg class="pa-button__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="pa-button__tip" aria-hidden="true" data-no-typograph></span>';
+    button.innerHTML = '<span class="pa-button__label" data-no-typograph></span><span class="pa-button__icon" aria-hidden="true"><svg class="pa-button__chat" viewBox="0 0 24 24"><path d="M13.4 4.55A8.3 8.3 0 0 0 4.1 16.55l-.95 3.3a.9.9 0 0 0 1.1 1.1l3.25-1A8.3 8.3 0 0 0 19.5 10.9"/><path class="pa-button__spark" d="M18.5 2.1c.45 2.15 1.3 3 3.4 3.4-2.1.45-2.95 1.3-3.4 3.4-.45-2.1-1.3-2.95-3.4-3.4 2.1-.4 2.95-1.25 3.4-3.4z"/></svg><svg class="pa-button__close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span><span class="pa-button__tip" aria-hidden="true" data-no-typograph></span>';
     [label, tip] = [button.querySelector('.pa-button__label'), button.querySelector('.pa-button__tip')];
     syncText();
     const warm = () => { loadChat().catch(() => {}); };
@@ -113,6 +116,9 @@
       button.classList.add('is-loading');
       loadChat().then((chat) => chat.toggle(), () => {}).finally(() => button.classList.remove('is-loading'));
     });
+    addEventListener('pointerdown', (event) => { touched = event.pointerType !== 'mouse'; }, { capture: true, passive: true });
+    addEventListener('keydown', () => { touched = false; button.classList.remove('is-touched'); }, true);
+    button.addEventListener('blur', () => button.classList.remove('is-touched'));
     document.addEventListener('langchange', syncText);
     try { await stylesheet('css/assistant-button.css'); } catch (error) { button = null; return; }
     if (mode !== 'demo') { button = null; return; }
